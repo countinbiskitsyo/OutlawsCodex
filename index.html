@@ -99,6 +99,18 @@ header.top{ position:sticky; top:env(safe-area-inset-top,0px); z-index:9; backgr
 nav.tabs{ display:flex; flex-wrap:wrap; gap:.35rem .25rem; padding:0 1rem .55rem; max-width:1240px; margin:0 auto }
 nav.tabs .grp{ display:flex; flex-wrap:wrap; gap:.35rem .25rem; padding-right:.6rem; margin-right:.4rem; border-right:1px solid var(--line) }
 nav.tabs .grp:last-child{ border-right:0 }
+nav.tabs .glabel{ font-size:.66rem; text-transform:uppercase; letter-spacing:.09em; color:var(--muted); align-self:center; font-weight:700; margin-right:.1rem }
+details.cx>summary{ cursor:pointer; list-style:none; display:flex; align-items:center; gap:.5rem }
+details.cx>summary::-webkit-details-marker{ display:none }
+details.cx>summary::before{ content:'▸'; color:var(--muted); font-size:1rem; transition:transform .15s; flex:none }
+details.cx[open]>summary::before{ transform:rotate(90deg) }
+details.cx>summary>*{ margin:0 }
+details.cx>summary>.row{ flex:1 }
+details.cx[open]>summary{ margin-bottom:.7rem }
+details.cx.cxsub{ margin-top:.9rem; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:.7rem 1rem }
+details.cx.cxsub>summary h2{ font-size:1.25rem }
+details.cx.cxsec{ margin-top:.8rem }
+details.cx.cxsec:not([open]){ padding-bottom:.9rem }
 nav.tabs a{ white-space:nowrap; text-decoration:none; color:var(--muted); padding:.3rem .65rem; border-radius:999px; font-size:.92rem; border:1px solid transparent }
 nav.tabs a:hover{ color:var(--ink); border-color:var(--line) }
 nav.tabs a[aria-current="page"]{ color:var(--accent-ink); background:var(--gc,var(--accent)); }
@@ -319,10 +331,11 @@ footer{ max-width:1240px; margin:0 auto; padding:0 1rem 2rem; color:var(--muted)
     </select>
   </div>
   <nav class="tabs" aria-label="Sections">
-    <div class="grp plan"><a href="#home"><i class="ni">🏠</i>Home</a><a href="#leveling"><i class="ni">📈</i>Leveling</a><a href="#zones"><i class="ni">🗺️</i>Zones &amp; map</a></div>
-    <div class="grp thief"><a href="#guilds"><i class="ni">🗡️</i>Guilds &amp; Kari</a><a href="#thieving"><i class="ni">💰</i>Thieving</a><a href="#digs"><i class="ni">🧭</i>Treasure maps</a></div>
-    <div class="grp ref"><a href="#buildtips"><i class="ni">⚔️</i>Build &amp; tips</a><a href="#storage"><i class="ni">🎒</i>Storage</a><a href="#crafting"><i class="ni">⚒️</i>Crafting</a><a href="#traders"><i class="ni">🏪</i>Traders</a><a href="#reference"><i class="ni">📚</i>Reference</a></div>
-    <div class="grp backup track"><a href="#progress"><i class="ni">✅</i>Progress</a><a href="#log"><i class="ni">📝</i>Loot log</a><a href="#backup"><i class="ni">💾</i>Backup</a></div>
+    <div class="grp plan"><span class="glabel">Plan</span><a href="#home"><i class="ni">🏠</i>Home</a><a href="#leveling"><i class="ni">📈</i>Route</a><a href="#levelguide"><i class="ni">📖</i>Leveling guide</a><a href="#zones"><i class="ni">🗺️</i>Zones &amp; map</a><a href="#home-base"><i class="ni">🏡</i>Home base</a></div>
+    <div class="grp thief"><span class="glabel">Thief</span><a href="#guilds"><i class="ni">🗡️</i>Guilds &amp; Kari</a><a href="#thieving"><i class="ni">🫳</i>Pickpocketing</a><a href="#loot"><i class="ni">💎</i>Loot &amp; refuges</a><a href="#digs"><i class="ni">🧭</i>Treasure maps</a></div>
+    <div class="grp ref"><span class="glabel">Build</span><a href="#sorc-guide"><i class="ni">🔮</i>Sorcerer guide</a><a href="#buildtips"><i class="ni">⚔️</i>Build &amp; tips</a><a href="#abilities-glyphs"><i class="ni">🌀</i>Abilities &amp; glyphs</a></div>
+    <div class="grp craft"><span class="glabel">Craft &amp; trade</span><a href="#crafting"><i class="ni">⚒️</i>Crafting guide</a><a href="#crafttables"><i class="ni">🪵</i>Crafting tables</a><a href="#traders"><i class="ni">🏪</i>Traders</a><a href="#storage"><i class="ni">🎒</i>Storage</a></div>
+    <div class="grp backup track"><span class="glabel">Track</span><a href="#progress"><i class="ni">✅</i>Progress</a><a href="#log"><i class="ni">📝</i>Loot log</a><a href="#reference"><i class="ni">📚</i>Reference</a><a href="#backup"><i class="ni">💾</i>Backup</a></div>
   </nav>
 </header>
 <main id="app" tabindex="-1"></main>
@@ -335,8 +348,9 @@ footer{ max-width:1240px; margin:0 auto; padding:0 1rem 2rem; color:var(--muted)
 "use strict";
 const DATA = JSON.parse(document.getElementById('data').textContent);
 const KEY = 'esoFieldManual:v1';
-const VERSION = '2.0.20';
+const VERSION = '2.0.21';
 const CHANGELOG = [
+ ['2.0.21','6 Dec 2026',['Less text wall: every section, panel and long table is now collapsible and collapsed by default (open/closed state is remembered while you use the codex; the My route page stays open)','Navigation regrouped under Plan / Thief / Build / Craft & trade / Track labels, with 20 tabs instead of 14: Route, Leveling guide, Zones & map, Home base, Pickpocketing, Loot & refuges, Sorcerer guide, Build & tips, Abilities & glyphs, Crafting guide, Crafting tables, Reference','Treasure maps: the 421-row table sits behind one Show the full table section','Old links and bookmarks (#sorc, #map, #homebase, #craftpro and so on) still land on the right tab']],
  ['2.0.20','6 Dec 2026',['Bargain guide: new How to pick a trading guild section (size, age, trader, structure, dues, 5-slot rule; skill-line guilds do not count)','Corrected Travel to Player: works for friends, guildmates and group members only']],
  ['2.0.19','6 Dec 2026',['New Complete crafting guide (Crafting tab, first section): your crafting plan, certification and writs with tick boxes, Master Writs and Writ Vouchers, one section for each of the 7 professions (what it makes, materials, all passives, leveling), glyph list, Provisioning leveling table and magicka food, research and trait tables with your first research targets, and a filterable crafted-sets table (80+ sets)']],
  ['2.0.18','3 Dec 2026',['Traders tab now has a Bargain guide (from your Trading & Bargain Hunter’s Guide PDF): 4-step cheapest-price workflow, quick gold while leveling, where to find cheap recipes/mats (4 tiers), 5 essential Windows add-ons with install ticks, and gear/loot rules. Guild trader list is the second section']],
@@ -369,12 +383,11 @@ const CHANGELOG = [
  ['1.1','27 Nov 2026',['Zone dropdown added','Anvil Outlaws Refuge moved to Gold Coast']],
  ['1.0','27 Nov 2026',['First web version: Zone guide, worth-it flags, themes, loot log, backups']]];
 const TRACKERS=['progress','log'];
-const VIEWS = ['home','leveling','zones','guilds','thieving','digs','buildtips','storage','crafting','traders','reference','progress','log','backup'];
-const ALIAS={craftguide:'crafting',bargain:'traders',tradelist:'traders',homebase:'zones',quests:'leveling',route:'leveling',levelref:'leveling',map:'zones',zone:'zones',guildsx:'guilds',kari:'guilds',pickpocket:'thieving',values:'thieving',refuges:'thieving',sorc:'buildtips',build:'buildtips',tips:'buildtips',glyphs:'reference',icons:'reference',abilities:'reference',archive:'reference',daily:'progress',progressx:'progress',craftpro:'crafting',craftmats:'crafting',craftmake:'crafting'};
-const COMBO={leveling:[['route','My route'],['levelref','Leveling guide']],zones:[['map','World map'],['zone','Zone guide'],['homebase','Home base']],guilds:[['guildsx','Thief & Assassin'],['kari','Kari’s Hit List']],
- thieving:[['pickpocket','Pickpocketing'],['values','Loot values'],['refuges','Outlaws Refuges']],buildtips:[['sorc','Sorcerer DPS guide'],['build','Build guide'],['tips','Tips']],
- reference:[['glyphs','Glyph calculator'],['icons','Map icons'],['abilities','Abilities'],['archive','Archive']],progress:[['progressx','Progress'],['daily','Daily routine']],
- crafting:[['craftguide','Complete guide'],['craftpro','Professions'],['craftmats','Materials'],['craftmake','What crafts what']],traders:[['bargain','Bargain guide'],['tradelist','Guild traders']]};
+const VIEWS = ['home','leveling','levelguide','zones','home-base','guilds','thieving','loot','digs','sorc-guide','buildtips','abilities-glyphs','storage','crafting','crafttables','traders','reference','progress','log','backup'];
+const COMBO={leveling:[['route','My route']],levelguide:[['levelref','Leveling guide']],zones:[['map','World map'],['zone','Zone guide']],'home-base':[['homebase','Home base']],guilds:[['guildsx','Thief & Assassin'],['kari','Kari’s Hit List']],
+ thieving:[['pickpocket','Pickpocketing']],loot:[['values','Loot values'],['refuges','Outlaws Refuges']],'sorc-guide':[['sorc','Sorcerer DPS guide']],buildtips:[['build','Build guide'],['tips','Tips']],'abilities-glyphs':[['glyphs','Glyph calculator'],['abilities','Abilities']],
+ crafting:[['craftguide','Complete guide']],crafttables:[['craftpro','Professions'],['craftmats','Materials'],['craftmake','What crafts what']],traders:[['bargain','Bargain guide'],['tradelist','Guild traders']],reference:[['icons','Map icons'],['archive','Archive']],progress:[['progressx','Progress'],['daily','Daily routine']]};
+const ALIAS={quests:'leveling',levelref:'levelguide'}; Object.entries(COMBO).forEach(([v,subs])=>subs.forEach(([k])=>{ ALIAS[k]=v; }));
 let pendingSub=null;
 
 /* ---------------- State ---------------- */
@@ -437,6 +450,18 @@ function render(){
   try{ renderNow(); } finally { rendering=false; }
   if(pendingRender){ pendingRender=false; setTimeout(render,0); }
 }
+const OPEN=new Set(['route']);
+document.addEventListener('toggle',e=>{ const d=e.target; if(d&&d.dataset&&d.dataset.k){ if(d.open) OPEN.add(d.dataset.k); else OPEN.delete(d.dataset.k); } },true);
+function openUp(el){ for(let d=el.closest('details');d;d=d.parentElement&&d.parentElement.closest('details')) d.open=true; }
+function collapsify(app,v){
+  if(v==='home'||v==='log') return;
+  const mk=(el,sumNodes,cls,key)=>{ const d=document.createElement('details'); [...el.attributes].forEach(a=>d.setAttribute(a.name,a.value)); d.className=((el.className||'')+' cx '+cls).trim(); d.dataset.k=key; const sm=document.createElement('summary'); sumNodes.forEach(n=>sm.append(n)); d.append(sm); while(el.firstChild) d.append(el.firstChild); el.replaceWith(d); return d; };
+  const subs=[...app.querySelectorAll('section.sub')]; subs.forEach(sec=>{ if(subs.length<2) return; const h=sec.querySelector(':scope>h2'); if(!h) return; mk(sec,[h],'cxsub',v+'|sub|'+sec.dataset.sub); });
+  const first=n=>{ const c=n.firstElementChild; return c&&(c.tagName==='H3'?c:(c.classList.contains('row')&&c.querySelector('h3')&&c.firstElementChild&&c.firstElementChild.tagName==='H3'?c:null)); };
+  [...app.querySelectorAll('.section,.panel')].forEach(el=>{ if(!el.isConnected||el.closest('.rstep,.qguide,details:not(.cx)')) return; if(el.tagName==='DETAILS') return; const f=first(el); if(!f||(el.textContent||'').length<320) return; mk(el,[f],'cxsec',v+'|'+(f.textContent||'').trim().slice(0,50)); });
+  app.querySelectorAll('.tablewrap').forEach(tw=>{ const pd=tw.closest('details'); if((pd&&!pd.classList.contains('cxsub'))||tw.querySelectorAll('tbody tr').length<25) return; const n=tw.querySelectorAll('tbody tr').length; const d=document.createElement('details'); d.className='cx cxsec'; d.dataset.k=v+'|tbl|'+n; const sm=document.createElement('summary'); sm.innerHTML='<h3>📋 Show the full table ('+n+' rows)</h3>'; d.append(sm); const pre=[]; let pv=tw.previousElementSibling; while(pv&&(pv.classList.contains('controls')||pv.matches('p.small,p.muted'))){ pre.unshift(pv); pv=pv.previousElementSibling; } tw.replaceWith(d); pre.forEach(x=>d.append(x)); d.append(tw); });
+  app.querySelectorAll('details').forEach(d=>{ if(d.closest('.rstep')) return; if(!d.dataset.k){ const sm=d.querySelector(':scope>summary'); d.dataset.k=v+'|'+(sm?sm.textContent.trim().slice(0,50):''); } d.open=OPEN.has(d.dataset.k); });
+}
 function renderNow(){
   const v=current();
   document.querySelectorAll('nav.tabs a').forEach(a=>{ if(a.getAttribute('href')==='#'+v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
@@ -445,11 +470,12 @@ function renderNow(){
   host.innerHTML='<div class="view">'+(R[v]||R.home)()+'</div>';
   const app=host.firstElementChild;
   if(A[v]) A[v](app);
+  collapsify(app,v);
   app.querySelectorAll('select.pick').forEach(fitPick);
   const cur=$('nav.tabs a[aria-current="page"]'); if(cur) cur.scrollIntoView({block:'nearest',inline:'nearest'});
 }
 window.addEventListener('hashchange',()=>{ normaliseHash(); render(); jumpPending(); });
-function jumpPending(){ const s=pendingSub; pendingSub=null; const el=s&&document.querySelector('[data-sub="'+s+'"]'); if(el) el.scrollIntoView({block:'start'}); else window.scrollTo(0,0); }
+function jumpPending(){ const s=pendingSub; pendingSub=null; const el=s&&document.querySelector('[data-sub="'+s+'"]'); if(el){ openUp(el); const d=el.querySelector(':scope>details.cx'); if(d) d.open=true; el.scrollIntoView({block:'start'}); } else window.scrollTo(0,0); }
 
 /* Global checkbox handling */
 document.addEventListener('change',e=>{
@@ -1639,10 +1665,11 @@ function routeHomeHTML(){ const {st,cur}=routeState(); const s=st[cur].s; const 
 
 /* ---- Combined tabs ---- */
 Object.entries(COMBO).forEach(([name,subs])=>{
-  R[name]=()=>`<div class="subnav row">${subs.map(([k,l])=>`<button class="btn ghost sm" type="button" data-jump="${k}">${esc(l)}</button>`).join('')}</div>`+
+  const one=subs.length===1;
+  R[name]=()=>(one?'':`<div class="subnav row">${subs.map(([k,l])=>`<button class="btn ghost sm" type="button" data-jump="${k}">${esc(l)}</button>`).join('')}</div>`)+
     subs.map(([k])=>`<section class="sub" data-sub="${k}">${R[k]()}</section>`).join('');
   A[name]=app=>{ subs.forEach(([k])=>{ const el=app.querySelector('[data-sub="'+k+'"]'); if(el&&A[k]) A[k](el); });
-    app.querySelector('.subnav').addEventListener('click',e=>{ const b=e.target.closest('[data-jump]'); if(b){ const el=app.querySelector('[data-sub="'+b.dataset.jump+'"]'); if(el) el.scrollIntoView({block:'start',behavior:'smooth'}); } }); };
+    const sn=app.querySelector('.subnav'); if(sn) sn.addEventListener('click',e=>{ const b=e.target.closest('[data-jump]'); if(b){ const el=app.querySelector('[data-sub="'+b.dataset.jump+'"]'); if(el){ openUp(el); const d=el.querySelector(':scope>details.cx'); if(d) d.open=true; el.scrollIntoView({block:'start',behavior:'smooth'}); } } }); };
 });
 
 R.archive=()=>`<h2>🗄️ Archive</h2><div class="callout">The Champion Point system below was replaced in 2021. Kept for reference only – today’s thief perks (Infamous, Cutpurse’s Art, Treasure Hunter) live in the green Craft tree.</div>
