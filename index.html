@@ -335,8 +335,9 @@ footer{ max-width:1240px; margin:0 auto; padding:0 1rem 2rem; color:var(--muted)
 "use strict";
 const DATA = JSON.parse(document.getElementById('data').textContent);
 const KEY = 'esoFieldManual:v1';
-const VERSION = '2.0.18';
+const VERSION = '2.0.19';
 const CHANGELOG = [
+ ['2.0.19','6 Dec 2026',['New Complete crafting guide (Crafting tab, first section): your crafting plan, certification and writs with tick boxes, Master Writs and Writ Vouchers, one section for each of the 7 professions (what it makes, materials, all passives, leveling), glyph list, Provisioning leveling table and magicka food, research and trait tables with your first research targets, and a filterable crafted-sets table (80+ sets)']],
  ['2.0.18','3 Dec 2026',['Traders tab now has a Bargain guide (from your Trading & Bargain Hunter’s Guide PDF): 4-step cheapest-price workflow, quick gold while leveling, where to find cheap recipes/mats (4 tiers), 5 essential Windows add-ons with install ticks, and gear/loot rules. Guild trader list is the second section']],
  ['2.0.17','30 Nov 2026',['New Home base page (Zones & map → Home base): Mournhold picked as the town to live in – wayshrine, crafting, bank, guild traders, outlaws refuge, stable all close – with a comparison against Rimmen, Alinor, Abah’s Landing and Vivec City']],
  ['2.0.16','30 Nov 2026',['Full desktop click-through fixes: Dark Brotherhood count now shows 0/146 (your stop) even before the area is opened; the optional zones in the last route step now end with a “finished” marker']],
@@ -368,11 +369,11 @@ const CHANGELOG = [
  ['1.0','27 Nov 2026',['First web version: Zone guide, worth-it flags, themes, loot log, backups']]];
 const TRACKERS=['progress','log'];
 const VIEWS = ['home','leveling','zones','guilds','thieving','digs','buildtips','storage','crafting','traders','reference','progress','log','backup'];
-const ALIAS={bargain:'traders',tradelist:'traders',homebase:'zones',quests:'leveling',route:'leveling',levelref:'leveling',map:'zones',zone:'zones',guildsx:'guilds',kari:'guilds',pickpocket:'thieving',values:'thieving',refuges:'thieving',sorc:'buildtips',build:'buildtips',tips:'buildtips',glyphs:'reference',icons:'reference',abilities:'reference',archive:'reference',daily:'progress',progressx:'progress',craftpro:'crafting',craftmats:'crafting',craftmake:'crafting'};
+const ALIAS={craftguide:'crafting',bargain:'traders',tradelist:'traders',homebase:'zones',quests:'leveling',route:'leveling',levelref:'leveling',map:'zones',zone:'zones',guildsx:'guilds',kari:'guilds',pickpocket:'thieving',values:'thieving',refuges:'thieving',sorc:'buildtips',build:'buildtips',tips:'buildtips',glyphs:'reference',icons:'reference',abilities:'reference',archive:'reference',daily:'progress',progressx:'progress',craftpro:'crafting',craftmats:'crafting',craftmake:'crafting'};
 const COMBO={leveling:[['route','My route'],['levelref','Leveling guide']],zones:[['map','World map'],['zone','Zone guide'],['homebase','Home base']],guilds:[['guildsx','Thief & Assassin'],['kari','Kari’s Hit List']],
  thieving:[['pickpocket','Pickpocketing'],['values','Loot values'],['refuges','Outlaws Refuges']],buildtips:[['sorc','Sorcerer DPS guide'],['build','Build guide'],['tips','Tips']],
  reference:[['glyphs','Glyph calculator'],['icons','Map icons'],['abilities','Abilities'],['archive','Archive']],progress:[['progressx','Progress'],['daily','Daily routine']],
- crafting:[['craftpro','Professions'],['craftmats','Materials'],['craftmake','What crafts what']],traders:[['bargain','Bargain guide'],['tradelist','Guild traders']]};
+ crafting:[['craftguide','Complete guide'],['craftpro','Professions'],['craftmats','Materials'],['craftmake','What crafts what']],traders:[['bargain','Bargain guide'],['tradelist','Guild traders']]};
 let pendingSub=null;
 
 /* ---------------- State ---------------- */
@@ -1215,6 +1216,140 @@ function qgWire(app){
     else if(b.dataset.qall!==undefined||b.dataset.qnone!==undefined){ const gi=+(b.dataset.qall??b.dataset.qnone), on=b.dataset.qall!==undefined; for(let si=0;si<D.g[gi][1].length;si++){ const k=qgKey(slug,D.o[gi]+si); if(on) S.checks[k]=true; else delete S.checks[k]; } save(); qgPaint(a); }
     else if(b.dataset.qjump!==undefined){ const nx=qgNext(slug,D); if(!nx) return; QOPEN.add(slug+':'+nx[0]); qgPaint(a); const li=a.querySelector('li[data-n="'+nx[1]+'"]'); if(li){ li.scrollIntoView({block:'center'}); li.classList.add('qhere'); setTimeout(()=>li.classList.remove('qhere'),2500); } } }); }
 
+
+/* ---- Complete crafting guide ---- */
+const CGS=[
+['🧭','Your crafting plan (Nord Sorcerer thief)','#3A92FF',true,[
+ ['note','All 7 crafts can reach rank 50 on one character, and the research timers run while you are offline. Do them in this order:'],
+ ['steps',[['1','Certify in all 7 crafts','Level 6 is required. See Certification & writs below. Jewelry needs Summerset (you own it).'],
+  ['2','Do the daily writs every day','Cheap XP, gold, mats and surveys. The Lazy Writ Crafter add-on does it in seconds.'],
+  ['3','Always keep research running','Any gear piece with a magnifying glass: research it before you deconstruct it.'],
+  ['4','Level crafts by deconstructing','Deconstruct looted gear (higher level and quality = more XP) for the four gear crafts and jewelry.'],
+  ['5','Craft your own gear at CP 160','Clothing (light armor), Woodworking (destruction staff), Jewelry (rings/necklace), Blacksmithing (daggers + one heavy piece).'],
+  ['6','Add Enchanting, Alchemy, Provisioning','Glyphs, potions and food are your damage consumables and your steady gold.']]],
+ ['h','Which craft matters most for your build'],
+ ['tiles',[['🧥','Clothing – top priority','You wear mostly Light armor. Make the whole Light set here (and Medium for the Undaunted split).'],['🏹','Woodworking – top priority','Destruction staves are Woodworking. Research Infused and Precise on a staff.'],['💍','Jewelry – top priority','Rings and necklace carry your Infused, Bloodthirsty and Arcane traits.'],['🗡️','Blacksmithing','Daggers if you dual-wield (assassin flavour) plus one Heavy piece for the armor split.'],['🔮','Enchanting','Magicka armor glyphs, weapon glyph, spell-damage jewelry glyphs.'],['⚗️','Alchemy','Magicka potion for fights; poisons for the assassin side.'],['🍲','Provisioning','Magicka food; always eat before dungeons.']]]
+]],
+['📜','Certification & daily writs','#2DC50E',false,[
+ ['note','Writs are the best Inspiration (crafting XP) source and pay gold, materials, survey reports and sometimes Master Writs. <b>Level 6</b> is required. Only one certification quest can be active at a time. If you are already level 10+ in a craft you can skip the quest and be certified instantly.'],
+ ['table',[['Craft','Certify with','Where (Pact)'],['Blacksmithing · Clothing · Woodworking','Millenith – Fighters Guild','Davon’s Watch (Daggerfall / Vulkhel Guard for other alliances)'],['Alchemy · Enchanting · Provisioning','Danel Telleno – Mages Guild','Davon’s Watch'],['Jewelry Crafting','Felarian, just outside the crafting area','Alinor, Summerset (Summerset required)']]],
+ ['checks',[['cert-bs','Blacksmithing certified'],['cert-cl','Clothing certified'],['cert-ww','Woodworking certified'],['cert-jw','Jewelry certified (Alinor)'],['cert-al','Alchemy certified'],['cert-en','Enchanting certified'],['cert-pr','Provisioning certified']]],
+ ['h','What daily writs give'],
+ ['list',['<b>Inspiration</b> (crafting XP), <b>gold</b>, and a box of materials (raw mats, trait stones, reagents, improvement mats – can include gold-quality mats).','<b>Survey reports</b>: each one sends you to a dense cluster of nodes. The writ rewards give at least 108 raw materials for Blacksmithing, Clothing and Woodworking.','A small chance at a <b>Master Writ</b> (see below).','Pre-craft your Alchemy and Provisioning writ items so the quest finds them in your bag or bank.','Gold scales mostly with character level.']],
+ ['h','Master Writs & Writ Vouchers'],
+ ['list',['They only appear from max-tier daily writs, once the craft is maxed and you are certified.','Drop chance is raised by knowing everything: <b>all reagent traits</b> (Alchemy), <b>all runes</b> (Enchanting), purple+gold <b>recipes</b> (Provisioning), purple <b>motifs</b> and <b>researched traits</b> (gear crafts, +15% when all researched).','Turn in and spend <b>Writ Vouchers</b> with <b>Rolis Hlaalu</b>, the Mastercrafter Mediator. For you that is <b>Mournhold</b> (your Home base) – vouchers buy housing decor, recipes and motifs.','Alchemy and Enchanting Master Writs are usually easiest. Skip ones that need DLC-only motifs or legendary mats unless the vouchers justify it.','Guild traders sell Master Writs, so you can buy ones for sets or motifs you know.','PC add-ons: <b>Dolgubon’s Lazy Writ Crafter</b> (dailies) and <b>WritWorthy</b> (Master Writs).']]
+]],
+['🔨','Blacksmithing','#E0645A',false,[
+ ['tiles',[['⚒️','Makes','Swords, axes, maces, daggers (one- and two-handed) and Heavy armor.'],['⛏️','Materials','Ore → refine to ingots. Tiers: Iron, Steel, Orichalcum, Dwarven, Ebony, Calcinium, Galatite, Quicksilver, Voidstone, Rubedite.'],['✨','Improve with','Tempers: Honing Stone → Dwarven Oil → Grain Solvent → Tempering Alloy.'],['🎯','For you','Daggers (Charged off-hand / Precise main) and one Heavy piece.']]],
+ ['h','Passives'],
+ ['table',[['Passive','Effect'],['Metalworking','Lets you craft higher-tier gear and use better materials – take it first.'],['Metal Extraction','Better extraction results when deconstructing/refining.'],['Metallurgy','Shorter research time and more simultaneous research.'],['Temper Expertise','Fewer tempers needed to improve – an endgame pick.'],['Miner Hireling','A hireling mails you ore regularly.'],['Keen Eye: Ore','Highlights ore nodes (skip if you use HarvestMap).']]],
+ ['note','The passive order is my suggestion, not a source ranking: Metalworking → Metal Extraction → Metallurgy → the rest.'],
+ ['h','Leveling'],
+ ['list',['Deconstruct the weapons and heavy armor you loot – higher level and quality give more Inspiration.','Do the daily writ. Crafting and then deconstructing your own items gives little XP.','Research traits before deconstructing – deconstructing the item first loses it.']]
+]],
+['🧵','Clothing','#A02EF7',false,[
+ ['tiles',[['🧥','Makes','Light armor (cloth) and Medium armor (leather).'],['🧶','Materials','Cloth: Jute, Flax, Cotton, Spidersilk, Ebonthread, Kresh Fiber, Ironthread, Silverweave, Void Cloth, Ancestor Silk. Leather: Rawhide, Hide, Leather, Thick Leather, Fell Hide, Topgrain Hide, Iron Hide, Superb Hide, Shadowhide, Rubedo Leather.'],['✨','Improve with','Tannins: Hemming → Embroidery → Elegant Lining → Dreugh Wax.'],['🎯','For you','<b>Your main armor craft.</b> Light chest, legs, head and so on with Divines and Infused.']]],
+ ['table',[['Passive','Effect'],['Tailoring','Higher-tier materials and gear – first.'],['Unraveling','Better deconstruction/refining results.'],['Stitching','Shorter research time and more simultaneous research.'],['Tannin Expertise','Fewer tannins per improvement.'],['Outfitter Hireling','A hireling mails you cloth/leather.'],['Keen Eye: Cloth','Highlights cloth nodes.']]],
+ ['h','Leveling'],
+ ['list',['Deconstruct looted Light and Medium armor; this is the fastest way.','Do the daily writ; research before you deconstruct.']]
+]],
+['🪵','Woodworking','#CCAA1A',false,[
+ ['tiles',[['🏹','Makes','Bows, staves (destruction and restoration) and shields.'],['🪓','Materials','Logs → planks. Tiers: Maple, Oak, Beech, Hickory, Yew, Birch, Ash, Mahogany, Nightwood, Ruby Ash.'],['✨','Improve with','Resins: Pitch → Turpen → Mastic → Rosin.'],['🎯','For you','<b>Your Destruction Staff</b> is made here. Research Infused and Precise first.']]],
+ ['table',[['Passive','Effect'],['Woodworking','Higher-tier materials and gear – first.'],['Wood Extraction','Better deconstruction/refining results.'],['Carpentry','Shorter research time and more simultaneous research.'],['Resin Expertise','Fewer resins per improvement.'],['Lumberjack Hireling','A hireling mails you wood.'],['Keen Eye: Wood','Highlights wood nodes.']]],
+ ['h','Leveling'],
+ ['list',['Deconstruct looted staves, bows and shields. The Destruction Staff you level with is a perfect research item.']]
+]],
+['💍','Jewelry Crafting','#E0645A',false,[
+ ['note','Needs the <b>Summerset</b> chapter (you own it). Certify with Felarian in Alinor.'],
+ ['tiles',[['💍','Makes','Rings and necklaces.'],['🪙','Materials','Dust (from seam nodes, and sometimes ore nodes) → refine (10 at a time) to <b>Ounces</b> plus <b>Grains</b>; 10 Grains make 1 <b>Plating</b>. Tiers: Pewter, Copper, Silver, Electrum, Platinum.'],['✨','Improve with','Platings: Terne → Iridium → Zircon → Chromium.'],['🎯','For you','Infused, Bloodthirsty and Arcane (Magicka) traits.']]],
+ ['table',[['Passive','Effect'],['Jewelry Extraction','Better extraction and Grains → Platings – take it as soon as you can.'],['Engraver','Higher crafting levels and node harvesting.'],['Keen Eye: Jewelry','Makes seam nodes glow.'],['Lapidary Research','Shorter research time.'],['Platings Expertise','Better improvement chance – matters later.']]],
+ ['h','Leveling'],
+ ['list',['Deconstruct <b>all</b> rings and necklaces (even Ornate) rather than selling them.','Normal dungeons, Dolmen chests and Cyrodiil vendors drop jewelry; do the daily writ.','Older sources say only <b>one</b> jewelry trait can be researched at a time; check in game.']]
+]],
+['⚗️','Alchemy','#2DC50E',false,[
+ ['tiles',[['🧪','Makes','Potions (water solvent) and poisons (oil solvent).'],['🌿','Materials','<b>Solvents:</b> Natural Water, Clear Water, Pristine Water, Cleansed Water, Filtered Water, Purified Water, Cloud Mist, Star Dew, Lorkhan’s Tears. <b>Poison oils:</b> Grease, Ichor, Tar, Night-Oil, Scum, Alkahest. Plus 2–3 reagents.'],['📍','Reagents','Water Hyacinth and Nirnroot near water; mushrooms (Namira’s Rot) in caves and shade; Mountain Flower and flowers in open land; animal parts from monsters and insects.'],['🎯','For you','A Magicka potion for fights; poisons suit your assassin side.']]],
+ ['table',[['Passive','Effect'],['Solvent Proficiency','Highest priority – controls which solvents you can use.'],['Keen Eye: Reagents','At least 1 point.'],['Chemistry','More potions per craft (up to 3 more) and poisons (up to 12 more).'],['Laboratory Use','Allows a third reagent.'],['Medicinal Use','Up to 30% longer potion duration (self only).'],['Snakeblood','Removes negative effects at rank 3 – can wait.']]],
+ ['h','Fast leveling (older source, 2018)'],
+ ['list',['Use the <b>highest solvent</b> you can; it gives a big XP bonus. Only combine reagents that share a property.','Eating/using a reagent teaches its traits (extra XP). Learn all of them to help Master Writ drops.','Easy poison: <b>Grease</b> + <b>Spider Eggs</b> (Spindleclutch) + <b>Mudcrab Chitin</b> or <b>Scrib Jelly</b>.','Sip of Health: Blue Entoloma + Mountain Flower + a water solvent.']]
+]],
+['🔮','Enchanting','#3A92FF',false,[
+ ['tiles',[['🔮','Makes','Glyphs for weapons, armor and jewelry.'],['🪨','Runes','<b>Potency</b> sets the glyph level, <b>Essence</b> sets the type, <b>Aspect</b> sets quality: Ta (white), Jejota (green), Denata (blue), Rekuta (purple), Kuta (gold).'],['📏','Slot scaling','Head, chest, legs and shield get 100% of the effect; waist, feet, hands and shoulders get 40%.'],['🎯','For you','Magicka armor glyphs, a weapon glyph, spell-damage jewelry glyphs.']]],
+ ['table',[['Passive','Effect'],['Potency Improvement','Upgrade as soon as it is available.'],['Aspect Improvement','Rank 3 (purple) while leveling, rank 4 for endgame gear.'],['Runestone Extraction','Important for deconstructing purple glyphs while leveling.'],['Hireling','Chance at Kuta runes.'],['Keen Eye: Runestones','Low value; runestones glow anyway.']]],
+ ['h','Glyph list (essence rune)'],
+ ['table',[['Slot','Glyph (essence)','Effect'],['Armor','Magicka (Makko)','+ max Magicka – your armor glyph'],['Armor','Health (Oko) · Stamina (Deni) · Prismatic Defense (Hakeijo)','+ max Health · Stamina · all three'],['Weapon','Fire (Rakeipa) · Frost (Dekeipa) · Shock (Meip) · Poison (Kuoko) · Foulness (Haoko)','Elemental damage'],['Weapon','Weapon Damage (Okori)','+ weapon/spell damage for 5s (the “Berserker” enchant)'],['Weapon','Absorb Magicka (Makko)','Magic damage and restores Magicka'],['Weapon','Crushing (Deteri) · Weakening (Okori)','Reduces target armor · target damage for 5s'],['Weapon','Prismatic Onslaught (Hakeijo)','Magic damage to undead and daedra'],['Jewelry','Increase Magical Harm (Makderi)','+ spell damage – your main jewelry glyph'],['Jewelry','Magicka Recovery (Makkoma)','+ Magicka recovery'],['Jewelry','Reduce Spell Cost (Makkoma)','– magicka cost of spells'],['Jewelry','Potion Boost / Potion Resist (Oru)','Longer potions / 5s shorter cooldown'],['Jewelry','Reduce Skill Cost / Prismatic Recovery (Idenko)','– all ability costs / + all recoveries']]],
+ ['h','Fast leveling (older source, 2018)'],
+ ['list',['Craft the highest-level <b>purple</b> glyphs you can and deconstruct them. Deconstructing your own gives little XP; trading glyphs with a friend or a second character gives much more.','Collect runes at night (they glow); unknown runes give extra XP when you learn them.','Do daily writs and Enchanting surveys for a chance at Kuta.']]
+]],
+['🍲','Provisioning','#CCAA1A',false,[
+ ['tiles',[['🍲','Makes','Food (raises max Magicka/Health/Stamina) and drinks (raises recoveries). Food and drink do not stack with each other, except Psijic Ambrosia.'],['📖','Recipes','Buy from Chefs and Brewers in taverns (cheap basics), from Guild Traders, or loot them from crates and barrels.'],['🥕','Ingredients','Barrels, crates and sacks; animals for meat; Grocers and Guild Traders. Perfect Roe comes only from fishing.'],['🎯','For you','Magicka food before every dungeon.']]],
+ ['table',[['Passive','Effect'],['Recipe Improvement','Take it first; higher-level recipes give more Inspiration.'],['Hireling','Chance at rarer ingredients.'],['Gourmand / Connoisseur','Longer food / drink duration.'],['Recipe Quality','Needed for endgame buffs.'],['Chef / Brewer','More food / drinks per craft – more useful later.']]],
+ ['h','Leveling steps (the same recipe level until the next milestone)'],
+ ['table',[['Craft this level','Until Provisioning rank','Then'],['Level 15 recipes','20','Spend a skill point in Recipe Improvement (2 points total)'],['Level 25 recipes','30','Recipe Improvement again'],['Level 35 recipes','40','Recipe Improvement again'],['Level 45 recipes','50','Done (more points unlock CP160 and gold-quality food)']]],
+ ['h','Magicka food to chase'],
+ ['table',[['Food','Needs','How to get it'],['Clockwork Citrus Filet','Clockwork City DLC','Quest series in Brass Fortress, starting with Brengolin at the Slag Town Outlaws Refuge. Source calls it best for Magicka.'],['Orzorga’s Smoked Bear Haunch','Orsinium DLC','Quests from Orzorga north of the Shatul Wayshrine, Wrothgar.'],['Witchmother’s Potent Brew','Event','Witches Festival reward (given every year). A cheaper alternative.'],['Ghastly Eye Bowl','Event','Witches Festival reward. For parsing/DPS tests.'],['Solitude Salmon-Millet Soup','–','Drops from enemies while exploring.']]],
+ ['note','<b>Psijic Ambrosia</b> (+50% XP for 30 minutes, stacks with other food) comes only from daily Provisioning writs: 7 recipe fragments. Needs full Recipe Improvement and Quality.']
+]],
+['🔬','Research & traits','#A02EF7',false,[
+ ['note','Every craftable gear piece has 9 traits. Research uses up an item with that trait; research continues while offline. You can run several researches at once at different crafts. Take the research passives (Metallurgy, Stitching, Carpentry, Lapidary Research): they shorten every timer by up to 25% and add slots.'],
+ ['callout','<b>Timers:</b> older guides list 6h, 12h, 24h, 48h, 96h, 192h, 384h, 768h, 1536h (128 days for all nine in one line, before passives). My earlier note said Update 49 shortened this so the longest is 10 days – I could not confirm either from a source this session. Check your own research panel.'],
+ ['h','Weapon traits'],
+ ['table',[['Trait','Effect','For you'],['Precise','Weapon/spell crit','Best PvE damage trait – staff'],['Infused','Boosts weapon enchantment','Staff / back bar'],['Charged','Status effect chance','Best off-hand dagger'],['Sharpened','Penetration','Good solo and PvP'],['Training','Bonus XP from kills','Great while leveling'],['Powered','More healing done','Healers'],['Nirnhoned','More weapon damage','Needs Potent Nirncrux (Craglorn)'],['Defending','Resistances','Tanks'],['Decisive','Extra Ultimate chance','Niche']]],
+ ['h','Armor traits'],
+ ['table',[['Trait','Effect','For you'],['Divines','Bigger Mundus Stone effect','Nearly every build – top pick'],['Infused','Boosts armor enchantment','Large pieces (chest, legs, head)'],['Training','Bonus XP from kills','Leveling'],['Reinforced','More armor','Chest'],['Well-fitted','Cheaper sprint/roll','Good everywhere'],['Sturdy','Cheaper block','Tanks / blockers'],['Impenetrable','Crit resistance, less durability loss','PvP'],['Invigorating','More recoveries','Low value with Divines'],['Nirnhoned','Resistances','Rare']]],
+ ['h','Jewelry traits'],
+ ['table',[['Trait','Effect','For you'],['Infused','Boosts jewelry enchantment','Best in PvE and PvP'],['Bloodthirsty','More damage to low-health enemies','Best-in-slot for endgame PvE'],['Arcane','Max Magicka','The magicka-build trait'],['Swift','Movement speed','PvP'],['Healthy','Max Health','All-round'],['Triune','Health, Magicka and Stamina','Tanks'],['Robust','Max Stamina','Stamina builds only'],['Harmony','Stronger synergies','PvP'],['Protective','Resistances','Tanks']]],
+ ['h','Your first research targets (tick when started)'],
+ ['checks',[['rs-cl-chest-div','Clothing: Light chest – Divines'],['rs-cl-leg-inf','Clothing: Light legs – Infused'],['rs-cl-hd-div','Clothing: Light head – Divines'],['rs-ww-staff-prec','Woodworking: Destruction staff – Precise'],['rs-ww-staff-inf','Woodworking: Destruction staff – Infused'],['rs-bs-dag-chg','Blacksmithing: Dagger – Charged'],['rs-jw-ring-inf','Jewelry: Ring – Infused'],['rs-jw-ring-bld','Jewelry: Ring – Bloodthirsty'],['rs-jw-nk-arc','Jewelry: Necklace – Arcane']]],
+ ['note','Do not save the useful traits for last: the final traits take longest. Research the item first; <b>deconstruct only afterwards</b>.']
+]],
+['🛡️','Crafted sets you can make','#E0645A',false,[
+ ['note','A set’s trait count is how many traits you must already know on that item. Sets are crafted only at that zone’s set stations. Tip from the sources: start with the 2–3 trait sets, research body armor first. Sources: Fextralife (zones, 2026 snapshot) and mein-mmo (trait counts, Nov 2022 – verify). ✔ = in a zone/content you are using on your route.'],
+ ['sets',null]
+]]];
+const CSETS=[
+['Ashen Grip',2,'Stonefalls · Glenumbra · Auridon','Base',1,'DPS'],['Death’s Wind',2,'Stonefalls · Glenumbra · Auridon','Base',1,'Tank'],['Night’s Silence',2,'Stonefalls · Glenumbra · Auridon','Base',1,'Stamina'],
+['Torug’s Pact',3,'Deshaan · Stormhaven · Grahtwood','Base',1,'Tank'],['Armor of the Seducer',3,'Deshaan · Stormhaven · Grahtwood','Base',1,'Magicka'],['Twilight’s Embrace',3,'Deshaan · Stormhaven · Grahtwood','Base',1,'Magicka'],
+['Hist Bark',4,'Shadowfen · Rivenspire · Greenshade','Base',1,'Tank'],['Magnus’ Gift',4,'Shadowfen · Rivenspire · Greenshade','Base',1,'Magicka'],['Whitestrake’s Retribution',4,'Shadowfen · Rivenspire · Greenshade','Base',1,'Tank'],
+['Alessia’s Bulwark',5,'Eastmarch · Alik’r Desert · Malabal Tor','Base',1,'Tank'],['Vampire’s Kiss',5,'Eastmarch · Alik’r Desert · Malabal Tor','Base',1,'Hybrid'],['Song of Lamae',5,'Eastmarch · Alik’r Desert · Malabal Tor','Base',1,'Tank'],
+['Night Mother’s Gaze',6,'The Rift · Bangkorai · Reaper’s March','Base',1,'DPS'],['Hunding’s Rage',6,'The Rift · Bangkorai · Reaper’s March','Base',1,'DPS'],['Willow’s Path',6,'The Rift · Bangkorai · Reaper’s March','Base',1,'Hybrid'],
+['Assassin’s Guile',3,'Vvardenfell','Morrowind',1,'DPS'],['Shacklebreaker',6,'Vvardenfell','Morrowind',1,'Hybrid'],['Daedric Trickery',8,'Vvardenfell','Morrowind',1,'Hybrid'],
+['Spell Parasite',3,'Western Skyrim · Blackwood','Greymoor',1,'Magicka'],['Stuhn’s Favor',5,'Western Skyrim','Greymoor',1,'DPS'],['Dragon’s Appetite',7,'Western Skyrim','Greymoor',1,'DPS'],
+['Red Eagle’s Fury',3,'The Reach','Markarth',1,'DPS'],['Legacy of Karth',6,'The Reach','Markarth',1,'DPS'],['Aetherial Ascension',9,'The Reach','Markarth',1,'Tank'],
+['Sload’s Semblance',6,'Artaeum','Summerset',1,'DPS'],['Adept Rider',3,'Summerset','Summerset',1,'Tank'],['Nocturnal’s Favor',9,'Summerset','Summerset',1,'Healer'],
+['Oblivion’s Foe',8,'Coldharbour','Base',1,'DPS'],['Spectre’s Eye',8,'Coldharbour','Base',1,'Tank'],
+['Eyes of Mara',8,'Mages Guild (guild portal)','Base',1,'Magicka'],['Shalidor’s Curse',8,'Mages Guild (guild portal)','Base',1,'Healer'],['Kagrenac’s Hope',8,'Fighters Guild (guild portal)','Base',1,'Healer'],['Orgnum’s Scales',8,'Fighters Guild (guild portal)','Base',1,'Tank'],
+['Kvatch Gladiator',5,'Gold Coast','Dark Brotherhood',1,'DPS'],['Varen’s Legacy',7,'Gold Coast','Dark Brotherhood',1,'Hybrid'],['Pelinal’s Wrath',9,'Gold Coast','Dark Brotherhood',1,'DPS'],
+['Tava’s Favor',5,'Hew’s Bane','Thieves Guild',1,'Hybrid'],['Clever Alchemist',7,'Hew’s Bane','Thieves Guild',1,'DPS'],['Eternal Hunt',9,'Hew’s Bane','Thieves Guild',1,'Stamina'],
+['Vastarie’s Tutelage',3,'Elsweyr','Elsweyr',1,'Hybrid'],['Senche-raht’s Grit',5,'Elsweyr','Elsweyr',1,'Healer'],['Coldharbour’s Favorite',8,'Elsweyr','Elsweyr',1,'Healer'],
+['Daring Corsair',3,'Southern Elsweyr','Dragonhold',1,'Stamina'],['Ancient Dragonguard',6,'Southern Elsweyr','Dragonhold',1,'Hybrid'],['New Moon Acolyte',9,'Southern Elsweyr','Dragonhold',1,'DPS'],
+['Hist Whisperer',3,'Blackwood','Blackwood',1,'Hybrid'],['Heartland Conqueror',7,'Blackwood','Blackwood',1,'DPS'],['Diamond’s Victory',5,'Blackwood','Blackwood',1,'DPS'],
+['Order’s Wrath',3,'High Isle','High Isle',1,'DPS'],['Serpent’s Disdain',5,'High Isle','High Isle',1,'Hybrid'],['Druid’s Braid',7,'High Isle','High Isle',1,'Hybrid'],
+['Chimera’s Rebuke',3,'Galen · Y’ffelon','Firesong',1,'Healer'],['Claw of the Forest Wraith',3,'Galen · Y’ffelon','Firesong',1,'DPS'],['Old Growth Brewer',3,'Galen · Y’ffelon','Firesong',1,'Healer'],
+['Shattered Fate',0,'Apocrypha','Necrom',1,'DPS'],['Telvanni Efficiency',0,'Telvanni Peninsula','Necrom',1,'Hybrid'],['Seeker Synthesis',0,'Apocrypha','Necrom',1,'Hybrid'],
+['Law of Julianos',6,'Wrothgar','Orsinium',0,'DPS'],['Morkuldin',9,'Wrothgar','Orsinium',0,'DPS'],['Trial by Fire',3,'Wrothgar','Orsinium',0,'Tank'],
+['Way of the Arena',8,'Craglorn','Base',0,'Hybrid'],['Twice-Born Star',9,'Craglorn','Base',0,'Hybrid'],
+['Armor Master',9,'Imperial City','Imperial City',0,'Tank'],['Noble’s Conquest',5,'Imperial City','Imperial City',0,'Tank'],['Redistributor',7,'Imperial City','Imperial City',0,'Healer'],
+['Innate Axiom',2,'Clockwork City','Clockwork City',0,'Magicka/Stamina'],['Fortified Brass',4,'Clockwork City','Clockwork City',0,'Tank'],['Mechanical Acuity',6,'Clockwork City','Clockwork City',0,'DPS'],
+['Naga Shaman',2,'Murkmire','Murkmire',0,'Healer'],['Might of the Lost Legion',4,'Murkmire','Murkmire',0,'Hybrid'],['Grave-Stake Collector',7,'Murkmire','Murkmire',0,'Hybrid'],
+['Wretched Vitality',3,'Deadlands','Deadlands',0,'Hybrid'],['Iron Flask',5,'Deadlands','Deadlands',0,'Tank'],['Deadlands Demolisher',7,'Deadlands','Deadlands',0,'DPS'],
+['Critical Riposte',3,'Cyrodiil – Vlastarus','Harrowstorm',0,'Hybrid'],['Unchained Aggressor',3,'Cyrodiil – Bruma','Harrowstorm',0,'DPS'],['Dauntless Combatant',3,'Cyrodiil – Cropsford','Harrowstorm',0,'Tank'],
+['Highland Sentinel',0,'West Weald','Gold Road',0,'DPS'],['Tharriker’s Strike',0,'West Weald','Gold Road',0,'DPS'],['Threads of War',0,'West Weald','Gold Road',0,'Hybrid'],
+['Tide-Born Wildstalker',5,'Solstice','Worm Cult Pt 1',0,'DPS'],['Fellowship’s Fortitude',7,'Solstice','Worm Cult Pt 2',0,'Tank'],['Shared Burden',3,'Solstice','Worm Cult Pt 2',0,'Tank']];
+let CSF='all';
+R.craftguide=()=>{ const blk=b=>{ const t=b[0], d=b[1];
+ if(t==='note') return `<p class="small" style="margin:.4rem 0">${d}</p>`;
+ if(t==='callout') return `<div class="callout small" style="margin:.5rem 0">${d}</div>`;
+ if(t==='h') return `<h4 style="margin:.8rem 0 .3rem">${d}</h4>`;
+ if(t==='list') return `<ul class="plain">${d.map(x=>`<li>• ${x}</li>`).join('')}</ul>`;
+ if(t==='steps') return `<div class="chain">${d.map(([n,h,s])=>`<div class="tile"><span class="ti">${n}</span><div><b>${h}</b><span class="s">${s}</span></div></div>`).join('')}</div>`;
+ if(t==='tiles') return `<div class="tiles">${d.map(([i,h,s])=>`<div class="tile"><span class="ti">${i}</span><div><b>${h}</b><span class="s">${s}</span></div></div>`).join('')}</div>`;
+ if(t==='checks') return `<ul class="plain keepticks" style="columns:2 14rem">${d.map(([id,x])=>`<li class="tsk">${cb(id,x)}<span>${x}</span></li>`).join('')}</ul>`;
+ if(t==='table') return `<div class="tablewrap"><table><thead><tr>${d[0].map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${d.slice(1).map(r=>`<tr>${r.map((c,i)=>`<td class="small">${i===0?'<b>'+c+'</b>':c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+ if(t==='sets') return `<div class="row" style="gap:.4rem;margin:.4rem 0;flex-wrap:wrap">${[['all','All'],['mine','My content'],['low','2–3 traits'],['Magicka','Magicka'],['DPS','DPS']].map(([k,l])=>`<button class="btn ghost sm${CSF===k?' on':''}" type="button" data-csf="${k}">${l}</button>`).join('')}</div><div class="tablewrap"><table><thead><tr><th>Set</th><th class="n">Traits</th><th>Where</th><th>Content</th><th>Type</th><th></th></tr></thead><tbody id="csets">${csetRows()}</tbody></table></div>`; return ''; };
+ return `<h2>📚 Complete crafting guide</h2><p class="lede">All 7 professions: certification and writs, passives, leveling, materials, research, sets and what your Sorcerer needs. Tap a section.</p>`+
+ CGS.map(([ic,t,c,o,bl])=>`<details class="panel" style="margin:.5rem 0;border-left:6px solid ${c}" ${o?'open':''}><summary style="cursor:pointer;font-weight:700;font-size:1.05rem">${ic} ${t}</summary>${bl.map(blk).join('')}</details>`).join(''); };
+function csetRows(){ const f=CSF; return CSETS.filter(s=>f==='all'||(f==='mine'&&s[4])||(f==='low'&&s[1]>0&&s[1]<=3)||(f===s[5])).sort((a,b)=>(a[1]||99)-(b[1]||99)||a[0].localeCompare(b[0])).map(s=>`<tr><td><b>${s[0]}</b></td><td class="n">${s[1]||'?'}</td><td class="small">${s[2]}</td><td class="small">${s[3]}</td><td class="small">${s[5]}</td><td>${s[4]?'<span style="color:var(--ok);font-weight:800">✔</span>':''}</td></tr>`).join(''); }
+A.craftguide=app=>{ app.addEventListener('click',e=>{ const b=e.target.closest('[data-csf]'); if(!b) return; CSF=b.dataset.csf; app.querySelectorAll('[data-csf]').forEach(x=>x.classList.toggle('on',x===b)); const tb=app.querySelector('#csets'); if(tb) tb.innerHTML=csetRows(); }); };
 
 /* ---- Bargain guide ---- */
 const BG=[
