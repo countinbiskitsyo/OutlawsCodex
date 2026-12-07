@@ -86,8 +86,8 @@ img{ max-width:100% }
 
 /* ---------- Header & nav ---------- */
 body::before{ content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:var(--surface); }
-header.top{ position:static; z-index:9; background:var(--surface); border-bottom:1px solid var(--line); }
-.bar{ display:flex; align-items:center; gap:.8rem; padding:.55rem 1rem; max-width:1240px; margin:0 auto; }
+header.top{ position:sticky; top:env(safe-area-inset-top,0px); z-index:9; background:var(--surface); border-bottom:1px solid var(--line); }
+.bar{ display:flex; align-items:center; gap:.8rem; padding:.35rem 1rem; max-width:1240px; margin:0 auto; }
 .brand{ display:flex; align-items:center; gap:.55rem; text-decoration:none; color:var(--ink) }
 .brand .key{ width:30px; height:30px; display:grid; place-items:center; border-radius:50%; background:var(--accent); color:var(--accent-ink); font-size:16px }
 .ver{ font-size:.78rem; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:.05rem .45rem; text-decoration:none; font-variant-numeric:tabular-nums }
@@ -96,12 +96,6 @@ header.top{ position:static; z-index:9; background:var(--surface); border-bottom
 .brand b{ font-family:"Alegreya SC",Georgia,serif; font-size:1.25rem }
 .bar .spacer{ flex:1 }
 .bar select{ background:var(--surface2); border:1px solid var(--line); border-radius:8px; padding:.3rem .5rem; font-size:.9rem }
-nav.tabs{ display:grid; grid-template-columns:repeat(3,1fr); gap:.5rem; padding:0 1rem .7rem; max-width:1240px; margin:0 auto }
-@media (max-width:980px){ nav.tabs{ grid-template-columns:repeat(2,1fr) } } @media (max-width:560px){ nav.tabs{ grid-template-columns:1fr } }
-nav.tabs .grp{ display:flex; flex-wrap:wrap; align-content:flex-start; gap:.35rem .25rem; padding:.45rem .6rem .55rem; border:1px solid color-mix(in srgb,var(--gc) 45%,var(--line)); border-left:6px solid var(--gc); border-radius:12px; background:color-mix(in srgb,var(--gc) 9%,var(--surface)) }
-nav.tabs .grp .glabel{ flex:0 0 100%; background:var(--gc); color:var(--accent-ink,#fff); font-size:.8rem; padding:.3rem .7rem; border-radius:8px; letter-spacing:.1em; margin:0 0 .15rem }
-.grp.craft{ --gc:#2E8B57 } .grp.trade{ --gc:#C9741F } .grp.backup{ --gc:#8A5CC2 }
-nav.tabs .glabel{ font-size:.66rem; text-transform:uppercase; letter-spacing:.09em; color:var(--muted); align-self:center; font-weight:700; margin-right:.1rem }
 details.cx>summary{ cursor:pointer; list-style:none; display:flex; align-items:center; gap:.5rem }
 details.cx>summary::-webkit-details-marker{ display:none }
 details.cx>summary::before{ content:'▸'; color:var(--muted); font-size:1rem; transition:transform .15s; flex:none }
@@ -110,7 +104,13 @@ details.cx>summary>*{ margin:0 }
 details.cx>summary>.row{ flex:1 }
 details.cx[open]>summary{ margin-bottom:.7rem }
 details.cx.cxsub{ margin-top:.9rem; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:.7rem 1rem }
-details.cx.cxsub>summary h2{ font-size:1.25rem }
+details.cx{ background:var(--surface); border-radius:12px; padding:.7rem 1rem; margin:.6rem 0 }
+details.cx>summary{ font-family:"Alegreya SC",Georgia,serif; font-size:1.35rem; font-weight:700; line-height:1.15; letter-spacing:.01em }
+details.cx>summary h2,details.cx>summary h3{ font-size:inherit !important; border:0 !important; padding:0 !important; margin:0 !important; display:block; font-family:inherit }
+details.cx>summary .row{ margin:0 }
+details.cx>summary::before{ font-size:.9rem }
+details.cx.cxsub>summary h2{ border:0 }
+
 details.cx.cxsec,details.cx.cxsub{ background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:.7rem 1rem; box-shadow:var(--shadow) }
 details.cx.cxsec{ margin-top:.8rem }
 details.cx.cxsec:not([open]){ padding-bottom:.9rem }
@@ -127,6 +127,15 @@ details.cx.cxsec:not([open]){ padding-bottom:.9rem }
 .sheet{ margin-top:1.2rem }
 @media (max-width:700px){ .cs-grid{ grid-template-columns:1fr } }
 @media print{ header.top, nav.tabs, footer, .noprint, .toast{ display:none !important } body{ background:#fff !important; color:#000 } main{ padding:0 !important; max-width:none } *{ -webkit-print-color-adjust:exact; print-color-adjust:exact } .sheet{ page-break-after:always; break-after:page; margin:0 } .sheet:last-child{ page-break-after:auto; break-after:auto } .cs-box p{ font-size:.74rem; line-height:1.25 } .cs-box{ padding:.3rem .5rem; margin-bottom:.25rem; box-shadow:none } .cs-box b{ font-size:.85rem } .cs-h{ margin:.5rem 0 .3rem; font-size:.9rem } .cs-head{ padding:.35rem .8rem; font-size:1rem } .cs-sub{ margin:.2rem 0 0; font-size:.8rem } .cs-t td,.cs-t th{ padding:.25rem .45rem !important; font-size:.78rem } .cs-foot{ margin-top:.5rem } .cs-n{ width:1.3rem; height:1.3rem; font-size:.75rem } @page{ margin:.4in } }
+nav.tabs{ max-width:1240px; margin:0 auto; padding:0 1rem .45rem }
+.gbar{ display:flex; gap:.35rem; flex-wrap:wrap; margin-bottom:.35rem }
+.gb{ font:inherit; font-size:.78rem; font-weight:800; text-transform:uppercase; letter-spacing:.09em; cursor:pointer; padding:.28rem .8rem; border-radius:8px; border:1px solid color-mix(in srgb,var(--gc) 55%,var(--line)); background:color-mix(in srgb,var(--gc) 12%,var(--surface)); color:var(--ink) }
+.gb.on{ background:var(--gc); color:var(--accent-ink,#fff); border-color:var(--gc) }
+nav.tabs .grp{ display:none; flex-wrap:wrap; gap:.3rem .25rem; padding:.35rem .5rem; border-left:6px solid var(--gc); border-radius:10px; background:color-mix(in srgb,var(--gc) 10%,var(--surface)) }
+nav.tabs .grp.show{ display:flex }
+.gb.plan{ --gc:var(--g-plan) } .gb.thief{ --gc:var(--g-thief) } .gb.ref{ --gc:var(--g-ref) }
+.grp.craft,.gb.craft{ --gc:#2E8B57 } .grp.trade,.gb.trade{ --gc:#C9741F } .grp.backup,.gb.backup{ --gc:#8A5CC2 }
+[data-sub],details.cx,details.panel{ scroll-margin-top:8rem }
 nav.tabs a{ white-space:nowrap; text-decoration:none; color:var(--muted); padding:.3rem .65rem; border-radius:999px; font-size:.92rem; border:1px solid transparent }
 nav.tabs a:hover{ color:var(--ink); border-color:var(--line) }
 nav.tabs a[aria-current="page"]{ color:var(--accent-ink); background:var(--gc,var(--accent)); }
@@ -328,7 +337,8 @@ details.panel summary{ cursor:pointer }
 .subnav{ margin:0 0 1rem; gap:.4rem }
 @media (max-width:640px){ .sub{ scroll-margin-top:10px } }
 footer{ max-width:1240px; margin:0 auto; padding:0 1rem 2rem; color:var(--muted); font-size:.85rem }
-@media (max-width:640px){ header.top{ position:static } .bar label[for=theme]{ display:none } .brand b{ font-size:1.05rem } .bar select{ max-width:9.5rem } main{ padding:1rem .7rem 4rem } .bar{ padding:.5rem .7rem } nav.tabs{ padding:0 .7rem .45rem } td.wide{ min-width:200px } }
+@media (max-width:640px){ .bar label[for=theme]{ display:none } .brand b{ font-size:1.05rem } .bar select{ max-width:9.5rem } main{ padding:1rem .7rem 4rem } .bar{ padding:.5rem .7rem } nav.tabs{ padding:0 .7rem .45rem } td.wide{ min-width:200px } }
+@media (max-width:640px){ .brand b{ white-space:nowrap; font-size:1rem } .brand .tagline,.bar .ver,.bar .chip,.bar label[for=theme]{ display:none !important } .gbar{ flex-wrap:nowrap; gap:.2rem } .gb{ font-size:.62rem; padding:.25rem .2rem; letter-spacing:.02em; flex:1 } nav.tabs{ padding:0 .7rem .35rem } nav.tabs .grp{ flex-wrap:nowrap; overflow-x:auto; gap:.2rem } nav.tabs a{ font-size:.8rem !important; padding:.22rem .5rem !important } }
 </style>
 </head>
 <body>
@@ -347,12 +357,13 @@ footer{ max-width:1240px; margin:0 auto; padding:0 1rem 2rem; color:var(--muted)
     </select>
   </div>
   <nav class="tabs" aria-label="Sections">
-    <div class="grp plan"><span class="glabel">Plan</span><a href="#home"><i class="ni">🏠</i>Home</a><a href="#leveling"><i class="ni">📈</i>Route</a><a href="#levelguide"><i class="ni">📖</i>Leveling guide</a><a href="#zones"><i class="ni">🗺️</i>Zones &amp; map</a><a href="#home-base"><i class="ni">🏡</i>Home base</a></div>
-    <div class="grp thief"><span class="glabel">Thief</span><a href="#guilds"><i class="ni">🗡️</i>Guilds &amp; Kari</a><a href="#thieving"><i class="ni">🫳</i>Pickpocketing</a><a href="#loot"><i class="ni">💎</i>Loot &amp; refuges</a><a href="#digs"><i class="ni">🧭</i>Treasure maps</a></div>
-    <div class="grp ref"><span class="glabel">Build</span><a href="#sorc-guide"><i class="ni">🔮</i>Sorcerer guide</a><a href="#buildtips"><i class="ni">⚔️</i>Build &amp; tips</a><a href="#abilities-glyphs"><i class="ni">🌀</i>Abilities &amp; glyphs</a></div>
-    <div class="grp craft"><span class="glabel">Craft</span><a href="#crafting"><i class="ni">⚒️</i>Crafting guide</a><a href="#crafttables"><i class="ni">🪵</i>Crafting tables</a></div>
-    <div class="grp trade"><span class="glabel">Trade</span><a href="#traders"><i class="ni">🧾</i>Bargain guide</a><a href="#guild-traders"><i class="ni">🏪</i>Guild traders</a><a href="#cheatsheet"><i class="ni">📄</i>Cheat sheet</a></div>
-    <div class="grp backup track"><span class="glabel">Track</span><a href="#progress"><i class="ni">✅</i>Progress</a><a href="#storage"><i class="ni">🎒</i>Storage</a><a href="#log"><i class="ni">📝</i>Loot log</a><a href="#reference"><i class="ni">📚</i>Reference</a><a href="#backup"><i class="ni">💾</i>Backup</a></div>
+    <div class="gbar"><button type="button" class="gb plan" data-g="plan">Plan</button><button type="button" class="gb thief" data-g="thief">Thief</button><button type="button" class="gb ref" data-g="ref">Build</button><button type="button" class="gb craft" data-g="craft">Craft</button><button type="button" class="gb trade" data-g="trade">Trade</button><button type="button" class="gb backup" data-g="backup">Track</button></div>
+    <div class="grp plan" data-g="plan"><a href="#home"><i class="ni">🏠</i>Home</a><a href="#leveling"><i class="ni">📈</i>Route</a><a href="#levelguide"><i class="ni">📖</i>Leveling guide</a><a href="#zones"><i class="ni">🗺️</i>Zones &amp; map</a><a href="#home-base"><i class="ni">🏡</i>Home base</a></div>
+    <div class="grp thief" data-g="thief"><a href="#guilds"><i class="ni">🗡️</i>Guilds &amp; Kari</a><a href="#thieving"><i class="ni">🫳</i>Pickpocketing</a><a href="#loot"><i class="ni">💎</i>Loot &amp; refuges</a><a href="#digs"><i class="ni">🧭</i>Treasure maps</a></div>
+    <div class="grp ref" data-g="ref"><a href="#sorc-guide"><i class="ni">🔮</i>Sorcerer guide</a><a href="#buildtips"><i class="ni">⚔️</i>Build &amp; tips</a><a href="#abilities-glyphs"><i class="ni">🌀</i>Abilities &amp; glyphs</a></div>
+    <div class="grp craft" data-g="craft"><a href="#crafting"><i class="ni">⚒️</i>Crafting guide</a><a href="#crafttables"><i class="ni">🪵</i>Crafting tables</a></div>
+    <div class="grp trade" data-g="trade"><a href="#traders"><i class="ni">🧾</i>Bargain guide</a><a href="#guild-traders"><i class="ni">🏪</i>Guild traders</a><a href="#cheatsheet"><i class="ni">📄</i>Cheat sheet</a></div>
+    <div class="grp backup track" data-g="backup"><a href="#progress"><i class="ni">✅</i>Progress</a><a href="#storage"><i class="ni">🎒</i>Storage</a><a href="#log"><i class="ni">📝</i>Loot log</a><a href="#reference"><i class="ni">📚</i>Reference</a><a href="#backup"><i class="ni">💾</i>Backup</a></div>
   </nav>
 </header>
 <main id="app" tabindex="-1"></main>
@@ -365,8 +376,9 @@ footer{ max-width:1240px; margin:0 auto; padding:0 1rem 2rem; color:var(--muted)
 "use strict";
 const DATA = JSON.parse(document.getElementById('data').textContent);
 const KEY = 'esoFieldManual:v1';
-const VERSION = '2.0.23';
+const VERSION = '2.0.24';
 const CHANGELOG = [
+ ['2.0.24','7 Dec 2026',['One consistent section style everywhere: every collapsible section/subsection now uses the Crafting-tables look (tinted colour bar, large display font, no underline), including the Crafting guide, Sorcerer guide, Bargain guide and Storage panels','Slimmer sticky header: the six group buttons (Plan, Thief, Build, Craft, Trade, Track) sit in one row and only the tabs of the selected group show underneath; the whole header stays visible while you scroll (about 130px, on phones too)','Jumping to a section no longer hides it behind the sticky header']],
  ['2.0.23','6 Dec 2026',['New Trade > Cheat sheet tab: your two-sided Trading & Bargain Hunter’s PDF (front: 4-step search workflow + 6 quick-gold tips; back: cheap-source tiers, 5 add-ons, 3 gear/loot rules) as a printable page with a Print button that prints one side per sheet','Navigation is now six independent colour cards, each with a filled header: Plan, Thief, Build, Craft, Trade, Track (3 columns on desktop, 2 on tablets, 1 on phones); the header scrolls with the page','Trade split into Bargain guide and Guild traders']],
  ['2.0.22','6 Dec 2026',['Fixed: collapsible sections lost their colour borders in v2.0.21 – every section, panel and tab section now has a coloured left bar again (existing colours kept, plain ones get a rotating colour)']],
  ['2.0.21','6 Dec 2026',['Less text wall: every section, panel and long table is now collapsible and collapsed by default (open/closed state is remembered while you use the codex; the My route page stays open)','Navigation regrouped under Plan / Thief / Build / Craft & trade / Track labels, with 20 tabs instead of 14: Route, Leveling guide, Zones & map, Home base, Pickpocketing, Loot & refuges, Sorcerer guide, Build & tips, Abilities & glyphs, Crafting guide, Crafting tables, Reference','Treasure maps: the 421-row table sits behind one Show the full table section','Old links and bookmarks (#sorc, #map, #homebase, #craftpro and so on) still land on the right tab']],
@@ -471,6 +483,8 @@ function render(){
 }
 const OPEN=new Set(['route']);
 document.addEventListener('toggle',e=>{ const d=e.target; if(d&&d.dataset&&d.dataset.k){ if(d.open) OPEN.add(d.dataset.k); else OPEN.delete(d.dataset.k); } },true);
+function showG(g){ document.querySelectorAll('nav.tabs .grp').forEach(x=>x.classList.toggle('show',x.dataset.g===g)); document.querySelectorAll('.gbar .gb').forEach(x=>x.classList.toggle('on',x.dataset.g===g)); }
+document.addEventListener('click',e=>{ const b=e.target.closest('.gb'); if(b) showG(b.dataset.g); });
 function openUp(el){ for(let d=el.closest('details');d;d=d.parentElement&&d.parentElement.closest('details')) d.open=true; }
 function collapsify(app,v){
   if(v==='home'||v==='log'||v==='cheatsheet') return;
@@ -480,12 +494,13 @@ function collapsify(app,v){
   [...app.querySelectorAll('.section,.panel')].forEach(el=>{ if(!el.isConnected||el.closest('.rstep,.qguide,details:not(.cx)')) return; if(el.tagName==='DETAILS') return; const f=first(el); if(!f||(el.textContent||'').length<320) return; mk(el,[f],'cxsec',v+'|'+(f.textContent||'').trim().slice(0,50)); });
   app.querySelectorAll('.tablewrap').forEach(tw=>{ const pd=tw.closest('details'); if((pd&&!pd.classList.contains('cxsub'))||tw.querySelectorAll('tbody tr').length<25) return; const n=tw.querySelectorAll('tbody tr').length; const d=document.createElement('details'); d.className='cx cxsec'; d.dataset.k=v+'|tbl|'+n; const sm=document.createElement('summary'); sm.innerHTML='<h3>📋 Show the full table ('+n+' rows)</h3>'; d.append(sm); const pre=[]; let pv=tw.previousElementSibling; while(pv&&(pv.classList.contains('controls')||pv.matches('p.small,p.muted'))){ pre.unshift(pv); pv=pv.previousElementSibling; } tw.replaceWith(d); pre.forEach(x=>d.append(x)); d.append(tw); });
   const PAL=['#3A92FF','#A02EF7','#2DC50E','#CCAA1A','#E0645A','#18B2A6']; let pi=0;
-  app.querySelectorAll('details').forEach(d=>{ if(d.closest('.rstep')||d.classList.contains('qarea')||d.classList.contains('qextra')) return; const st=d.getAttribute('style')||''; if(!/border/.test(st)){ const c=PAL[pi%PAL.length]; d.style.borderLeft='6px solid '+c; d.style.background='linear-gradient(90deg,color-mix(in srgb,'+c+' 16%,var(--surface)),var(--surface) 60%)'; } pi++; });
+  app.querySelectorAll('details').forEach(d=>{ if(d.closest('.rstep')||d.classList.contains('qarea')||d.classList.contains('qextra')) return; const st=d.getAttribute('style')||''; const m=st.match(/border(?:-left|-top)?:\s*\d+px solid\s*([^;]+)/); const c=m?m[1].trim():PAL[pi%PAL.length]; pi++; d.classList.add('cx'); d.style.borderTop=''; d.style.border='1px solid var(--line)'; d.style.borderLeft='6px solid '+c; d.style.background='linear-gradient(90deg,color-mix(in srgb,'+c+' 16%,var(--surface)),var(--surface) 60%)'; });
   app.querySelectorAll('details').forEach(d=>{ if(d.closest('.rstep')) return; if(!d.dataset.k){ const sm=d.querySelector(':scope>summary'); d.dataset.k=v+'|'+(sm?sm.textContent.trim().slice(0,50):''); } d.open=OPEN.has(d.dataset.k); });
 }
 function renderNow(){
   const v=current();
   document.querySelectorAll('nav.tabs a').forEach(a=>{ if(a.getAttribute('href')==='#'+v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  { const ca=document.querySelector('nav.tabs a[aria-current="page"]'); showG(ca?ca.closest('.grp').dataset.g:'plan'); }
   const host=$('#app');
   host.dataset.ticks=(TRACKERS.includes(v)||v==='storage'||v==='guilds'||v==='leveling'||v==='quests'||S.settings.ticks)?'on':'off';
   host.innerHTML='<div class="view">'+(R[v]||R.home)()+'</div>';
