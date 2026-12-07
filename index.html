@@ -86,7 +86,7 @@ img{ max-width:100% }
 
 /* ---------- Header & nav ---------- */
 body::before{ content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:var(--surface); }
-header.top{ position:sticky; top:env(safe-area-inset-top,0px); z-index:9; background:var(--surface); border-bottom:1px solid var(--line); }
+header.top{ position:static; z-index:9; background:var(--surface); border-bottom:1px solid var(--line); }
 .bar{ display:flex; align-items:center; gap:.8rem; padding:.55rem 1rem; max-width:1240px; margin:0 auto; }
 .brand{ display:flex; align-items:center; gap:.55rem; text-decoration:none; color:var(--ink) }
 .brand .key{ width:30px; height:30px; display:grid; place-items:center; border-radius:50%; background:var(--accent); color:var(--accent-ink); font-size:16px }
@@ -96,9 +96,11 @@ header.top{ position:sticky; top:env(safe-area-inset-top,0px); z-index:9; backgr
 .brand b{ font-family:"Alegreya SC",Georgia,serif; font-size:1.25rem }
 .bar .spacer{ flex:1 }
 .bar select{ background:var(--surface2); border:1px solid var(--line); border-radius:8px; padding:.3rem .5rem; font-size:.9rem }
-nav.tabs{ display:flex; flex-wrap:wrap; gap:.35rem .25rem; padding:0 1rem .55rem; max-width:1240px; margin:0 auto }
-nav.tabs .grp{ display:flex; flex-wrap:wrap; gap:.35rem .25rem; padding-right:.6rem; margin-right:.4rem; border-right:1px solid var(--line) }
-nav.tabs .grp:last-child{ border-right:0 }
+nav.tabs{ display:grid; grid-template-columns:repeat(3,1fr); gap:.5rem; padding:0 1rem .7rem; max-width:1240px; margin:0 auto }
+@media (max-width:980px){ nav.tabs{ grid-template-columns:repeat(2,1fr) } } @media (max-width:560px){ nav.tabs{ grid-template-columns:1fr } }
+nav.tabs .grp{ display:flex; flex-wrap:wrap; align-content:flex-start; gap:.35rem .25rem; padding:.45rem .6rem .55rem; border:1px solid color-mix(in srgb,var(--gc) 45%,var(--line)); border-left:6px solid var(--gc); border-radius:12px; background:color-mix(in srgb,var(--gc) 9%,var(--surface)) }
+nav.tabs .grp .glabel{ flex:0 0 100%; background:var(--gc); color:var(--accent-ink,#fff); font-size:.8rem; padding:.3rem .7rem; border-radius:8px; letter-spacing:.1em; margin:0 0 .15rem }
+.grp.craft{ --gc:#2E8B57 } .grp.trade{ --gc:#C9741F } .grp.backup{ --gc:#8A5CC2 }
 nav.tabs .glabel{ font-size:.66rem; text-transform:uppercase; letter-spacing:.09em; color:var(--muted); align-self:center; font-weight:700; margin-right:.1rem }
 details.cx>summary{ cursor:pointer; list-style:none; display:flex; align-items:center; gap:.5rem }
 details.cx>summary::-webkit-details-marker{ display:none }
@@ -109,8 +111,22 @@ details.cx>summary>.row{ flex:1 }
 details.cx[open]>summary{ margin-bottom:.7rem }
 details.cx.cxsub{ margin-top:.9rem; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:.7rem 1rem }
 details.cx.cxsub>summary h2{ font-size:1.25rem }
+details.cx.cxsec,details.cx.cxsub{ background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:.7rem 1rem; box-shadow:var(--shadow) }
 details.cx.cxsec{ margin-top:.8rem }
 details.cx.cxsec:not([open]){ padding-bottom:.9rem }
+
+.cs-head{ display:flex; justify-content:space-between; align-items:baseline; gap:1rem; flex-wrap:wrap; background:var(--accent); color:var(--accent-ink); padding:.7rem 1rem; border-radius:10px; font-family:"Alegreya SC",Georgia,serif; font-size:1.15rem }
+.cs-head span{ font-size:.85rem; opacity:.9 }
+.cs-sub{ margin:.4rem 0 .2rem; font-style:italic; color:var(--muted) }
+.cs-h{ margin:1rem 0 .5rem; font-size:1rem; text-transform:uppercase; letter-spacing:.06em; border-bottom:2px solid var(--line); padding-bottom:.2rem }
+.cs-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:.5rem .7rem; align-items:start }
+.cs-box{ display:flex; gap:.6rem; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:.5rem .7rem; margin-bottom:.4rem; break-inside:avoid }
+.cs-box p{ margin:.15rem 0 0; font-size:.85rem; line-height:1.35 }
+.cs-n{ flex:none; width:1.6rem; height:1.6rem; border-radius:50%; color:#fff; font-weight:800; display:grid; place-items:center; font-size:.85rem }
+.cs-foot{ margin-top:1rem; text-align:center; font-size:.75rem; color:var(--muted) }
+.sheet{ margin-top:1.2rem }
+@media (max-width:700px){ .cs-grid{ grid-template-columns:1fr } }
+@media print{ header.top, nav.tabs, footer, .noprint, .toast{ display:none !important } body{ background:#fff !important; color:#000 } main{ padding:0 !important; max-width:none } *{ -webkit-print-color-adjust:exact; print-color-adjust:exact } .sheet{ page-break-after:always; break-after:page; margin:0 } .sheet:last-child{ page-break-after:auto; break-after:auto } .cs-box p{ font-size:.74rem; line-height:1.25 } .cs-box{ padding:.3rem .5rem; margin-bottom:.25rem; box-shadow:none } .cs-box b{ font-size:.85rem } .cs-h{ margin:.5rem 0 .3rem; font-size:.9rem } .cs-head{ padding:.35rem .8rem; font-size:1rem } .cs-sub{ margin:.2rem 0 0; font-size:.8rem } .cs-t td,.cs-t th{ padding:.25rem .45rem !important; font-size:.78rem } .cs-foot{ margin-top:.5rem } .cs-n{ width:1.3rem; height:1.3rem; font-size:.75rem } @page{ margin:.4in } }
 nav.tabs a{ white-space:nowrap; text-decoration:none; color:var(--muted); padding:.3rem .65rem; border-radius:999px; font-size:.92rem; border:1px solid transparent }
 nav.tabs a:hover{ color:var(--ink); border-color:var(--line) }
 nav.tabs a[aria-current="page"]{ color:var(--accent-ink); background:var(--gc,var(--accent)); }
@@ -334,8 +350,9 @@ footer{ max-width:1240px; margin:0 auto; padding:0 1rem 2rem; color:var(--muted)
     <div class="grp plan"><span class="glabel">Plan</span><a href="#home"><i class="ni">🏠</i>Home</a><a href="#leveling"><i class="ni">📈</i>Route</a><a href="#levelguide"><i class="ni">📖</i>Leveling guide</a><a href="#zones"><i class="ni">🗺️</i>Zones &amp; map</a><a href="#home-base"><i class="ni">🏡</i>Home base</a></div>
     <div class="grp thief"><span class="glabel">Thief</span><a href="#guilds"><i class="ni">🗡️</i>Guilds &amp; Kari</a><a href="#thieving"><i class="ni">🫳</i>Pickpocketing</a><a href="#loot"><i class="ni">💎</i>Loot &amp; refuges</a><a href="#digs"><i class="ni">🧭</i>Treasure maps</a></div>
     <div class="grp ref"><span class="glabel">Build</span><a href="#sorc-guide"><i class="ni">🔮</i>Sorcerer guide</a><a href="#buildtips"><i class="ni">⚔️</i>Build &amp; tips</a><a href="#abilities-glyphs"><i class="ni">🌀</i>Abilities &amp; glyphs</a></div>
-    <div class="grp craft"><span class="glabel">Craft &amp; trade</span><a href="#crafting"><i class="ni">⚒️</i>Crafting guide</a><a href="#crafttables"><i class="ni">🪵</i>Crafting tables</a><a href="#traders"><i class="ni">🏪</i>Traders</a><a href="#storage"><i class="ni">🎒</i>Storage</a></div>
-    <div class="grp backup track"><span class="glabel">Track</span><a href="#progress"><i class="ni">✅</i>Progress</a><a href="#log"><i class="ni">📝</i>Loot log</a><a href="#reference"><i class="ni">📚</i>Reference</a><a href="#backup"><i class="ni">💾</i>Backup</a></div>
+    <div class="grp craft"><span class="glabel">Craft</span><a href="#crafting"><i class="ni">⚒️</i>Crafting guide</a><a href="#crafttables"><i class="ni">🪵</i>Crafting tables</a></div>
+    <div class="grp trade"><span class="glabel">Trade</span><a href="#traders"><i class="ni">🧾</i>Bargain guide</a><a href="#guild-traders"><i class="ni">🏪</i>Guild traders</a><a href="#cheatsheet"><i class="ni">📄</i>Cheat sheet</a></div>
+    <div class="grp backup track"><span class="glabel">Track</span><a href="#progress"><i class="ni">✅</i>Progress</a><a href="#storage"><i class="ni">🎒</i>Storage</a><a href="#log"><i class="ni">📝</i>Loot log</a><a href="#reference"><i class="ni">📚</i>Reference</a><a href="#backup"><i class="ni">💾</i>Backup</a></div>
   </nav>
 </header>
 <main id="app" tabindex="-1"></main>
@@ -348,8 +365,10 @@ footer{ max-width:1240px; margin:0 auto; padding:0 1rem 2rem; color:var(--muted)
 "use strict";
 const DATA = JSON.parse(document.getElementById('data').textContent);
 const KEY = 'esoFieldManual:v1';
-const VERSION = '2.0.21';
+const VERSION = '2.0.23';
 const CHANGELOG = [
+ ['2.0.23','6 Dec 2026',['New Trade > Cheat sheet tab: your two-sided Trading & Bargain Hunter’s PDF (front: 4-step search workflow + 6 quick-gold tips; back: cheap-source tiers, 5 add-ons, 3 gear/loot rules) as a printable page with a Print button that prints one side per sheet','Navigation is now six independent colour cards, each with a filled header: Plan, Thief, Build, Craft, Trade, Track (3 columns on desktop, 2 on tablets, 1 on phones); the header scrolls with the page','Trade split into Bargain guide and Guild traders']],
+ ['2.0.22','6 Dec 2026',['Fixed: collapsible sections lost their colour borders in v2.0.21 – every section, panel and tab section now has a coloured left bar again (existing colours kept, plain ones get a rotating colour)']],
  ['2.0.21','6 Dec 2026',['Less text wall: every section, panel and long table is now collapsible and collapsed by default (open/closed state is remembered while you use the codex; the My route page stays open)','Navigation regrouped under Plan / Thief / Build / Craft & trade / Track labels, with 20 tabs instead of 14: Route, Leveling guide, Zones & map, Home base, Pickpocketing, Loot & refuges, Sorcerer guide, Build & tips, Abilities & glyphs, Crafting guide, Crafting tables, Reference','Treasure maps: the 421-row table sits behind one Show the full table section','Old links and bookmarks (#sorc, #map, #homebase, #craftpro and so on) still land on the right tab']],
  ['2.0.20','6 Dec 2026',['Bargain guide: new How to pick a trading guild section (size, age, trader, structure, dues, 5-slot rule; skill-line guilds do not count)','Corrected Travel to Player: works for friends, guildmates and group members only']],
  ['2.0.19','6 Dec 2026',['New Complete crafting guide (Crafting tab, first section): your crafting plan, certification and writs with tick boxes, Master Writs and Writ Vouchers, one section for each of the 7 professions (what it makes, materials, all passives, leveling), glyph list, Provisioning leveling table and magicka food, research and trait tables with your first research targets, and a filterable crafted-sets table (80+ sets)']],
@@ -383,10 +402,10 @@ const CHANGELOG = [
  ['1.1','27 Nov 2026',['Zone dropdown added','Anvil Outlaws Refuge moved to Gold Coast']],
  ['1.0','27 Nov 2026',['First web version: Zone guide, worth-it flags, themes, loot log, backups']]];
 const TRACKERS=['progress','log'];
-const VIEWS = ['home','leveling','levelguide','zones','home-base','guilds','thieving','loot','digs','sorc-guide','buildtips','abilities-glyphs','storage','crafting','crafttables','traders','reference','progress','log','backup'];
+const VIEWS = ['home','leveling','levelguide','zones','home-base','guilds','thieving','loot','digs','sorc-guide','buildtips','abilities-glyphs','storage','crafting','crafttables','traders','guild-traders','cheatsheet','reference','progress','log','backup'];
 const COMBO={leveling:[['route','My route']],levelguide:[['levelref','Leveling guide']],zones:[['map','World map'],['zone','Zone guide']],'home-base':[['homebase','Home base']],guilds:[['guildsx','Thief & Assassin'],['kari','Kari’s Hit List']],
  thieving:[['pickpocket','Pickpocketing']],loot:[['values','Loot values'],['refuges','Outlaws Refuges']],'sorc-guide':[['sorc','Sorcerer DPS guide']],buildtips:[['build','Build guide'],['tips','Tips']],'abilities-glyphs':[['glyphs','Glyph calculator'],['abilities','Abilities']],
- crafting:[['craftguide','Complete guide']],crafttables:[['craftpro','Professions'],['craftmats','Materials'],['craftmake','What crafts what']],traders:[['bargain','Bargain guide'],['tradelist','Guild traders']],reference:[['icons','Map icons'],['archive','Archive']],progress:[['progressx','Progress'],['daily','Daily routine']]};
+ crafting:[['craftguide','Complete guide']],crafttables:[['craftpro','Professions'],['craftmats','Materials'],['craftmake','What crafts what']],traders:[['bargain','Bargain guide']],'guild-traders':[['tradelist','Guild traders']],reference:[['icons','Map icons'],['archive','Archive']],progress:[['progressx','Progress'],['daily','Daily routine']]};
 const ALIAS={quests:'leveling',levelref:'levelguide'}; Object.entries(COMBO).forEach(([v,subs])=>subs.forEach(([k])=>{ ALIAS[k]=v; }));
 let pendingSub=null;
 
@@ -454,12 +473,14 @@ const OPEN=new Set(['route']);
 document.addEventListener('toggle',e=>{ const d=e.target; if(d&&d.dataset&&d.dataset.k){ if(d.open) OPEN.add(d.dataset.k); else OPEN.delete(d.dataset.k); } },true);
 function openUp(el){ for(let d=el.closest('details');d;d=d.parentElement&&d.parentElement.closest('details')) d.open=true; }
 function collapsify(app,v){
-  if(v==='home'||v==='log') return;
+  if(v==='home'||v==='log'||v==='cheatsheet') return;
   const mk=(el,sumNodes,cls,key)=>{ const d=document.createElement('details'); [...el.attributes].forEach(a=>d.setAttribute(a.name,a.value)); d.className=((el.className||'')+' cx '+cls).trim(); d.dataset.k=key; const sm=document.createElement('summary'); sumNodes.forEach(n=>sm.append(n)); d.append(sm); while(el.firstChild) d.append(el.firstChild); el.replaceWith(d); return d; };
   const subs=[...app.querySelectorAll('section.sub')]; subs.forEach(sec=>{ if(subs.length<2) return; const h=sec.querySelector(':scope>h2'); if(!h) return; mk(sec,[h],'cxsub',v+'|sub|'+sec.dataset.sub); });
   const first=n=>{ const c=n.firstElementChild; return c&&(c.tagName==='H3'?c:(c.classList.contains('row')&&c.querySelector('h3')&&c.firstElementChild&&c.firstElementChild.tagName==='H3'?c:null)); };
   [...app.querySelectorAll('.section,.panel')].forEach(el=>{ if(!el.isConnected||el.closest('.rstep,.qguide,details:not(.cx)')) return; if(el.tagName==='DETAILS') return; const f=first(el); if(!f||(el.textContent||'').length<320) return; mk(el,[f],'cxsec',v+'|'+(f.textContent||'').trim().slice(0,50)); });
   app.querySelectorAll('.tablewrap').forEach(tw=>{ const pd=tw.closest('details'); if((pd&&!pd.classList.contains('cxsub'))||tw.querySelectorAll('tbody tr').length<25) return; const n=tw.querySelectorAll('tbody tr').length; const d=document.createElement('details'); d.className='cx cxsec'; d.dataset.k=v+'|tbl|'+n; const sm=document.createElement('summary'); sm.innerHTML='<h3>📋 Show the full table ('+n+' rows)</h3>'; d.append(sm); const pre=[]; let pv=tw.previousElementSibling; while(pv&&(pv.classList.contains('controls')||pv.matches('p.small,p.muted'))){ pre.unshift(pv); pv=pv.previousElementSibling; } tw.replaceWith(d); pre.forEach(x=>d.append(x)); d.append(tw); });
+  const PAL=['#3A92FF','#A02EF7','#2DC50E','#CCAA1A','#E0645A','#18B2A6']; let pi=0;
+  app.querySelectorAll('details').forEach(d=>{ if(d.closest('.rstep')||d.classList.contains('qarea')||d.classList.contains('qextra')) return; const st=d.getAttribute('style')||''; if(!/border/.test(st)){ const c=PAL[pi%PAL.length]; d.style.borderLeft='6px solid '+c; d.style.background='linear-gradient(90deg,color-mix(in srgb,'+c+' 16%,var(--surface)),var(--surface) 60%)'; } pi++; });
   app.querySelectorAll('details').forEach(d=>{ if(d.closest('.rstep')) return; if(!d.dataset.k){ const sm=d.querySelector(':scope>summary'); d.dataset.k=v+'|'+(sm?sm.textContent.trim().slice(0,50):''); } d.open=OPEN.has(d.dataset.k); });
 }
 function renderNow(){
@@ -506,7 +527,7 @@ function counts(){
    ['Pickpocket specials collected',DATA.npc.filter(r=>chk(r.id)).length,DATA.npc.length,'var(--q-epic)','#pickpocket'],
    ['Hotspots tried',DATA.spots.filter(r=>chk(r.id)).length,DATA.spots.length,'var(--danger)','#pickpocket'],
    ['Thief build goals reached',DATA.build.filter(r=>chk(r.id)).length,DATA.build.length,'var(--accent)','#build'],
-   ['Guild traders browsed',DATA.traders.filter(r=>chk(r.id)).length,DATA.traders.length,'var(--g-ref)','#traders'],
+   ['Guild traders browsed',DATA.traders.filter(r=>chk(r.id)).length,DATA.traders.length,'var(--g-ref)','#tradelist'],
    ['Tips in use',DATA.tips.filter(r=>chk(r.id)).length,DATA.tips.length,'var(--t-clue)','#tips']];
 }
 function worthLine(){ const typ=Math.max(1,+S.settings.typical||1), th=Math.max(0,+S.settings.threshold||0); return {typ,th,need:typ*(1+th/100)}; }
@@ -1377,6 +1398,26 @@ R.craftguide=()=>{ const blk=b=>{ const t=b[0], d=b[1];
  CGS.map(([ic,t,c,o,bl])=>`<details class="panel" style="margin:.5rem 0;border-left:6px solid ${c}" ${o?'open':''}><summary style="cursor:pointer;font-weight:700;font-size:1.05rem">${ic} ${t}</summary>${bl.map(blk).join('')}</details>`).join(''); };
 function csetRows(){ const f=CSF; return CSETS.filter(s=>f==='all'||(f==='mine'&&s[4])||(f==='low'&&s[1]>0&&s[1]<=3)||(f===s[5])).sort((a,b)=>(a[1]||99)-(b[1]||99)||a[0].localeCompare(b[0])).map(s=>`<tr><td><b>${s[0]}</b></td><td class="n">${s[1]||'?'}</td><td class="small">${s[2]}</td><td class="small">${s[3]}</td><td class="small">${s[5]}</td><td>${s[4]?'<span style="color:var(--ok);font-weight:800">✔</span>':''}</td></tr>`).join(''); }
 A.craftguide=app=>{ app.addEventListener('click',e=>{ const b=e.target.closest('[data-csf]'); if(!b) return; CSF=b.dataset.csf; app.querySelectorAll('[data-csf]').forEach(x=>x.classList.toggle('on',x===b)); const tb=app.querySelector('#csets'); if(tb) tb.innerHTML=csetRows(); }); };
+
+/* ---- Printable cheat sheet ---- */
+R.cheatsheet=()=>{
+ const step=(n,t,b,c)=>`<div class="cs-box" style="border-left:6px solid ${c}"><span class="cs-n" style="background:${c}">${n}</span><div><b>${t}</b><p>${b}</p></div></div>`;
+ const S1=[['Check live deals outside the game first','Before paying gold for teleports, open <b>us.tamrieltradecentre.com</b> (PC → NA or EU). Search the exact recipe, motif or material and sort by <b>Price (lowest first)</b>. Check <b>Last Seen</b>: prefer listings from the last 1–6 hours. Note the top 2–3 cheapest <b>zone and trader names</b>.'],['Travel to the trader’s zone for free','Press <b>G</b> (Guilds) or <b>O</b> (Friends). Find an online <b>friend or guildmate</b> in the target zone, right-click → <b>Travel to Player</b>: you land at the nearest wayshrine free. Joining 2–3 large trading guilds gives you hundreds of free teleport anchors.'],['Filter at the kiosk and compare unit prices','Open the guild trader, type the item name, press <b>R</b>. Always sort by <b>Unit Price</b>, not total stack price. For recipes and motifs enable <b>Unknown Only</b> so you never buy a duplicate.'],['Verify against add-on averages before you buy','Hover the listing and read the TTC / Master Merchant / Arkadius tooltip. Buy only at or below the <b>Suggested Price</b>. If it is gone, check the 4–6 neighbouring traders in the same plaza before porting to a backup zone.']];
+ const C1=['#3A92FF','#A02EF7','#2DC50E','#E0645A'];
+ const G=[['Do daily crafting writs','Certify in all 7 crafts (Davon’s Watch for you). About 3 minutes a day: steady gold, <b>gold tempers</b> (Dreugh Wax, Tempering Alloy, Rosin) and Master Writs.'],['Harvest every raw node and flower','Raw mats sell for more than refined. Grab every ore, wood, cloth and rune node. Top herbs: <b>Corn Flower, Columbine, Lady’s Smock, Namira’s Rot</b>.'],['Fence stolen treasures','Steal <b>green (100g)</b> and <b>blue (250g)</b> treasures from urns, desks and safeboxes. Destroy white 40g junk to save your fence limit, then launder or sell at any <b>Outlaws Refuge</b>.'],['Check add-on prices on overland drops','Some overland weapons, jewelry, rare plans and motifs sell for thousands. Check the tooltip price before deconstructing purple drops, rare recipes or treasure maps.'],['Join a free, no-minimum trading guild','Guild Finder → Trading, <b>0g dues</b>. List raw mats, flowers and duplicate recipes slightly under the TTC Suggested Price.'],['Sell spare surveys and treasure maps','Sell maps on a guild trader. Run <b>Crafting Surveys</b> yourself: each gives 6 dense raw-material nodes in one spot.']];
+ const T=[['1 · Best deals','Outlaws Refuges &amp; wilderness traders','Sewer/trapdoor icons inside major cities (2 entrances each), <b>Abah’s Landing</b>, or kiosks by remote road wayshrines.','Cheapest green/blue recipes, motifs and raw mats. Casual guilds price 20–40% under capitals.','#2DC50E'],['2 · Hidden gems','Secondary alliance cities','<b>Stormhaven</b> (Wayrest docks), Riften, Windhelm, Marbruk, Rawl’kha, Daggerfall, Davon’s Watch, Vulkhel Guard.','Deep stock and fair prices without capital markup.','#CCAA1A'],['3 · Fixed price','NPC chefs, brewers &amp; guild stores','Inside city taverns/inns, and inside Mages / Fighters / Undaunted halls.','Instant low-level Provisioning recipes (90g–270g) and basic style stones (<b>15g each</b>: never overpay).','#3A92FF'],['4 · Window shop','Major capital hubs','<b>Mournhold, Elden Root, Vivec City, Belkarth</b>.','Biggest range of rare plans and endgame gear, highest prices. Check TTC first.','#E0645A']];
+ const AD=[['Tamriel Trade Centre (TTC)','Live listing prices in tooltips. Keep the TTC client running in the system tray.'],['Master Merchant or Arkadius’ Trade Tools','Tracks real completed sales so you know what items truly sell for.'],['AwesomeGuildStore','Better trader UI: text search, unit-price sort, quality filters, hide known recipes/motifs.'],['Dolgubon’s Lazy Writ Crafter','Crafts and turns in daily writs in seconds at any station.'],['HarvestMap','Marks ore, wood, flower and chest spawns on map and compass.']];
+ const RU=[['Rule 1: no expensive gear before CP 160','Gear stops scaling at level 50, CP 160. Wear free quest and dungeon gear until then; never spend gold tempers on it.'],['Rule 2: loot triage','<b>1st</b> research traits immediately (magnifying-glass items, esp. Training, Divines, Sharpened, Infused). <b>2nd</b> sell Ornate and white junk to NPCs. <b>3rd</b> deconstruct everything else (esp. Intricate) for Inspiration and mats.'],['Rule 3: bag space and mount early','Spend your first few thousand gold at Pack Merchants for bag slots, and visit a Stablemaster daily (250g/day) for up to +60 mount capacity.']];
+ return `<div class="noprint"><h2>📄 Trading cheat sheet</h2><p class="lede">Two printable sides: Trading &amp; Bargain Hunter’s Guide (front) and Where to Find Cheap Recipes, Materials &amp; Gear (back). Print duplex, flip on the long edge.</p><div class="row"><button class="btn" type="button" id="csprint">🖨️ Print / save as PDF</button><a class="btn ghost" href="#traders">Open the full Bargain guide</a></div></div>
+ <section class="sheet"><div class="cs-head"><b>ESO TRADING &amp; BARGAIN HUNTER’S GUIDE</b><span>Windows PC · Side 1 (front)</span></div><p class="cs-sub">How to find the cheapest recipes, materials &amp; gear + early gold-making tips</p>
+  <h3 class="cs-h">4-step in-game search workflow</h3><div class="cs-grid">${S1.map((x,i)=>step(i+1,x[0],x[1],C1[i])).join('')}</div>
+  <h3 class="cs-h">Making quick gold while leveling</h3><div class="cs-grid">${G.map((x,i)=>step(i+1,x[0],x[1],['#2DC50E','#CCAA1A','#E0645A','#3A92FF','#A02EF7','#18B2A6'][i])).join('')}</div>
+  <p class="cs-foot">Market &amp; leveling cheat sheet · Side 1 (front) · flip over for trader locations, add-ons and loot rules</p></section>
+ <section class="sheet"><div class="cs-head"><b>WHERE TO FIND CHEAP RECIPES, MATERIALS &amp; GEAR</b><span>Windows PC · Side 2 (back)</span></div><p class="cs-sub">Best trader locations · must-have add-ons · smart loot and gear rules</p>
+  <h3 class="cs-h">Cheap recipes &amp; materials, ranked best to worst</h3><div class="tablewrap"><table class="cs-t"><thead><tr><th>Tier</th><th>Where on the map</th><th>Best for</th></tr></thead><tbody>${T.map(r=>`<tr style="border-left:6px solid ${r[4]}"><td style="border-left:6px solid ${r[4]}"><b>${r[0]}</b><br><span class="small">${r[1]}</span></td><td class="small">${r[2]}</td><td class="small">${r[3]}</td></tr>`).join('')}</tbody></table></div>
+  <div class="cs-grid" style="margin-top:.8rem"><div><h3 class="cs-h">Essential Windows PC add-ons</h3><p class="small">Install via <b>Minion</b> (minion.mmoui.com).</p>${AD.map((x,i)=>step(i+1,x[0],x[1],['#3A92FF','#A02EF7','#2DC50E','#CCAA1A','#E0645A'][i])).join('')}</div><div><h3 class="cs-h">Lower-level gear &amp; loot rules (save gold)</h3>${RU.map((x,i)=>step(i+1,x[0],x[1],['#E0645A','#CCAA1A','#3A92FF'][i])).join('')}</div></div>
+  <p class="cs-foot">Market &amp; leveling cheat sheet · Side 2 (back) · print duplex, flip on long edge</p></section>`; };
+A.cheatsheet=app=>{ const b=app.querySelector('#csprint'); if(b) b.addEventListener('click',()=>window.print()); };
 
 /* ---- Bargain guide ---- */
 const BG=[
