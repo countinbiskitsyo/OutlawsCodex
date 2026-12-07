@@ -134,7 +134,7 @@ nav.tabs{ max-width:1240px; margin:0 auto; padding:0 1rem .45rem }
 nav.tabs .grp{ display:none; flex-wrap:wrap; gap:.3rem .25rem; padding:.35rem .5rem; border-left:6px solid var(--gc); border-radius:10px; background:color-mix(in srgb,var(--gc) 10%,var(--surface)) }
 nav.tabs .grp.show{ display:flex }
 .gb.plan{ --gc:var(--g-plan) } .gb.thief{ --gc:var(--g-thief) } .gb.ref{ --gc:var(--g-ref) }
-.grp.craft,.gb.craft{ --gc:#2E8B57 } .grp.trade,.gb.trade{ --gc:#C9741F } .grp.backup,.gb.backup{ --gc:#8A5CC2 }
+.grp.world,.gb.world{ --gc:#18A9A0 } .grp.home,.gb.home{ --gc:var(--accent) } nav.tabs .grp.home.show{ display:none } .grp.craft,.gb.craft{ --gc:#2E8B57 } .grp.trade,.gb.trade{ --gc:#C9741F } .grp.backup,.gb.backup{ --gc:#8A5CC2 }
 [data-sub],details.cx,details.panel{ scroll-margin-top:8rem }
 nav.tabs a{ white-space:nowrap; text-decoration:none; color:var(--muted); padding:.3rem .65rem; border-radius:999px; font-size:.92rem; border:1px solid transparent }
 nav.tabs a:hover{ color:var(--ink); border-color:var(--line) }
@@ -338,7 +338,7 @@ details.panel summary{ cursor:pointer }
 @media (max-width:640px){ .sub{ scroll-margin-top:10px } }
 footer{ max-width:1240px; margin:0 auto; padding:0 1rem 2rem; color:var(--muted); font-size:.85rem }
 @media (max-width:640px){ .bar label[for=theme]{ display:none } .brand b{ font-size:1.05rem } .bar select{ max-width:9.5rem } main{ padding:1rem .7rem 4rem } .bar{ padding:.5rem .7rem } nav.tabs{ padding:0 .7rem .45rem } td.wide{ min-width:200px } }
-@media (max-width:640px){ .brand b{ white-space:nowrap; font-size:1rem } .brand .tagline,.bar .ver,.bar .chip,.bar label[for=theme]{ display:none !important } .gbar{ flex-wrap:nowrap; gap:.2rem } .gb{ font-size:.62rem; padding:.25rem .2rem; letter-spacing:.02em; flex:1 } nav.tabs{ padding:0 .7rem .35rem } nav.tabs .grp{ flex-wrap:nowrap; overflow-x:auto; gap:.2rem } nav.tabs a{ font-size:.8rem !important; padding:.22rem .5rem !important } }
+@media (max-width:640px){ .brand b{ white-space:nowrap; font-size:1rem } .brand .tagline,.bar .ver,.bar .chip,.bar label[for=theme]{ display:none !important } .gbar{ flex-wrap:nowrap; gap:.2rem } .gb{ font-size:.62rem; padding:.25rem .1rem; letter-spacing:0; flex:1; font-size:.58rem } nav.tabs{ padding:0 .7rem .35rem } nav.tabs .grp{ flex-wrap:nowrap; overflow-x:auto; gap:.2rem } nav.tabs a{ font-size:.8rem !important; padding:.22rem .5rem !important } }
 </style>
 </head>
 <body>
@@ -357,13 +357,15 @@ footer{ max-width:1240px; margin:0 auto; padding:0 1rem 2rem; color:var(--muted)
     </select>
   </div>
   <nav class="tabs" aria-label="Sections">
-    <div class="gbar"><button type="button" class="gb plan" data-g="plan">Plan</button><button type="button" class="gb thief" data-g="thief">Thief</button><button type="button" class="gb ref" data-g="ref">Build</button><button type="button" class="gb craft" data-g="craft">Craft</button><button type="button" class="gb trade" data-g="trade">Trade</button><button type="button" class="gb backup" data-g="backup">Track</button></div>
-    <div class="grp plan" data-g="plan"><a href="#home"><i class="ni">🏠</i>Home</a><a href="#leveling"><i class="ni">📈</i>Route</a><a href="#levelguide"><i class="ni">📖</i>Leveling guide</a><a href="#zones"><i class="ni">🗺️</i>Zones &amp; map</a><a href="#home-base"><i class="ni">🏡</i>Home base</a></div>
-    <div class="grp thief" data-g="thief"><a href="#guilds"><i class="ni">🗡️</i>Guilds &amp; Kari</a><a href="#thieving"><i class="ni">🫳</i>Pickpocketing</a><a href="#loot"><i class="ni">💎</i>Loot &amp; refuges</a><a href="#digs"><i class="ni">🧭</i>Treasure maps</a></div>
+    <div class="gbar"><button type="button" class="gb home" data-g="home" data-href="#home">Home</button><button type="button" class="gb plan" data-g="plan">Plan</button><button type="button" class="gb world" data-g="world">World</button><button type="button" class="gb thief" data-g="thief">Thief</button><button type="button" class="gb ref" data-g="ref">Build</button><button type="button" class="gb craft" data-g="craft">Craft</button><button type="button" class="gb trade" data-g="trade">Trade</button><button type="button" class="gb backup" data-g="backup">Track</button></div>
+    <div class="grp home" data-g="home"><a href="#home"><i class="ni">🏠</i>Home</a></div>
+    <div class="grp plan" data-g="plan"><a href="#leveling"><i class="ni">📈</i>Route</a><a href="#levelguide"><i class="ni">📖</i>Leveling guide</a></div>
+    <div class="grp world" data-g="world"><a href="#zones"><i class="ni">🗺️</i>Zones &amp; map</a><a href="#home-base"><i class="ni">🏡</i>Home base</a><a href="#digs"><i class="ni">🧭</i>Treasure maps</a><a href="#reference"><i class="ni">📚</i>Reference</a></div>
+    <div class="grp thief" data-g="thief"><a href="#guilds"><i class="ni">🗡️</i>Guilds &amp; Kari</a><a href="#thieving"><i class="ni">🫳</i>Pickpocketing</a><a href="#loot"><i class="ni">💎</i>Loot &amp; refuges</a></div>
     <div class="grp ref" data-g="ref"><a href="#sorc-guide"><i class="ni">🔮</i>Sorcerer guide</a><a href="#buildtips"><i class="ni">⚔️</i>Build &amp; tips</a><a href="#abilities-glyphs"><i class="ni">🌀</i>Abilities &amp; glyphs</a></div>
     <div class="grp craft" data-g="craft"><a href="#crafting"><i class="ni">⚒️</i>Crafting guide</a><a href="#crafttables"><i class="ni">🪵</i>Crafting tables</a></div>
     <div class="grp trade" data-g="trade"><a href="#traders"><i class="ni">🧾</i>Bargain guide</a><a href="#guild-traders"><i class="ni">🏪</i>Guild traders</a><a href="#cheatsheet"><i class="ni">📄</i>Cheat sheet</a></div>
-    <div class="grp backup track" data-g="backup"><a href="#progress"><i class="ni">✅</i>Progress</a><a href="#storage"><i class="ni">🎒</i>Storage</a><a href="#log"><i class="ni">📝</i>Loot log</a><a href="#reference"><i class="ni">📚</i>Reference</a><a href="#backup"><i class="ni">💾</i>Backup</a></div>
+    <div class="grp backup" data-g="backup"><a href="#progress"><i class="ni">✅</i>Progress</a><a href="#storage"><i class="ni">🎒</i>Storage</a><a href="#log"><i class="ni">📝</i>Loot log</a><a href="#backup"><i class="ni">💾</i>Backup</a></div>
   </nav>
 </header>
 <main id="app" tabindex="-1"></main>
@@ -376,8 +378,9 @@ footer{ max-width:1240px; margin:0 auto; padding:0 1rem 2rem; color:var(--muted)
 "use strict";
 const DATA = JSON.parse(document.getElementById('data').textContent);
 const KEY = 'esoFieldManual:v1';
-const VERSION = '2.0.24';
+const VERSION = '2.0.25';
 const CHANGELOG = [
+ ['2.0.25','7 Dec 2026',['Navigation reorganised into 8 headers: Home (own button, opens the dashboard), Plan (Route, Leveling guide), World (Zones & map, Home base, Treasure maps, Reference), Thief (Guilds & Kari, Pickpocketing, Loot & refuges), Build, Craft, Trade (Bargain guide, Guild traders, Cheat sheet), Track (Progress, Storage, Loot log, Backup)','Treasure maps moved from Thief to World; Reference moved from Track to World; Home base moved from Plan to World']],
  ['2.0.24','7 Dec 2026',['One consistent section style everywhere: every collapsible section/subsection now uses the Crafting-tables look (tinted colour bar, large display font, no underline), including the Crafting guide, Sorcerer guide, Bargain guide and Storage panels','Slimmer sticky header: the six group buttons (Plan, Thief, Build, Craft, Trade, Track) sit in one row and only the tabs of the selected group show underneath; the whole header stays visible while you scroll (about 130px, on phones too)','Jumping to a section no longer hides it behind the sticky header']],
  ['2.0.23','6 Dec 2026',['New Trade > Cheat sheet tab: your two-sided Trading & Bargain Hunter’s PDF (front: 4-step search workflow + 6 quick-gold tips; back: cheap-source tiers, 5 add-ons, 3 gear/loot rules) as a printable page with a Print button that prints one side per sheet','Navigation is now six independent colour cards, each with a filled header: Plan, Thief, Build, Craft, Trade, Track (3 columns on desktop, 2 on tablets, 1 on phones); the header scrolls with the page','Trade split into Bargain guide and Guild traders']],
  ['2.0.22','6 Dec 2026',['Fixed: collapsible sections lost their colour borders in v2.0.21 – every section, panel and tab section now has a coloured left bar again (existing colours kept, plain ones get a rotating colour)']],
@@ -484,7 +487,7 @@ function render(){
 const OPEN=new Set(['route']);
 document.addEventListener('toggle',e=>{ const d=e.target; if(d&&d.dataset&&d.dataset.k){ if(d.open) OPEN.add(d.dataset.k); else OPEN.delete(d.dataset.k); } },true);
 function showG(g){ document.querySelectorAll('nav.tabs .grp').forEach(x=>x.classList.toggle('show',x.dataset.g===g)); document.querySelectorAll('.gbar .gb').forEach(x=>x.classList.toggle('on',x.dataset.g===g)); }
-document.addEventListener('click',e=>{ const b=e.target.closest('.gb'); if(b) showG(b.dataset.g); });
+document.addEventListener('click',e=>{ const b=e.target.closest('.gb'); if(b){ if(b.dataset.href){ location.hash=b.dataset.href; } showG(b.dataset.g); } });
 function openUp(el){ for(let d=el.closest('details');d;d=d.parentElement&&d.parentElement.closest('details')) d.open=true; }
 function collapsify(app,v){
   if(v==='home'||v==='log'||v==='cheatsheet') return;
