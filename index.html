@@ -134,7 +134,7 @@ nav.tabs{ max-width:1240px; margin:0 auto; padding:0 1rem .45rem }
 nav.tabs .grp{ display:none; flex-wrap:wrap; gap:.3rem .25rem; padding:.35rem .5rem; border-left:6px solid var(--gc); border-radius:10px; background:color-mix(in srgb,var(--gc) 10%,var(--surface)) }
 nav.tabs .grp.show{ display:flex }
 .gb.plan{ --gc:var(--g-plan) } .gb.thief{ --gc:var(--g-thief) } .gb.ref{ --gc:var(--g-ref) }
-.grp.world,.gb.world{ --gc:#18A9A0 } .grp.home,.gb.home{ --gc:var(--accent) } nav.tabs .grp.home.show{ display:none } .grp.craft,.gb.craft{ --gc:#2E8B57 } .grp.trade,.gb.trade{ --gc:#C9741F } .grp.backup,.gb.backup{ --gc:#8A5CC2 }
+.grp.res,.gb.res{ --gc:#5B7FA6 } .grp.world,.gb.world{ --gc:#18A9A0 } .grp.home,.gb.home{ --gc:var(--accent) } nav.tabs .grp.home.show{ display:none } .grp.craft,.gb.craft{ --gc:#2E8B57 } .grp.trade,.gb.trade{ --gc:#C9741F } .grp.backup,.gb.backup{ --gc:#8A5CC2 }
 [data-sub],details.cx,details.panel{ scroll-margin-top:8rem }
 nav.tabs a{ white-space:nowrap; text-decoration:none; color:var(--muted); padding:.3rem .65rem; border-radius:999px; font-size:.92rem; border:1px solid transparent }
 nav.tabs a:hover{ color:var(--ink); border-color:var(--line) }
@@ -338,7 +338,7 @@ details.panel summary{ cursor:pointer }
 @media (max-width:640px){ .sub{ scroll-margin-top:10px } }
 footer{ max-width:1240px; margin:0 auto; padding:0 1rem 2rem; color:var(--muted); font-size:.85rem }
 @media (max-width:640px){ .bar label[for=theme]{ display:none } .brand b{ font-size:1.05rem } .bar select{ max-width:9.5rem } main{ padding:1rem .7rem 4rem } .bar{ padding:.5rem .7rem } nav.tabs{ padding:0 .7rem .45rem } td.wide{ min-width:200px } }
-@media (max-width:640px){ .brand b{ white-space:nowrap; font-size:1rem } .brand .tagline,.bar .ver,.bar .chip,.bar label[for=theme]{ display:none !important } .gbar{ flex-wrap:nowrap; gap:.2rem } .gb{ font-size:.62rem; padding:.25rem .1rem; letter-spacing:0; flex:1; font-size:.58rem } nav.tabs{ padding:0 .7rem .35rem } nav.tabs .grp{ flex-wrap:nowrap; overflow-x:auto; gap:.2rem } nav.tabs a{ font-size:.8rem !important; padding:.22rem .5rem !important } }
+@media (max-width:640px){ .gbar{ display:grid !important; grid-template-columns:repeat(5,1fr); gap:.2rem } .gb{ text-align:center } .brand b{ white-space:nowrap; font-size:1rem } .brand .tagline,.bar .ver,.bar .chip,.bar label[for=theme]{ display:none !important } .gbar{ flex-wrap:wrap; gap:.2rem } .gb{ font-size:.62rem; padding:.25rem .1rem; letter-spacing:0; flex:1 1 20%; font-size:.6rem } nav.tabs{ padding:0 .7rem .35rem } nav.tabs .grp{ flex-wrap:nowrap; overflow-x:auto; gap:.2rem } nav.tabs a{ font-size:.8rem !important; padding:.22rem .5rem !important } }
 </style>
 </head>
 <body>
@@ -357,14 +357,15 @@ footer{ max-width:1240px; margin:0 auto; padding:0 1rem 2rem; color:var(--muted)
     </select>
   </div>
   <nav class="tabs" aria-label="Sections">
-    <div class="gbar"><button type="button" class="gb home" data-g="home" data-href="#home">Home</button><button type="button" class="gb plan" data-g="plan">Plan</button><button type="button" class="gb world" data-g="world">World</button><button type="button" class="gb thief" data-g="thief">Thief</button><button type="button" class="gb ref" data-g="ref">Build</button><button type="button" class="gb craft" data-g="craft">Craft</button><button type="button" class="gb trade" data-g="trade">Trade</button><button type="button" class="gb backup" data-g="backup">Track</button></div>
+    <div class="gbar"><button type="button" class="gb home" data-g="home" data-href="#home">Home</button><button type="button" class="gb plan" data-g="plan">Plan</button><button type="button" class="gb world" data-g="world">World</button><button type="button" class="gb thief" data-g="thief">Thief</button><button type="button" class="gb ref" data-g="ref">Build</button><button type="button" class="gb craft" data-g="craft">Craft</button><button type="button" class="gb trade" data-g="trade">Trade</button><button type="button" class="gb res" data-g="res">Resources</button><button type="button" class="gb backup" data-g="backup">Track</button></div>
     <div class="grp home" data-g="home"><a href="#home"><i class="ni">🏠</i>Home</a></div>
     <div class="grp plan" data-g="plan"><a href="#leveling"><i class="ni">📈</i>Route</a><a href="#levelguide"><i class="ni">📖</i>Leveling guide</a></div>
-    <div class="grp world" data-g="world"><a href="#zones"><i class="ni">🗺️</i>Zones &amp; map</a><a href="#home-base"><i class="ni">🏡</i>Home base</a><a href="#digs"><i class="ni">🧭</i>Treasure maps</a><a href="#reference"><i class="ni">📚</i>Reference</a></div>
+    <div class="grp world" data-g="world"><a href="#zones"><i class="ni">🗺️</i>Zones &amp; map</a><a href="#home-base"><i class="ni">🏡</i>Home base</a><a href="#digs"><i class="ni">🧭</i>Treasure maps</a></div>
     <div class="grp thief" data-g="thief"><a href="#guilds"><i class="ni">🗡️</i>Guilds &amp; Kari</a><a href="#thieving"><i class="ni">🫳</i>Pickpocketing</a><a href="#loot"><i class="ni">💎</i>Loot &amp; refuges</a></div>
-    <div class="grp ref" data-g="ref"><a href="#sorc-guide"><i class="ni">🔮</i>Sorcerer guide</a><a href="#buildtips"><i class="ni">⚔️</i>Build &amp; tips</a><a href="#abilities-glyphs"><i class="ni">🌀</i>Abilities &amp; glyphs</a></div>
+    <div class="grp ref" data-g="ref"><a href="#sorc-guide"><i class="ni">🔮</i>Sorcerer guide</a><a href="#buildtips"><i class="ni">⚔️</i>Build guide</a><a href="#abilities-glyphs"><i class="ni">🌀</i>Abilities &amp; glyphs</a></div>
     <div class="grp craft" data-g="craft"><a href="#crafting"><i class="ni">⚒️</i>Crafting guide</a><a href="#crafttables"><i class="ni">🪵</i>Crafting tables</a></div>
-    <div class="grp trade" data-g="trade"><a href="#traders"><i class="ni">🧾</i>Bargain guide</a><a href="#guild-traders"><i class="ni">🏪</i>Guild traders</a><a href="#cheatsheet"><i class="ni">📄</i>Cheat sheet</a></div>
+    <div class="grp trade" data-g="trade"><a href="#traders"><i class="ni">🧾</i>Bargain guide</a><a href="#guild-traders"><i class="ni">🏪</i>Guild traders</a></div>
+    <div class="grp res" data-g="res"><a href="#cheatsheet"><i class="ni">📄</i>Cheat sheet</a><a href="#resource-tips"><i class="ni">💡</i>Tips</a><a href="#reference"><i class="ni">📚</i>Map icons &amp; archive</a></div>
     <div class="grp backup" data-g="backup"><a href="#progress"><i class="ni">✅</i>Progress</a><a href="#storage"><i class="ni">🎒</i>Storage</a><a href="#log"><i class="ni">📝</i>Loot log</a><a href="#backup"><i class="ni">💾</i>Backup</a></div>
   </nav>
 </header>
@@ -378,8 +379,9 @@ footer{ max-width:1240px; margin:0 auto; padding:0 1rem 2rem; color:var(--muted)
 "use strict";
 const DATA = JSON.parse(document.getElementById('data').textContent);
 const KEY = 'esoFieldManual:v1';
-const VERSION = '2.0.25';
+const VERSION = '2.0.26';
 const CHANGELOG = [
+ ['2.0.26','7 Dec 2026',['New Resources header: Cheat sheet, Tips and Map icons & archive (moved from Trade, Build & tips and World)','Home slimmed down to a launcher: zone picker, your next route step, the Is-it-worth-chasing calculator and a new Where-to tiles grid for the 8 headers; the duplicate Quick reference grid was removed','Home sections moved to where they belong: Thief essentials to Pickpocketing, Storage at a glance to Storage, Build at a glance to Build guide, Preferences (tick boxes) to Backup']],
  ['2.0.25','7 Dec 2026',['Navigation reorganised into 8 headers: Home (own button, opens the dashboard), Plan (Route, Leveling guide), World (Zones & map, Home base, Treasure maps, Reference), Thief (Guilds & Kari, Pickpocketing, Loot & refuges), Build, Craft, Trade (Bargain guide, Guild traders, Cheat sheet), Track (Progress, Storage, Loot log, Backup)','Treasure maps moved from Thief to World; Reference moved from Track to World; Home base moved from Plan to World']],
  ['2.0.24','7 Dec 2026',['One consistent section style everywhere: every collapsible section/subsection now uses the Crafting-tables look (tinted colour bar, large display font, no underline), including the Crafting guide, Sorcerer guide, Bargain guide and Storage panels','Slimmer sticky header: the six group buttons (Plan, Thief, Build, Craft, Trade, Track) sit in one row and only the tabs of the selected group show underneath; the whole header stays visible while you scroll (about 130px, on phones too)','Jumping to a section no longer hides it behind the sticky header']],
  ['2.0.23','6 Dec 2026',['New Trade > Cheat sheet tab: your two-sided Trading & Bargain Hunter’s PDF (front: 4-step search workflow + 6 quick-gold tips; back: cheap-source tiers, 5 add-ons, 3 gear/loot rules) as a printable page with a Print button that prints one side per sheet','Navigation is now six independent colour cards, each with a filled header: Plan, Thief, Build, Craft, Trade, Track (3 columns on desktop, 2 on tablets, 1 on phones); the header scrolls with the page','Trade split into Bargain guide and Guild traders']],
@@ -417,9 +419,9 @@ const CHANGELOG = [
  ['1.1','27 Nov 2026',['Zone dropdown added','Anvil Outlaws Refuge moved to Gold Coast']],
  ['1.0','27 Nov 2026',['First web version: Zone guide, worth-it flags, themes, loot log, backups']]];
 const TRACKERS=['progress','log'];
-const VIEWS = ['home','leveling','levelguide','zones','home-base','guilds','thieving','loot','digs','sorc-guide','buildtips','abilities-glyphs','storage','crafting','crafttables','traders','guild-traders','cheatsheet','reference','progress','log','backup'];
+const VIEWS = ['home','leveling','levelguide','zones','home-base','guilds','thieving','loot','digs','sorc-guide','buildtips','resource-tips','abilities-glyphs','storage','crafting','crafttables','traders','guild-traders','cheatsheet','reference','progress','log','backup'];
 const COMBO={leveling:[['route','My route']],levelguide:[['levelref','Leveling guide']],zones:[['map','World map'],['zone','Zone guide']],'home-base':[['homebase','Home base']],guilds:[['guildsx','Thief & Assassin'],['kari','Kari’s Hit List']],
- thieving:[['pickpocket','Pickpocketing']],loot:[['values','Loot values'],['refuges','Outlaws Refuges']],'sorc-guide':[['sorc','Sorcerer DPS guide']],buildtips:[['build','Build guide'],['tips','Tips']],'abilities-glyphs':[['glyphs','Glyph calculator'],['abilities','Abilities']],
+ thieving:[['pickpocket','Pickpocketing']],loot:[['values','Loot values'],['refuges','Outlaws Refuges']],'sorc-guide':[['sorc','Sorcerer DPS guide']],buildtips:[['build','Build guide']],'resource-tips':[['tips','Tips']],'abilities-glyphs':[['glyphs','Glyph calculator'],['abilities','Abilities']],
  crafting:[['craftguide','Complete guide']],crafttables:[['craftpro','Professions'],['craftmats','Materials'],['craftmake','What crafts what']],traders:[['bargain','Bargain guide']],'guild-traders':[['tradelist','Guild traders']],reference:[['icons','Map icons'],['archive','Archive']],progress:[['progressx','Progress'],['daily','Daily routine']]};
 const ALIAS={quests:'leveling',levelref:'levelguide'}; Object.entries(COMBO).forEach(([v,subs])=>subs.forEach(([k])=>{ ALIAS[k]=v; }));
 let pendingSub=null;
@@ -496,6 +498,7 @@ function collapsify(app,v){
   const first=n=>{ const c=n.firstElementChild; return c&&(c.tagName==='H3'?c:(c.classList.contains('row')&&c.querySelector('h3')&&c.firstElementChild&&c.firstElementChild.tagName==='H3'?c:null)); };
   [...app.querySelectorAll('.section,.panel')].forEach(el=>{ if(!el.isConnected||el.closest('.rstep,.qguide,details:not(.cx)')) return; if(el.tagName==='DETAILS') return; const f=first(el); if(!f||(el.textContent||'').length<320) return; mk(el,[f],'cxsec',v+'|'+(f.textContent||'').trim().slice(0,50)); });
   app.querySelectorAll('.tablewrap').forEach(tw=>{ const pd=tw.closest('details'); if((pd&&!pd.classList.contains('cxsub'))||tw.querySelectorAll('tbody tr').length<25) return; const n=tw.querySelectorAll('tbody tr').length; const d=document.createElement('details'); d.className='cx cxsec'; d.dataset.k=v+'|tbl|'+n; const sm=document.createElement('summary'); sm.innerHTML='<h3>📋 Show the full table ('+n+' rows)</h3>'; d.append(sm); const pre=[]; let pv=tw.previousElementSibling; while(pv&&(pv.classList.contains('controls')||pv.matches('p.small,p.muted'))){ pre.unshift(pv); pv=pv.previousElementSibling; } tw.replaceWith(d); pre.forEach(x=>d.append(x)); d.append(tw); });
+  if(v!=='leveling') app.querySelectorAll('.grid,.tiles').forEach(g=>{ const pd=g.closest('details'); if((pd&&!pd.classList.contains('cxsub'))||g.closest('.rstep,.qguide')||g.children.length<9||g.parentElement.closest('.grid,.tiles')) return; const n=g.children.length; const d=document.createElement('details'); d.className='cx cxsec'; d.dataset.k=v+'|grid|'+n; const sm=document.createElement('summary'); sm.innerHTML='<h3>📋 Show all '+n+' items</h3>'; d.append(sm); const pre=[]; let pv=g.previousElementSibling; while(pv&&(pv.classList.contains('controls')||pv.matches('p.small,p.muted'))){ pre.unshift(pv); pv=pv.previousElementSibling; } g.replaceWith(d); pre.forEach(x=>d.append(x)); d.append(g); });
   const PAL=['#3A92FF','#A02EF7','#2DC50E','#CCAA1A','#E0645A','#18B2A6']; let pi=0;
   app.querySelectorAll('details').forEach(d=>{ if(d.closest('.rstep')||d.classList.contains('qarea')||d.classList.contains('qextra')) return; const st=d.getAttribute('style')||''; const m=st.match(/border(?:-left|-top)?:\s*\d+px solid\s*([^;]+)/); const c=m?m[1].trim():PAL[pi%PAL.length]; pi++; d.classList.add('cx'); d.style.borderTop=''; d.style.border='1px solid var(--line)'; d.style.borderLeft='6px solid '+c; d.style.background='linear-gradient(90deg,color-mix(in srgb,'+c+' 16%,var(--surface)),var(--surface) 60%)'; });
   app.querySelectorAll('details').forEach(d=>{ if(d.closest('.rstep')) return; if(!d.dataset.k){ const sm=d.querySelector(':scope>summary'); d.dataset.k=v+'|'+(sm?sm.textContent.trim().slice(0,50):''); } d.open=OPEN.has(d.dataset.k); });
@@ -628,6 +631,26 @@ R.progressx=()=>{
       ${zs.map(([zz,d,tt])=>`<a class="kpi" href="#progress" data-setzone="${esc(zz)}" style="text-decoration:none;color:inherit${zz===z?';font-weight:700':''}"><span class="label">${esc(zz)}${zz===z?' ◂':''}</span><span class="num">${d}/${tt}</span>${bar(d/tt,'var(--zc)')}</a>`).join('')}</div></div>`).join('')}</div>
   </div>`;
 };
+const thiefEssHTML=()=>`    <div class="panel"><h3>🥷 Thief essentials</h3><div class="tiles">
+      <div class="tile" style="--tc:#3A92FF"><span class="ti">🙈</span><div><b>Stay Hidden</b><span class="s">Crouch till the eye closes. Lift on green (+20%).</span></div></div>
+      <div class="tile" style="--tc:#CCAA1A"><span class="ti">👑</span><div><b>Best targets</b><span class="s">Nobles, guards. Easy: beggars, drunks.</span></div></div>
+      <div class="tile" style="--tc:#2DC50E"><span class="ti">🔁</span><div><b>3 picks each</b><span class="s">A refuge visit resets pockets.</span></div></div>
+      <div class="tile" style="--tc:#A02EF7"><span class="ti">🧤</span><div><b>Legerdemain</b><span class="s">Light Fingers first, then Trafficker.</span></div></div>
+      <div class="tile" style="--tc:#E0645A"><span class="ti">⚖️</span><div><b>Caught?</b><span class="s">Pay a fence, not a guard. Bank gold first.</span></div></div>
+      <div class="tile" style="--tc:#2FB5A5"><span class="ti">💰</span><div><b>Fence prices</b>${['normal','fine','superior','epic'].map(k=>`<span class="chip q ${k}">${fmt(fenceVal(k))}</span>`).join(' ')}</div></div>
+    </div><a class="small" href="#pickpocket">Full pickpocketing guide</a></div>`;
+const storGlanceHTML=()=>`    <div class="panel"><h3>🎒 Storage at a glance (free account)</h3><div class="tiles">
+      <div class="tile stat" style="--tc:#3A92FF"><div><b>200</b><span class="s">Bag per character (140 + 60)</span></div></div><div class="tile stat" style="--tc:#CCAA1A"><div><b>240</b><span class="s">Shared bank</span></div></div><div class="tile stat" style="--tc:#2DC50E"><div><b>360</b><span class="s">Housing, 8 containers</span></div></div><div class="tile stat" style="--tc:#A02EF7"><div><b>500</b><span class="s">Guild bank each, up to 5</span></div></div><div class="tile stat" style="--tc:#E0645A"><div><b>8</b><span class="s">Characters (main + 7 mules)</span></div></div><div class="tile stat" style="--tc:#2FB5A5"><div><b>+3/day</b><span class="s">Carry Capacity, 20 days</span></div></div>
+    </div><a class="small" href="#storage">Open the storage planner</a> · <a class="small" href="#storage">Craft Bag trial plan</a></div>`;
+const buildGlanceHTML=()=>`    <div class="panel"><h3>🗡️ Build at a glance</h3><div class="tiles">
+      <div class="tile" style="--tc:#CCAA1A"><span class="ti">🐱</span><div><b>Race</b><span class="s">Khajiit (+5% pickpocket) or Imperial</span></div></div><div class="tile" style="--tc:#A02EF7"><span class="ti">🌑</span><div><b>Class</b><span class="s">Nightblade: Shadow Cloak, Concealed Weapon</span></div></div><div class="tile" style="--tc:#3A92FF"><span class="ti">🧥</span><div><b>Starter set</b><span class="s">Crafted Night’s Silence</span></div></div><div class="tile" style="--tc:#2DC50E"><span class="ti">⭐</span><div><b>Champion</b><span class="s">Infamous, Cutpurse’s Art, Treasure Hunter</span></div></div><div class="tile" style="--tc:#2FB5A5"><span class="ti">⚗️</span><div><b>Crafting</b><span class="s">Alchemy for escape potions</span></div></div>
+    </div><a class="small" href="#build">Full build guide</a></div>`;
+const prefsHTML=()=>`  <div class="section panel"><h3>⚙️ Preferences</h3>
+    <label class="row" style="margin-top:.5rem"><input type="checkbox" id="ticks" ${S.settings.ticks?'checked':''}> Show tick boxes on reference pages</label>
+    <p class="small muted" style="margin:.3rem 0 0">Off keeps the reference pages clean. Your trackers (Leveling route, Progress, Loot log), Guilds & Kari and the Storage planner always show their boxes, and anything you ticked before is kept.</p>
+  </div>`;
+const HGROUPS=[['plan','📈','Plan','Your leveling route and the quest-by-quest guide.','#leveling','var(--g-plan)'],['world','🗺️','World','Zones, the map, Home base, treasure maps.','#zones','#18A9A0'],['thief','🗡️','Thief','Guilds, Kari’s Hit List, pickpocketing, loot and fences.','#guilds','var(--g-thief)'],['ref','🔮','Build','Sorcerer DPS guide, skills, glyphs.','#sorc-guide','var(--g-ref)'],['craft','⚒️','Craft','All 7 professions, materials, sets.','#crafting','#2E8B57'],['trade','🏪','Trade','Bargain hunting and guild traders.','#traders','#C9741F'],['res','📄','Resources','Printable cheat sheets, tips, map icons.','#cheatsheet','#5B7FA6'],['backup','✅','Track','Progress, storage planner, loot log, backup.','#progress','#8A5CC2']];
+const homeTilesHTML=()=>`<div class="section"><h3>🧭 Where to?</h3><div class="grid g3" style="margin-top:.6rem">${HGROUPS.map(g=>`<a class="panel refcard" href="${g[4]}" data-hg="${g[0]}" style="border-top:4px solid ${g[5]};--pc:${g[5]}"><h3><span class="ci">${g[1]}</span>${g[2]}</h3><p class="small muted" style="margin:.2rem 0 0">${g[3]}</p></a>`).join('')}</div></div>`;
 R.home=()=>{
   const z=S.settings.zone; const [reg,content]=zoneMeta(z);
   const byZone={}; S.log.forEach(e=>{ byZone[e.zone]=(byZone[e.zone]||0)+entryTotal(e); });
@@ -659,50 +682,11 @@ R.home=()=>{
         <button class="btn ghost sm" id="useavg" type="button">Use my average “Other” find</button>
       </div><div id="worthsum">${worthSummary()}</div>
     </div>
-    <div class="panel"><h3>🥷 Thief essentials</h3><div class="tiles">
-      <div class="tile" style="--tc:#3A92FF"><span class="ti">🙈</span><div><b>Stay Hidden</b><span class="s">Crouch till the eye closes. Lift on green (+20%).</span></div></div>
-      <div class="tile" style="--tc:#CCAA1A"><span class="ti">👑</span><div><b>Best targets</b><span class="s">Nobles, guards. Easy: beggars, drunks.</span></div></div>
-      <div class="tile" style="--tc:#2DC50E"><span class="ti">🔁</span><div><b>3 picks each</b><span class="s">A refuge visit resets pockets.</span></div></div>
-      <div class="tile" style="--tc:#A02EF7"><span class="ti">🧤</span><div><b>Legerdemain</b><span class="s">Light Fingers first, then Trafficker.</span></div></div>
-      <div class="tile" style="--tc:#E0645A"><span class="ti">⚖️</span><div><b>Caught?</b><span class="s">Pay a fence, not a guard. Bank gold first.</span></div></div>
-      <div class="tile" style="--tc:#2FB5A5"><span class="ti">💰</span><div><b>Fence prices</b>${['normal','fine','superior','epic'].map(k=>`<span class="chip q ${k}">${fmt(fenceVal(k))}</span>`).join(' ')}</div></div>
-    </div><a class="small" href="#pickpocket">Full pickpocketing guide</a></div>
   </div>
 
-  <div class="section"><h3>⚡ Quick reference</h3>
-    <div class="grid g3" style="margin-top:.6rem">
-      ${card('#zone','Zone guide',`Everything in ${esc(z)}: places to steal, Kari’s relic, the fence, dig sites and traders.`,'var(--g-plan)')}
-      ${card('#pickpocket','Pickpocketing',`What each NPC type carries, ${DATA.spots.length} proven hotspots and thief tips.`,'var(--g-thief)')}
-      ${card('#values','Loot values','Fence prices by quality, your Haggling/Infamous bonus, Legerdemain passives.','var(--q-epic)')}
-      ${card('#kari','Kari’s Hit List','The 16 legendary relics and exactly which building each is in.','var(--q-legendary)')}
-      ${card('#digs','Treasure maps & surveys',`${DATA.dig.length} dig sites with their spot on the zone map.`,'var(--t-map)')}
-      ${card('#refuges','Outlaws Refuges',`All ${DATA.refuges.length} fences – where to sell and launder.`,'var(--danger)')}
-      ${card('#build','Build guide','Thief build goals, gear and what’s changed since the guide was written.','var(--accent)')}
-      ${card('#storage','Storage planner','Every way to add storage on a free account, in the best order.','var(--t-survey)')}
-      ${card('#traders','Guild traders',`${DATA.traders.length} traders by zone, with the big hubs marked.`,'var(--g-ref)')}
-      ${card('#crafting','Crafting','Which professions to train, what materials to keep and what crafts what.','#D2693C')}
-      ${card('#tips','Tips',`${DATA.tips.length} tips, filterable by Thief, Storage, Travel and more.`,'var(--t-clue)')}
-      ${card('#glyphs','Glyph calculator','Enchanting inspiration for every glyph and quality.','var(--brass)')}
-      ${card('#icons','Map icons','What each map icon means.','var(--neutral)')}
-      ${card('#map','World map','Clickable map of every zone, with how to get there.','var(--g-plan)')}
-      ${card('#leveling','Leveling','XP sources, zone order, which stories you own.','var(--ok)')}
-      ${card('#guilds','Thief & Assassin','Step-by-step: Thieves Guild and Dark Brotherhood.','var(--g-thief)')}
-    </div>
-  </div>
+  ${homeTilesHTML()}
 
-  <div class="grid g2 section">
-    <div class="panel"><h3>🎒 Storage at a glance (free account)</h3><div class="tiles">
-      <div class="tile stat" style="--tc:#3A92FF"><div><b>200</b><span class="s">Bag per character (140 + 60)</span></div></div><div class="tile stat" style="--tc:#CCAA1A"><div><b>240</b><span class="s">Shared bank</span></div></div><div class="tile stat" style="--tc:#2DC50E"><div><b>360</b><span class="s">Housing, 8 containers</span></div></div><div class="tile stat" style="--tc:#A02EF7"><div><b>500</b><span class="s">Guild bank each, up to 5</span></div></div><div class="tile stat" style="--tc:#E0645A"><div><b>8</b><span class="s">Characters (main + 7 mules)</span></div></div><div class="tile stat" style="--tc:#2FB5A5"><div><b>+3/day</b><span class="s">Carry Capacity, 20 days</span></div></div>
-    </div><a class="small" href="#storage">Open the storage planner</a> · <a class="small" href="#storage">Craft Bag trial plan</a></div>
-    <div class="panel"><h3>🗡️ Build at a glance</h3><div class="tiles">
-      <div class="tile" style="--tc:#CCAA1A"><span class="ti">🐱</span><div><b>Race</b><span class="s">Khajiit (+5% pickpocket) or Imperial</span></div></div><div class="tile" style="--tc:#A02EF7"><span class="ti">🌑</span><div><b>Class</b><span class="s">Nightblade: Shadow Cloak, Concealed Weapon</span></div></div><div class="tile" style="--tc:#3A92FF"><span class="ti">🧥</span><div><b>Starter set</b><span class="s">Crafted Night’s Silence</span></div></div><div class="tile" style="--tc:#2DC50E"><span class="ti">⭐</span><div><b>Champion</b><span class="s">Infamous, Cutpurse’s Art, Treasure Hunter</span></div></div><div class="tile" style="--tc:#2FB5A5"><span class="ti">⚗️</span><div><b>Crafting</b><span class="s">Alchemy for escape potions</span></div></div>
-    </div><a class="small" href="#build">Full build guide</a></div>
-  </div>
-
-  <div class="section panel"><h3>⚙️ Preferences</h3>
-    <label class="row" style="margin-top:.5rem"><input type="checkbox" id="ticks" ${S.settings.ticks?'checked':''}> Show tick boxes on reference pages</label>
-    <p class="small muted" style="margin:.3rem 0 0">Off keeps the reference pages clean. Your trackers (Leveling route, Progress, Loot log), Guilds & Kari and the Storage planner always show their boxes, and anything you ticked before is kept.</p>
-  </div>`;
+`;
 };
 A.home=app=>{
   $('#zonepick',app).addEventListener('change',e=>setZone(e.target.value));
@@ -715,7 +699,6 @@ A.home=app=>{
     S.settings.typical=Math.round(xs.reduce((a,e)=>a+(+e.actual),0)/xs.length); save(); $('#typical',app).value=S.settings.typical; upd();
     toast('Usual loot set to '+S.settings.typical+' gold.');
   });
-  $('#ticks',app).addEventListener('change',e=>{ S.settings.ticks=e.target.checked; save(); toast(e.target.checked?'Tick boxes shown.':'Tick boxes hidden.'); });
 };
 document.addEventListener('click',e=>{ const a=e.target.closest('[data-setzone]'); if(a){ e.preventDefault(); const z=a.dataset.setzone, h=a.getAttribute('href'); S.settings.zone=z; S.settings.logZone=z; save(); if(h&&h!=='#'+current()) location.hash=h; else render(); window.scrollTo(0,0); } });
 
@@ -1754,6 +1737,9 @@ A.backup=app=>{
     r.readAsText(f); });
   $('#wipe',app).addEventListener('click',()=>{ if(!confirm('Erase every tick, note and logged find on this device?')) return; S=blank(); save(); applyTheme(); syncZone(); render(); toast('Progress erased.'); });
 };
+{ const wr=(k,pre,post)=>{ const f=R[k]; R[k]=()=>{ let o=f(); if(pre){ const m=o.match(/^\s*<h2[\s\S]*?<\/h2>(?:\s*<p class="lede">[\s\S]*?<\/p>)?/); o=m?m[0]+pre()+o.slice(m[0].length):pre()+o; } return o+(post?post():''); }; };
+  wr('pickpocket',thiefEssHTML); wr('storage',storGlanceHTML); wr('build',buildGlanceHTML); wr('backup',null,prefsHTML);
+  const ab=A.backup; A.backup=app=>{ if(ab) ab(app); const t=app.querySelector('#ticks'); if(t) t.addEventListener('change',e=>{ S.settings.ticks=e.target.checked; save(); toast(e.target.checked?'Tick boxes shown.':'Tick boxes hidden.'); }); }; }
 
 /* ---------------- Theme ---------------- */
 function fitPick(sel){ try{ const cs=getComputedStyle(sel); const c=fitPick.c||(fitPick.c=document.createElement('canvas')).getContext('2d');
