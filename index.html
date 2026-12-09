@@ -379,8 +379,9 @@ footer{ max-width:1240px; margin:0 auto; padding:0 1rem 2rem; color:var(--muted)
 "use strict";
 const DATA = JSON.parse(document.getElementById('data').textContent);
 const KEY = 'esoFieldManual:v1';
-const VERSION = '2.0.29';
+const VERSION = '2.0.30';
 const CHANGELOG = [
+ ['2.0.30','8 Dec 2026',['Home town recommendation is now on the Home page: a Mournhold (Deshaan) card at the top that opens World → Home base (it was only on the Home base tab and a Start here checklist line)']],
  ['2.0.29','8 Dec 2026',['Bargain guide and cheat sheet, step 1: added a 12-hour Tamriel Trade Centre link as a fallback when the 6-hour link shows too few results for a rare item']],
  ['2.0.28','8 Dec 2026',['Bargain guide and Trade cheat sheet, step 1: now a direct Tamriel Trade Centre link, pre-sorted lowest price first and limited to the last 6 hours; step 3 reworded to finding that listing at the kiosk','Clicking a header button (Plan, World, Thief, Build, Craft, Trade, Resources, Track, Home) now opens its first tab: Thief opens Pickpocketing, Craft opens Crafting guide, and so on','Every tab now starts with the same big page title like Route does (Home, Zones & map, Guilds & Kari, Loot & refuges, Abilities & glyphs, Crafting tables, Map icons & archive, Progress); the Zone guide got a proper Zone guide header and opens by default']],
  ['2.0.27','7 Dec 2026',['Home now has its own tab row like every other header: Home, Start here and Glossary','New Start here page: how the codex works, your character summary, golden rules and a tickable first-steps checklist','New Glossary of 18 terms (CP, mundus, motif, trait, writ, fence, mule, TTC and more)','Fixed the Build at a glance card, which still described a Khajiit Nightblade: it now matches your Nord Sorcerer']],
@@ -662,6 +663,7 @@ R.today=()=>{
   const CI={"#zone": "📍", "#pickpocket": "🫳", "#values": "💎", "#kari": "🏺", "#digs": "🧭", "#refuges": "🏚️", "#build": "⚔️", "#storage": "🎒", "#traders": "🏪", "#tips": "💡", "#glyphs": "✨", "#icons": "🗺️", "#map": "🗺️", "#leveling": "📈", "#guilds": "🗡️", "#crafting": "⚒️"};
   const card=(href,title,body,color)=>`<a class="panel refcard" href="${href}" style="border-top:4px solid ${color};--pc:${color}"><h3><span class="ci">${CI[href]||''}</span>${title}</h3><div class="small">${body}</div></a>`;
   return `
+  <a class="panel refcard" href="#home-base" style="border-left:6px solid #18A9A0;display:block;margin-bottom:.8rem"><h3>🏡 Your home town: Mournhold (Deshaan)</h3><div class="small">Best all-rounder for a crafter, thief and assassin: wayshrine, bank, all crafting stations, guild traders, Outlaws Refuge, stable master and Fighters + Mages Guild close together. Runner-up: Rimmen. <b>Open Home base →</b></div></a>
   <section class="hero zone-${alClass(reg)}">
     <p class="ask">Where are you stealing tonight?</p>
     <div class="zonesel"><select id="zonepick" aria-label="Zone">${zoneOptions(z)}</select><span class="chip al ${alClass(reg)}">${esc(reg)}</span><span class="chip src">${esc(content)}</span></div>
