@@ -134,7 +134,7 @@ nav.tabs{ max-width:1240px; margin:0 auto; padding:0 1rem .45rem }
 nav.tabs .grp{ display:none; flex-wrap:wrap; gap:.3rem .25rem; padding:.35rem .5rem; border-left:6px solid var(--gc); border-radius:10px; background:color-mix(in srgb,var(--gc) 10%,var(--surface)) }
 nav.tabs .grp.show{ display:flex }
 .gb.plan{ --gc:var(--g-plan) } .gb.thief{ --gc:var(--g-thief) } .gb.ref{ --gc:var(--g-ref) }
-.grp.res,.gb.res{ --gc:#5B7FA6 } .grp.world,.gb.world{ --gc:#18A9A0 } .grp.home,.gb.home{ --gc:var(--accent) } .grp.craft,.gb.craft{ --gc:#2E8B57 } .grp.trade,.gb.trade{ --gc:#C9741F } .grp.backup,.gb.backup{ --gc:#8A5CC2 }
+.grp.res,.gb.res{ --gc:#5B7FA6 } .grp.daily,.gb.daily{ --gc:#D9A400 } .grp.world,.gb.world{ --gc:#18A9A0 } .grp.home,.gb.home{ --gc:var(--accent) } .grp.craft,.gb.craft{ --gc:#2E8B57 } .grp.trade,.gb.trade{ --gc:#C9741F } .grp.backup,.gb.backup{ --gc:#8A5CC2 }
 [data-sub],details.cx,details.panel{ scroll-margin-top:8rem }
 nav.tabs a{ white-space:nowrap; text-decoration:none; color:var(--muted); padding:.3rem .65rem; border-radius:999px; font-size:.92rem; border:1px solid transparent }
 nav.tabs a:hover{ color:var(--ink); border-color:var(--line) }
@@ -357,8 +357,9 @@ footer{ max-width:1240px; margin:0 auto; padding:0 1rem 2rem; color:var(--muted)
     </select>
   </div>
   <nav class="tabs" aria-label="Sections">
-    <div class="gbar"><button type="button" class="gb home" data-g="home" data-href="#home">Home</button><button type="button" class="gb plan" data-g="plan">Plan</button><button type="button" class="gb world" data-g="world">World</button><button type="button" class="gb thief" data-g="thief">Thief</button><button type="button" class="gb ref" data-g="ref">Build</button><button type="button" class="gb craft" data-g="craft">Craft</button><button type="button" class="gb trade" data-g="trade">Trade</button><button type="button" class="gb res" data-g="res">Resources</button><button type="button" class="gb backup" data-g="backup">Track</button></div>
+    <div class="gbar"><button type="button" class="gb home" data-g="home" data-href="#home">Home</button><button type="button" class="gb daily" data-g="daily">Daily</button><button type="button" class="gb plan" data-g="plan">Plan</button><button type="button" class="gb world" data-g="world">World</button><button type="button" class="gb thief" data-g="thief">Thief</button><button type="button" class="gb ref" data-g="ref">Build</button><button type="button" class="gb craft" data-g="craft">Craft</button><button type="button" class="gb trade" data-g="trade">Trade</button><button type="button" class="gb res" data-g="res">Resources</button><button type="button" class="gb backup" data-g="backup">Track</button></div>
     <div class="grp home" data-g="home"><a href="#home"><i class="ni">🏠</i>Home</a><a href="#start-here"><i class="ni">🎓</i>Start here</a><a href="#glossary"><i class="ni">📖</i>Glossary</a></div>
+    <div class="grp daily" data-g="daily"><a href="#daily-todo"><i class="ni">🌅</i>Daily checklist</a></div>
     <div class="grp plan" data-g="plan"><a href="#leveling"><i class="ni">📈</i>Route</a><a href="#levelguide"><i class="ni">📖</i>Leveling guide</a></div>
     <div class="grp world" data-g="world"><a href="#zones"><i class="ni">🗺️</i>Zones &amp; map</a><a href="#home-base"><i class="ni">🏡</i>Home base</a><a href="#digs"><i class="ni">🧭</i>Treasure maps</a></div>
     <div class="grp thief" data-g="thief"><a href="#thieving"><i class="ni">🫳</i>Pickpocketing</a><a href="#guilds"><i class="ni">🗡️</i>Guilds &amp; Kari</a><a href="#loot"><i class="ni">💎</i>Loot &amp; refuges</a></div>
@@ -379,8 +380,9 @@ footer{ max-width:1240px; margin:0 auto; padding:0 1rem 2rem; color:var(--muted)
 "use strict";
 const DATA = JSON.parse(document.getElementById('data').textContent);
 const KEY = 'esoFieldManual:v1';
-const VERSION = '2.0.30';
+const VERSION = '2.0.31';
 const CHANGELOG = [
+ ['2.0.31','9 Dec 2026',['New Daily header: the daily checklist (resets at midnight, hide or add your own tasks) moved out of Track > Progress to its own always-visible top-level button, and Home shows a Daily checklist X of Y done card']],
  ['2.0.30','8 Dec 2026',['Home town recommendation is now on the Home page: a Mournhold (Deshaan) card at the top that opens World → Home base (it was only on the Home base tab and a Start here checklist line)']],
  ['2.0.29','8 Dec 2026',['Bargain guide and cheat sheet, step 1: added a 12-hour Tamriel Trade Centre link as a fallback when the 6-hour link shows too few results for a rare item']],
  ['2.0.28','8 Dec 2026',['Bargain guide and Trade cheat sheet, step 1: now a direct Tamriel Trade Centre link, pre-sorted lowest price first and limited to the last 6 hours; step 3 reworded to finding that listing at the kiosk','Clicking a header button (Plan, World, Thief, Build, Craft, Trade, Resources, Track, Home) now opens its first tab: Thief opens Pickpocketing, Craft opens Crafting guide, and so on','Every tab now starts with the same big page title like Route does (Home, Zones & map, Guilds & Kari, Loot & refuges, Abilities & glyphs, Crafting tables, Map icons & archive, Progress); the Zone guide got a proper Zone guide header and opens by default']],
@@ -422,11 +424,11 @@ const CHANGELOG = [
  ['1.2','27 Nov 2026',['Zone picker and “worth it” settings now live on the Dashboard only','Bigger Dashboard: zone snapshot, next steps, today’s tasks, recent finds and storage total','New Charcoal (flat black) theme','Tabs wrap onto extra rows – no more sideways scrolling','10 more daily tasks (hide any you don’t want) and 12 more tips','Storage planner rechecked against Update 49 and rebuilt with a slot calculator','Map icons no longer have checkboxes','Version number in the header']],
  ['1.1','27 Nov 2026',['Zone dropdown added','Anvil Outlaws Refuge moved to Gold Coast']],
  ['1.0','27 Nov 2026',['First web version: Zone guide, worth-it flags, themes, loot log, backups']]];
-const TRACKERS=['progress','log'];
-const VIEWS = ['home','start-here','glossary','leveling','levelguide','zones','home-base','guilds','thieving','loot','digs','sorc-guide','buildtips','resource-tips','abilities-glyphs','storage','crafting','crafttables','traders','guild-traders','cheatsheet','reference','progress','log','backup'];
+const TRACKERS=['progress','log','daily-todo'];
+const VIEWS = ['home','daily-todo','start-here','glossary','leveling','levelguide','zones','home-base','guilds','thieving','loot','digs','sorc-guide','buildtips','resource-tips','abilities-glyphs','storage','crafting','crafttables','traders','guild-traders','cheatsheet','reference','progress','log','backup'];
 const COMBO={home:[['today','Today']],'start-here':[['start','Start here']],leveling:[['route','My route']],levelguide:[['levelref','Leveling guide']],zones:[['map','World map'],['zone','Zone guide']],'home-base':[['homebase','Home base']],guilds:[['guildsx','Thief & Assassin'],['kari','Kari’s Hit List']],
  thieving:[['pickpocket','Pickpocketing']],loot:[['values','Loot values'],['refuges','Outlaws Refuges']],'sorc-guide':[['sorc','Sorcerer DPS guide']],buildtips:[['build','Build guide']],'resource-tips':[['tips','Tips']],'abilities-glyphs':[['glyphs','Glyph calculator'],['abilities','Abilities']],
- crafting:[['craftguide','Complete guide']],crafttables:[['craftpro','Professions'],['craftmats','Materials'],['craftmake','What crafts what']],traders:[['bargain','Bargain guide']],'guild-traders':[['tradelist','Guild traders']],reference:[['icons','Map icons'],['archive','Archive']],progress:[['progressx','Progress'],['daily','Daily routine']]};
+ crafting:[['craftguide','Complete guide']],crafttables:[['craftpro','Professions'],['craftmats','Materials'],['craftmake','What crafts what']],traders:[['bargain','Bargain guide']],'guild-traders':[['tradelist','Guild traders']],reference:[['icons','Map icons'],['archive','Archive']],progress:[['progressx','Progress']],'daily-todo':[['daily','Daily checklist']]};
 const ALIAS={quests:'leveling',levelref:'levelguide'}; Object.entries(COMBO).forEach(([v,subs])=>subs.forEach(([k])=>{ ALIAS[k]=v; }));
 let pendingSub=null;
 
@@ -663,6 +665,7 @@ R.today=()=>{
   const CI={"#zone": "📍", "#pickpocket": "🫳", "#values": "💎", "#kari": "🏺", "#digs": "🧭", "#refuges": "🏚️", "#build": "⚔️", "#storage": "🎒", "#traders": "🏪", "#tips": "💡", "#glyphs": "✨", "#icons": "🗺️", "#map": "🗺️", "#leveling": "📈", "#guilds": "🗡️", "#crafting": "⚒️"};
   const card=(href,title,body,color)=>`<a class="panel refcard" href="${href}" style="border-top:4px solid ${color};--pc:${color}"><h3><span class="ci">${CI[href]||''}</span>${title}</h3><div class="small">${body}</div></a>`;
   return `
+  <a class="panel refcard" href="#daily-todo" style="border-left:6px solid #D9A400;display:block;margin-bottom:.8rem"><h3>🌅 Daily checklist: ${(()=>{ ensureDaily(); const t=dailyTasks(false).filter(x=>!S.hiddenDaily[x.id]); return t.filter(x=>S.daily.done[x.id]).length+' of '+t.length+' done today'; })()}</h3><div class="small">Resets at midnight. Open it to tick off your daily writs, fence run and more.</div></a>
   <a class="panel refcard" href="#home-base" style="border-left:6px solid #18A9A0;display:block;margin-bottom:.8rem"><h3>🏡 Your home town: Mournhold (Deshaan)</h3><div class="small">Best all-rounder for a crafter, thief and assassin: wayshrine, bank, all crafting stations, guild traders, Outlaws Refuge, stable master and Fighters + Mages Guild close together. Runner-up: Rimmen. <b>Open Home base →</b></div></a>
   <section class="hero zone-${alClass(reg)}">
     <p class="ask">Where are you stealing tonight?</p>
