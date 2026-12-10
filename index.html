@@ -149,9 +149,10 @@ nav.tabs .grp.show{ display:flex }
 .gcell.na{ cursor:default; color:var(--muted); background:color-mix(in srgb,var(--line) 25%,var(--surface)) } .gcell.na:hover{ background:color-mix(in srgb,var(--line) 25%,var(--surface)) }
 .sheetgrid td.rm{ width:2.6rem; text-align:center }
 .sheetgrid.flip th.corner{ min-width:11rem; text-align:left }
-.sheetgrid.flip th.lhead{ min-width:7.5rem; position:relative; border-top:5px solid var(--mc); padding:.35rem .3rem .3rem; vertical-align:bottom }
-.sheetgrid.flip th.lhead input{ display:block; box-sizing:border-box; width:100%; border:0; background:transparent; text-align:center; font:inherit; font-weight:700; font-size:.82rem; color:var(--ink); text-overflow:ellipsis }
-.sheetgrid.flip th.lhead .bk{ display:block; font-size:.8rem; line-height:1; text-align:center }
+.sheetgrid.flip th.lhead{ min-width:0; position:relative; border-top:5px solid var(--mc); padding:.35rem .3rem .3rem; vertical-align:bottom }
+.sheetgrid.flip th.lhead textarea{ display:block; box-sizing:border-box; width:100%; border:0; background:transparent; text-align:center; font:inherit; font-weight:700; font-size:.82rem; color:color-mix(in srgb,var(--mc) 65%,var(--ink)); resize:none; overflow:hidden; field-sizing:content; min-height:1.3em; word-break:break-word }
+.sheetgrid.flip th.lhead .bk{ position:absolute; left:3px; top:7px; font-size:.7rem; line-height:1 }
+.sheetgrid.flip{ table-layout:fixed; width:100% } .sheetgrid.flip th.corner,.sheetgrid.flip th.rl{ width:12rem }
 .sheetgrid.flip th.rl{ position:relative; text-align:left; font-weight:600; padding:.2rem 1.4rem .2rem .5rem; white-space:nowrap }
 .sheetgrid.flip th.rl .ic{ margin-right:.3rem }
 .sheetgrid.flip th.rl input{ border:0; background:transparent; font:inherit; font-weight:600; width:8.5rem; color:var(--ink) }
@@ -404,8 +405,9 @@ footer{ max-width:1240px; margin:0 auto; padding:0 1rem 2rem; color:var(--muted)
 "use strict";
 const DATA = JSON.parse(document.getElementById('data').textContent);
 const KEY = 'esoFieldManual:v1';
-const VERSION = '2.0.36';
+const VERSION = '2.0.37';
 const CHANGELOG = [
+ ['2.0.37','10 Dec 2026',['Mules grid: column names wrap instead of widening the table (no horizontal scrollbar); 🏦 badge moved to the corner of a bank column','One ＋ Character / Location button','Name colours follow the name: Bank is gold, any other name containing “bank” (e.g. Guild Bank) gets its own orange; names are tinted to match their column','“Nowhere holds” renamed “Nowhere assigned”']],
  ['2.0.36','10 Dec 2026',['Mules & inventory grid flipped: characters and places are columns, item categories are rows, saving horizontal space','Remove buttons are now a faint × shown only on hover (faintly visible on touch screens); ＋ buttons moved below the grid','Every character and place gets its own colour from a wider palette (Bank is gold); category icons are no longer editable']],
  ['2.0.35','10 Dec 2026',['Mules & inventory: columns are editable – rename a category, change its icon, ✕ remove it or ＋ Column to add your own','Rows are now locations: a Bank row (🏦) is added for you, plus ＋ Add character and ＋ Add other location (house chest, guild bank and so on); the first column is called Location','Removed the Character slots box and the slot cap']],
  ['2.0.34','9 Dec 2026',['Mules & inventory: removed the unused Main character placeholder row, centred the checkmarks in the grid cells; the grid now lists only your mules, and the slot counter says your main counts as 1']],
@@ -1154,16 +1156,16 @@ A.storage=app=>{
 };
 const LCOL=['#3A92FF','#2DC50E','#E0645A','#A02EF7','#18B2A6','#D95F7A','#7FB800','#6C7BFF','#00A6D6','#8C5E3C'];
 R.mules=()=>{ syncCats(); if(!S.bankSeeded){ S.mules.unshift({name:'Bank',kind:'bank',holds:'',cats:[],used:'',max:''}); S.bankSeeded=true; save(); }
-  let ci=0; const col=S.mules.map(m=>m.kind==='bank'?'#D4AF37':LCOL[ci++%LCOL.length]);
-  const head=S.mules.map((m,i)=>`<th class="lhead" style="--mc:${col[i]}"><button class="x" data-delmule="${i}" type="button" title="Remove this column" aria-label="Remove">×</button><input type="text" data-mule="${i}" data-f="name" value="${esc(m.name)}" placeholder="${m.kind==='loc'?'Location':'Character'}" aria-label="Name">${m.kind==='bank'?'<span class="bk" title="Account bank">🏦</span>':''}</th>`).join('');
+  let ci=0; const col=S.mules.map(m=>{ const n=(m.name||'').trim().toLowerCase(); if(n==='bank') return '#D4AF37'; if(/bank/.test(n)) return '#E8832A'; return LCOL[ci++%LCOL.length]; }); const isb=m=>/bank/i.test(m.name||'');
+  const head=S.mules.map((m,i)=>`<th class="lhead" style="--mc:${col[i]}"><button class="x" data-delmule="${i}" type="button" title="Remove this column" aria-label="Remove">×</button><textarea rows="1" data-mule="${i}" data-f="name" placeholder="Name" aria-label="Name">${esc(m.name)}</textarea>${isb(m)?'<span class="bk" title="Bank">🏦</span>':''}</th>`).join('');
   const rows=S.catList.map((c,ri)=>`<tr><th class="rl"><span class="ic">${esc(c.e)}</span><input type="text" data-catf="n" data-ci="${ri}" value="${esc(c.n)}" aria-label="Category name"><button class="x" type="button" data-delcat="${ri}" title="Remove this row" aria-label="Remove">×</button></th>${S.mules.map((m,i)=>{ const on=muleCats(m).includes(c.n); return `<td class="gcell${on?' on':''}" style="--mc:${col[i]}" data-togmule="${i}" data-cat="${esc(c.n)}" role="button" tabindex="0" aria-pressed="${on}" title="${esc(m.name||'Column')} – ${esc(c.n)}">${on?'<svg viewBox="0 0 16 16" width="20" height="20" style="display:block;margin:auto" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>':''}</td>`; }).join('')}</tr>`).join('');
   const none=CATS.filter(c=>!S.mules.some(m=>muleCats(m).includes(c)));
-  return `<h2>🐴 Mules &amp; inventory</h2><p class="lede">Click a cell to say where each kind of item is kept. Characters and places are the columns; item categories are the rows. Rename anything by typing; hover a name to remove it.</p>
+  return `<h2>🐴 Mules &amp; inventory</h2><p class="lede">Click a cell to say where each kind of item is kept. Characters and places are the columns; item categories are the rows. Name a column Bank (or anything with “bank” in it) and it gets its own colour. Hover a name to remove it.</p>
   <div class="panel" style="border-left:6px solid #E0645A">
    <div class="tablewrap"><table class="sheetgrid flip"><thead><tr><th class="corner">Category</th>${head}</tr></thead><tbody>${rows}</tbody></table></div>
-   <div class="row" style="margin-top:.7rem;gap:.5rem"><button class="btn" id="addmule" type="button">＋ Character</button><button class="btn ghost" id="addloc" type="button">＋ Other location</button><button class="btn ghost" type="button" data-addcat="1">＋ Category</button></div>
-   <p class="small" style="margin:.6rem 0 0">${none.length?'⚠️ Nowhere holds: '+none.map(c=>CATE[c]+' '+esc(c)).join(', '):'<span style="color:var(--ok)">Every category has a home.</span>'}</p></div>`; };
-A.mules=app=>{ A.storage(app);
+   <div class="row" style="margin-top:.7rem;gap:.5rem"><button class="btn" id="addmule" type="button">＋ Character / Location</button><button class="btn ghost" type="button" data-addcat="1">＋ Category</button></div>
+   <p class="small" style="margin:.6rem 0 0">${none.length?'⚠️ Nowhere assigned: '+none.map(c=>CATE[c]+' '+esc(c)).join(', '):'<span style="color:var(--ok)">Every category has a home.</span>'}</p></div>`; };
+A.mules=app=>{ app.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.matches('textarea[data-mule]')){ e.preventDefault(); e.target.blur(); } }); A.storage(app);
   app.addEventListener('change',e=>{ const t=e.target; if(!t.dataset||!t.dataset.catf) return; syncCats(); const c=S.catList[+t.dataset.ci]; if(!c) return;
     { let n=t.value.trim()||c.n; if(S.catList.some((x,j)=>j!==+t.dataset.ci&&x.n===n)) n=c.n; if(n!==c.n){ S.mules.forEach(m=>{ const cs=muleCats(m); const k=cs.indexOf(c.n); if(k>=0) cs[k]=n; }); c.n=n; } }
     save(); render(); });
