@@ -143,7 +143,7 @@ nav.tabs .grp.show{ display:flex }
 .sheetgrid .rn{ width:2rem; text-align:center; color:var(--muted); background:color-mix(in srgb,var(--line) 40%,var(--surface)) }
 .sheetgrid td.nm{ min-width:9rem; border-left:5px solid var(--mc,var(--line)) } .sheetgrid .mainrow td.nm{ border-left-color:var(--accent) }
 .sheetgrid td.nm input{ width:100%; border:0; background:transparent; font:inherit; font-weight:700; padding:.15rem; color:var(--ink) }
-.gcell{ text-align:center; cursor:pointer; min-width:3.2rem; height:2.4rem; user-select:none; font-weight:800; color:var(--ok) }
+.sheetgrid td{ vertical-align:middle } .gcell{ text-align:center; vertical-align:middle; line-height:1; font-size:1.15rem; cursor:pointer; min-width:3.2rem; height:2.4rem; user-select:none; font-weight:800; color:var(--ok) }
 .gcell:hover{ background:color-mix(in srgb,var(--mc,var(--accent)) 18%,transparent) } .gcell:focus-visible{ outline:2px solid var(--accent); outline-offset:-2px }
 .gcell.on{ background:color-mix(in srgb,var(--mc,var(--accent)) 30%,var(--surface)) }
 .gcell.na{ cursor:default; color:var(--muted); background:color-mix(in srgb,var(--line) 25%,var(--surface)) } .gcell.na:hover{ background:color-mix(in srgb,var(--line) 25%,var(--surface)) }
@@ -393,8 +393,9 @@ footer{ max-width:1240px; margin:0 auto; padding:0 1rem 2rem; color:var(--muted)
 "use strict";
 const DATA = JSON.parse(document.getElementById('data').textContent);
 const KEY = 'esoFieldManual:v1';
-const VERSION = '2.0.33';
+const VERSION = '2.0.34';
 const CHANGELOG = [
+ ['2.0.34','9 Dec 2026',['Mules & inventory: removed the unused Main character placeholder row, centred the checkmarks in the grid cells; the grid now lists only your mules, and the slot counter says your main counts as 1']],
  ['2.0.33','9 Dec 2026',['Mules & inventory is now one spreadsheet-style grid: click any cell to say which character holds that category, type to rename, + Add character, ✕ to remove','Removed the separate Mules & where things live section (the grid replaces it) and the Junk category','Character slots setting (default 9, editable up to 40) so the grid grows if ESO raises the limit; row 1 is your main']],
  ['2.0.32','9 Dec 2026',['New Storage header with two tabs: Mules & inventory and Storage planner','Mules & inventory is now its own page (it was at the bottom of the Storage planner) and starts with a Who holds what chart: one row per mule, one column per storage category, with a warning for any category nobody holds','Track now holds Progress, Loot log and Backup only']],
  ['2.0.31','9 Dec 2026',['New Daily header: the daily checklist (resets at midnight, hide or add your own tasks) moved out of Track > Progress to its own always-visible top-level button, and Home shows a Daily checklist X of Y done card']],
@@ -1137,11 +1138,11 @@ A.storage=app=>{
 };
 R.mules=()=>{ const slots=+S.settings.slots||9; const used=S.mules.length+1; const full=used>=slots;
   const head=CATS.map(c=>`<th class="c" title="${esc(c)}">${CATE[c]}<br><span class="cl">${esc(c)}</span></th>`).join('');
-  const rows=S.mules.map((m,i)=>{ const mc=muleCats(m); const col=MCOL[i%MCOL.length]; return `<tr style="--mc:${col}"><td class="rn">${i+2}</td><td class="nm"><input type="text" data-mule="${i}" data-f="name" value="${esc(m.name)}" placeholder="Character name" aria-label="Character name"></td>${CATS.map(c=>`<td class="gcell${mc.includes(c)?' on':''}" data-togmule="${i}" data-cat="${esc(c)}" role="button" tabindex="0" aria-pressed="${mc.includes(c)}" title="${esc(m.name||'Mule')} – ${esc(c)}">${mc.includes(c)?'✔':''}</td>`).join('')}<td class="rm"><button class="btn ghost sm" data-delmule="${i}" type="button" title="Remove character">✕</button></td></tr>`; }).join('');
+  const rows=S.mules.map((m,i)=>{ const mc=muleCats(m); const col=MCOL[i%MCOL.length]; return `<tr style="--mc:${col}"><td class="rn">${i+1}</td><td class="nm"><input type="text" data-mule="${i}" data-f="name" value="${esc(m.name)}" placeholder="Character name" aria-label="Character name"></td>${CATS.map(c=>`<td class="gcell${mc.includes(c)?' on':''}" data-togmule="${i}" data-cat="${esc(c)}" role="button" tabindex="0" aria-pressed="${mc.includes(c)}" title="${esc(m.name||'Mule')} – ${esc(c)}">${mc.includes(c)?'<svg viewBox="0 0 16 16" width="20" height="20" style="display:block;margin:auto" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>':''}</td>`).join('')}<td class="rm"><button class="btn ghost sm" data-delmule="${i}" type="button" title="Remove character">✕</button></td></tr>`; }).join('');
   const none=CATS.filter(c=>!S.mules.some(m=>muleCats(m).includes(c)));
   return `<h2>🐴 Mules &amp; inventory</h2><p class="lede">Click a cell to say which character holds that kind of item. Type a name to rename a character.</p>
-  <div class="panel" style="border-left:6px solid #E0645A"><div class="row" style="justify-content:space-between;align-items:end"><label class="small">Character slots<input type="number" min="1" max="40" data-slots="1" value="${slots}" style="width:5rem;margin-left:.4rem"></label><span class="small muted">${used} of ${slots} used (row 1 is your main)</span></div>
-   <div class="tablewrap" style="margin-top:.6rem"><table class="sheetgrid"><thead><tr><th class="rn">#</th><th>Character</th>${head}<th></th></tr></thead><tbody><tr class="mainrow"><td class="rn">1</td><td class="nm"><b>Main character</b></td>${CATS.map(()=>'<td class="gcell na">·</td>').join('')}<td></td></tr>${rows}</tbody></table></div>
+  <div class="panel" style="border-left:6px solid #E0645A"><div class="row" style="justify-content:space-between;align-items:end"><label class="small">Character slots<input type="number" min="1" max="40" data-slots="1" value="${slots}" style="width:5rem;margin-left:.4rem"></label><span class="small muted">${used} of ${slots} character slots used (your main counts as 1)</span></div>
+   <div class="tablewrap" style="margin-top:.6rem"><table class="sheetgrid"><thead><tr><th class="rn">#</th><th>Character</th>${head}<th></th></tr></thead><tbody>${rows}</tbody></table></div>
    <div class="row" style="margin-top:.6rem;justify-content:space-between"><button class="btn" id="addmule" type="button" ${full?'disabled':''}>＋ Add character</button>${none.length?`<span class="small">⚠️ Nobody holds: ${none.map(c=>CATE[c]+' '+esc(c)).join(', ')}</span>`:'<span class="small" style="color:var(--ok)">Every category has a home.</span>'}</div></div>`; };
 A.mules=app=>{ A.storage(app); app.addEventListener('keydown',e=>{ if((e.key===' '||e.key==='Enter')&&e.target.classList&&e.target.classList.contains('gcell')){ e.preventDefault(); e.target.click(); } }); };
 
