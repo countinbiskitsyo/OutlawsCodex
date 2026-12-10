@@ -134,7 +134,7 @@ nav.tabs{ max-width:1240px; margin:0 auto; padding:0 1rem .45rem }
 nav.tabs .grp{ display:none; flex-wrap:wrap; gap:.3rem .25rem; padding:.35rem .5rem; border-left:6px solid var(--gc); border-radius:10px; background:color-mix(in srgb,var(--gc) 10%,var(--surface)) }
 nav.tabs .grp.show{ display:flex }
 .gb.plan{ --gc:var(--g-plan) } .gb.thief{ --gc:var(--g-thief) } .gb.ref{ --gc:var(--g-ref) }
-.grp.res,.gb.res{ --gc:#5B7FA6 } .grp.daily,.gb.daily{ --gc:#D9A400 } .grp.world,.gb.world{ --gc:#18A9A0 } .grp.home,.gb.home{ --gc:var(--accent) } .grp.craft,.gb.craft{ --gc:#2E8B57 } .grp.trade,.gb.trade{ --gc:#C9741F } .grp.backup,.gb.backup{ --gc:#8A5CC2 }
+.grp.res,.gb.res{ --gc:#5B7FA6 } .grp.stor,.gb.stor{ --gc:#D2693C } .grp.daily,.gb.daily{ --gc:#D9A400 } .grp.world,.gb.world{ --gc:#18A9A0 } .grp.home,.gb.home{ --gc:var(--accent) } .grp.craft,.gb.craft{ --gc:#2E8B57 } .grp.trade,.gb.trade{ --gc:#C9741F } .grp.backup,.gb.backup{ --gc:#8A5CC2 }
 [data-sub],details.cx,details.panel{ scroll-margin-top:8rem }
 nav.tabs a{ white-space:nowrap; text-decoration:none; color:var(--muted); padding:.3rem .65rem; border-radius:999px; font-size:.92rem; border:1px solid transparent }
 nav.tabs a:hover{ color:var(--ink); border-color:var(--line) }
@@ -338,7 +338,7 @@ details.panel summary{ cursor:pointer }
 @media (max-width:640px){ .sub{ scroll-margin-top:10px } }
 footer{ max-width:1240px; margin:0 auto; padding:0 1rem 2rem; color:var(--muted); font-size:.85rem }
 @media (max-width:640px){ .bar label[for=theme]{ display:none } .brand b{ font-size:1.05rem } .bar select{ max-width:9.5rem } main{ padding:1rem .7rem 4rem } .bar{ padding:.5rem .7rem } nav.tabs{ padding:0 .7rem .45rem } td.wide{ min-width:200px } }
-@media (max-width:640px){ .gbar{ display:grid !important; grid-template-columns:repeat(5,1fr); gap:.2rem } .gb{ text-align:center } .brand b{ white-space:nowrap; font-size:1rem } .brand .tagline,.bar .ver,.bar .chip,.bar label[for=theme]{ display:none !important } .gbar{ flex-wrap:wrap; gap:.2rem } .gb{ font-size:.62rem; padding:.25rem .1rem; letter-spacing:0; flex:1 1 20%; font-size:.6rem } nav.tabs{ padding:0 .7rem .35rem } nav.tabs .grp{ flex-wrap:nowrap; overflow-x:auto; gap:.2rem } nav.tabs a{ font-size:.8rem !important; padding:.22rem .5rem !important } }
+@media (max-width:640px){ .gbar{ display:grid !important; grid-template-columns:repeat(6,1fr); gap:.2rem } .gb{ text-align:center } .brand b{ white-space:nowrap; font-size:1rem } .brand .tagline,.bar .ver,.bar .chip,.bar label[for=theme]{ display:none !important } .gbar{ flex-wrap:wrap; gap:.2rem } .gb{ font-size:.62rem; padding:.25rem .1rem; letter-spacing:0; flex:1 1 20%; font-size:.6rem } nav.tabs{ padding:0 .7rem .35rem } nav.tabs .grp{ flex-wrap:nowrap; overflow-x:auto; gap:.2rem } nav.tabs a{ font-size:.8rem !important; padding:.22rem .5rem !important } }
 </style>
 </head>
 <body>
@@ -357,7 +357,7 @@ footer{ max-width:1240px; margin:0 auto; padding:0 1rem 2rem; color:var(--muted)
     </select>
   </div>
   <nav class="tabs" aria-label="Sections">
-    <div class="gbar"><button type="button" class="gb home" data-g="home" data-href="#home">Home</button><button type="button" class="gb daily" data-g="daily">Daily</button><button type="button" class="gb plan" data-g="plan">Plan</button><button type="button" class="gb world" data-g="world">World</button><button type="button" class="gb thief" data-g="thief">Thief</button><button type="button" class="gb ref" data-g="ref">Build</button><button type="button" class="gb craft" data-g="craft">Craft</button><button type="button" class="gb trade" data-g="trade">Trade</button><button type="button" class="gb res" data-g="res">Resources</button><button type="button" class="gb backup" data-g="backup">Track</button></div>
+    <div class="gbar"><button type="button" class="gb home" data-g="home" data-href="#home">Home</button><button type="button" class="gb daily" data-g="daily">Daily</button><button type="button" class="gb plan" data-g="plan">Plan</button><button type="button" class="gb world" data-g="world">World</button><button type="button" class="gb thief" data-g="thief">Thief</button><button type="button" class="gb ref" data-g="ref">Build</button><button type="button" class="gb craft" data-g="craft">Craft</button><button type="button" class="gb trade" data-g="trade">Trade</button><button type="button" class="gb stor" data-g="stor">Storage</button><button type="button" class="gb res" data-g="res">Resources</button><button type="button" class="gb backup" data-g="backup">Track</button></div>
     <div class="grp home" data-g="home"><a href="#home"><i class="ni">🏠</i>Home</a><a href="#start-here"><i class="ni">🎓</i>Start here</a><a href="#glossary"><i class="ni">📖</i>Glossary</a></div>
     <div class="grp daily" data-g="daily"><a href="#daily-todo"><i class="ni">🌅</i>Daily checklist</a></div>
     <div class="grp plan" data-g="plan"><a href="#leveling"><i class="ni">📈</i>Route</a><a href="#levelguide"><i class="ni">📖</i>Leveling guide</a></div>
@@ -366,8 +366,9 @@ footer{ max-width:1240px; margin:0 auto; padding:0 1rem 2rem; color:var(--muted)
     <div class="grp ref" data-g="ref"><a href="#sorc-guide"><i class="ni">🔮</i>Sorcerer guide</a><a href="#buildtips"><i class="ni">⚔️</i>Build guide</a><a href="#abilities-glyphs"><i class="ni">🌀</i>Abilities &amp; glyphs</a></div>
     <div class="grp craft" data-g="craft"><a href="#crafting"><i class="ni">⚒️</i>Crafting guide</a><a href="#crafttables"><i class="ni">🪵</i>Crafting tables</a></div>
     <div class="grp trade" data-g="trade"><a href="#traders"><i class="ni">🧾</i>Bargain guide</a><a href="#guild-traders"><i class="ni">🏪</i>Guild traders</a></div>
+    <div class="grp stor" data-g="stor"><a href="#mules"><i class="ni">🐴</i>Mules &amp; inventory</a><a href="#storage"><i class="ni">🎒</i>Storage planner</a></div>
     <div class="grp res" data-g="res"><a href="#cheatsheet"><i class="ni">📄</i>Cheat sheet</a><a href="#resource-tips"><i class="ni">💡</i>Tips</a><a href="#reference"><i class="ni">📚</i>Map icons &amp; archive</a></div>
-    <div class="grp backup" data-g="backup"><a href="#progress"><i class="ni">✅</i>Progress</a><a href="#storage"><i class="ni">🎒</i>Storage</a><a href="#log"><i class="ni">📝</i>Loot log</a><a href="#backup"><i class="ni">💾</i>Backup</a></div>
+    <div class="grp backup" data-g="backup"><a href="#progress"><i class="ni">✅</i>Progress</a><a href="#log"><i class="ni">📝</i>Loot log</a><a href="#backup"><i class="ni">💾</i>Backup</a></div>
   </nav>
 </header>
 <main id="app" tabindex="-1"></main>
@@ -380,8 +381,9 @@ footer{ max-width:1240px; margin:0 auto; padding:0 1rem 2rem; color:var(--muted)
 "use strict";
 const DATA = JSON.parse(document.getElementById('data').textContent);
 const KEY = 'esoFieldManual:v1';
-const VERSION = '2.0.31';
+const VERSION = '2.0.32';
 const CHANGELOG = [
+ ['2.0.32','9 Dec 2026',['New Storage header with two tabs: Mules & inventory and Storage planner','Mules & inventory is now its own page (it was at the bottom of the Storage planner) and starts with a Who holds what chart: one row per mule, one column per storage category, with a warning for any category nobody holds','Track now holds Progress, Loot log and Backup only']],
  ['2.0.31','9 Dec 2026',['New Daily header: the daily checklist (resets at midnight, hide or add your own tasks) moved out of Track > Progress to its own always-visible top-level button, and Home shows a Daily checklist X of Y done card']],
  ['2.0.30','8 Dec 2026',['Home town recommendation is now on the Home page: a Mournhold (Deshaan) card at the top that opens World → Home base (it was only on the Home base tab and a Start here checklist line)']],
  ['2.0.29','8 Dec 2026',['Bargain guide and cheat sheet, step 1: added a 12-hour Tamriel Trade Centre link as a fallback when the 6-hour link shows too few results for a rare item']],
@@ -424,8 +426,8 @@ const CHANGELOG = [
  ['1.2','27 Nov 2026',['Zone picker and “worth it” settings now live on the Dashboard only','Bigger Dashboard: zone snapshot, next steps, today’s tasks, recent finds and storage total','New Charcoal (flat black) theme','Tabs wrap onto extra rows – no more sideways scrolling','10 more daily tasks (hide any you don’t want) and 12 more tips','Storage planner rechecked against Update 49 and rebuilt with a slot calculator','Map icons no longer have checkboxes','Version number in the header']],
  ['1.1','27 Nov 2026',['Zone dropdown added','Anvil Outlaws Refuge moved to Gold Coast']],
  ['1.0','27 Nov 2026',['First web version: Zone guide, worth-it flags, themes, loot log, backups']]];
-const TRACKERS=['progress','log','daily-todo'];
-const VIEWS = ['home','daily-todo','start-here','glossary','leveling','levelguide','zones','home-base','guilds','thieving','loot','digs','sorc-guide','buildtips','resource-tips','abilities-glyphs','storage','crafting','crafttables','traders','guild-traders','cheatsheet','reference','progress','log','backup'];
+const TRACKERS=['progress','log','daily-todo','mules'];
+const VIEWS = ['home','daily-todo','mules','start-here','glossary','leveling','levelguide','zones','home-base','guilds','thieving','loot','digs','sorc-guide','buildtips','resource-tips','abilities-glyphs','storage','crafting','crafttables','traders','guild-traders','cheatsheet','reference','progress','log','backup'];
 const COMBO={home:[['today','Today']],'start-here':[['start','Start here']],leveling:[['route','My route']],levelguide:[['levelref','Leveling guide']],zones:[['map','World map'],['zone','Zone guide']],'home-base':[['homebase','Home base']],guilds:[['guildsx','Thief & Assassin'],['kari','Kari’s Hit List']],
  thieving:[['pickpocket','Pickpocketing']],loot:[['values','Loot values'],['refuges','Outlaws Refuges']],'sorc-guide':[['sorc','Sorcerer DPS guide']],buildtips:[['build','Build guide']],'resource-tips':[['tips','Tips']],'abilities-glyphs':[['glyphs','Glyph calculator'],['abilities','Abilities']],
  crafting:[['craftguide','Complete guide']],crafttables:[['craftpro','Professions'],['craftmats','Materials'],['craftmake','What crafts what']],traders:[['bargain','Bargain guide']],'guild-traders':[['tradelist','Guild traders']],reference:[['icons','Map icons'],['archive','Archive']],progress:[['progressx','Progress']],'daily-todo':[['daily','Daily checklist']]};
@@ -502,7 +504,7 @@ function collapsify(app,v){
   const mk=(el,sumNodes,cls,key)=>{ const d=document.createElement('details'); [...el.attributes].forEach(a=>d.setAttribute(a.name,a.value)); d.className=((el.className||'')+' cx '+cls).trim(); d.dataset.k=key; const sm=document.createElement('summary'); sumNodes.forEach(n=>sm.append(n)); d.append(sm); while(el.firstChild) d.append(el.firstChild); el.replaceWith(d); return d; };
   const subs=[...app.querySelectorAll('section.sub')]; subs.forEach(sec=>{ if(subs.length<2) return; const h=sec.querySelector(':scope>h2'); if(!h) return; mk(sec,[h],'cxsub',v+'|sub|'+sec.dataset.sub); });
   const first=n=>{ const c=n.firstElementChild; return c&&(c.tagName==='H3'?c:(c.classList.contains('row')&&c.querySelector('h3')&&c.firstElementChild&&c.firstElementChild.tagName==='H3'?c:null)); };
-  [...app.querySelectorAll('.section,.panel')].forEach(el=>{ if(!el.isConnected||el.closest('[data-sub="today"]')||el.closest('.rstep,.qguide,details:not(.cx)')) return; if(el.tagName==='DETAILS') return; const f=first(el); if(!f||(el.textContent||'').length<320) return; mk(el,[f],'cxsec',v+'|'+(f.textContent||'').trim().slice(0,50)); });
+  [...app.querySelectorAll('.section,.panel')].forEach(el=>{ if(v==='mules'||!el.isConnected||el.closest('[data-sub="today"]')||el.closest('.rstep,.qguide,details:not(.cx)')) return; if(el.tagName==='DETAILS') return; const f=first(el); if(!f||(el.textContent||'').length<320) return; mk(el,[f],'cxsec',v+'|'+(f.textContent||'').trim().slice(0,50)); });
   app.querySelectorAll('.tablewrap').forEach(tw=>{ const pd=tw.closest('details'); if((pd&&!pd.classList.contains('cxsub'))||tw.querySelectorAll('tbody tr').length<25) return; const n=tw.querySelectorAll('tbody tr').length; const d=document.createElement('details'); d.className='cx cxsec'; d.dataset.k=v+'|tbl|'+n; const sm=document.createElement('summary'); sm.innerHTML='<h3>📋 Show the full table ('+n+' rows)</h3>'; d.append(sm); const pre=[]; let pv=tw.previousElementSibling; while(pv&&(pv.classList.contains('controls')||pv.matches('p.small,p.muted'))){ pre.unshift(pv); pv=pv.previousElementSibling; } tw.replaceWith(d); pre.forEach(x=>d.append(x)); d.append(tw); });
   if(v!=='leveling'&&v!=='home') app.querySelectorAll('.grid,.tiles').forEach(g=>{ const pd=g.closest('details'); if((pd&&!pd.classList.contains('cxsub'))||g.closest('.rstep,.qguide')||g.children.length<9||g.parentElement.closest('.grid,.tiles')) return; const n=g.children.length; const d=document.createElement('details'); d.className='cx cxsec'; d.dataset.k=v+'|grid|'+n; const sm=document.createElement('summary'); sm.innerHTML='<h3>📋 Show all '+n+' items</h3>'; d.append(sm); const pre=[]; let pv=g.previousElementSibling; while(pv&&(pv.classList.contains('controls')||pv.matches('p.small,p.muted'))){ pre.unshift(pv); pv=pv.previousElementSibling; } g.replaceWith(d); pre.forEach(x=>d.append(x)); d.append(g); });
   const PAL=['#3A92FF','#A02EF7','#2DC50E','#CCAA1A','#E0645A','#18B2A6']; let pi=0;
@@ -1126,6 +1128,13 @@ A.storage=app=>{
   app.addEventListener('input',e=>{ const t=e.target; if(t.dataset&&t.dataset.note){ if(t.value) S.notes[t.dataset.note]=t.value; else delete S.notes[t.dataset.note]; save(); } });
   app.addEventListener('click',e=>{ const tg=e.target.closest('[data-togmule]'); if(tg){ const m=S.mules[+tg.dataset.togmule]; const cs=muleCats(m); const c=tg.dataset.cat; m.cats=cs.includes(c)?cs.filter(x=>x!==c):CATS.filter(x=>x===c||cs.includes(x)); save(); render(); return; } const b=e.target.closest('[data-delmule]'); if(b){ S.mules.splice(+b.dataset.delmule,1); save(); render(); } if(e.target.id==='addmule'){ S.mules.push({name:'',holds:'',cats:[],used:'',max:''}); save(); render(); } if(e.target.id==='resettrial'){ S.trial={}; save(); render(); toast('Trial checklist reset.'); } });
 };
+{ const full=R.storage; const A0='<div class="section panel"><h3>🐴 Mules'; const B0='<div class="section panel" id="trialplan"';
+  const parts=()=>{ const o=full(); const i=o.indexOf(A0), j=o.indexOf(B0); return [o.slice(0,i)+o.slice(j), o.slice(i,j)]; };
+  R.storage=()=>parts()[0];
+  R.mules=()=>{ const pn=parts()[1]; const cols=CATS.map(c=>`<th class="c" title="${esc(c)}">${CATE[c]}<br><span style="font-size:.62rem;font-weight:600">${esc(c)}</span></th>`).join(''); const rows=S.mules.map((m,i)=>{ const mc=muleCats(m); return `<tr><td><b style="color:${MCOL[i%7]}">${esc(m.name||'Unnamed mule')}</b></td>${CATS.map(c=>`<td class="c">${mc.includes(c)?'<b style="color:var(--ok)">✔</b>':''}</td>`).join('')}</tr>`; }).join(''); const none=CATS.filter(c=>!S.mules.some(m=>muleCats(m).includes(c)));
+    return `<h2>🐴 Mules &amp; inventory</h2><p class="lede">Who holds what. Name your mules, then assign each storage category to one of them. The chart updates as you go.</p>
+    <div class="panel" style="border-left:6px solid #E0645A"><h3>📊 Who holds what</h3><div class="tablewrap"><table><thead><tr><th>Character</th>${cols}</tr></thead><tbody>${rows||'<tr><td colspan="9" class="small muted">No mules yet. Add one below.</td></tr>'}</tbody></table></div>${none.length?`<p class="small" style="margin:.5rem 0 0">⚠️ Nobody holds: ${none.map(c=>CATE[c]+' '+esc(c)).join(', ')}</p>`:'<p class="small" style="margin:.5rem 0 0;color:var(--ok)">Every category has a home.</p>'}</div>`+pn; };
+  A.mules=A.storage; }
 
 /* ---- Glyphs ---- */
 const GQ=['White','Green','Blue','Purple'];
