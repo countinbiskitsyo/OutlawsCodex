@@ -141,13 +141,18 @@ nav.tabs .grp.show{ display:flex }
 .sheetgrid thead th{ background:color-mix(in srgb,var(--accent) 12%,var(--surface)); font-size:.95rem; text-align:center }
 .sheetgrid thead th .cl{ font-size:.62rem; font-weight:600; display:block }
 .sheetgrid .rn{ width:2rem; text-align:center; color:var(--muted); background:color-mix(in srgb,var(--line) 40%,var(--surface)) }
-.sheetgrid td.nm{ min-width:9rem; border-left:5px solid var(--mc,var(--line)) } .sheetgrid .mainrow td.nm{ border-left-color:var(--accent) }
+.sheetgrid td.nm{ min-width:12rem; border-left:5px solid var(--mc,var(--line)) } .sheetgrid .mainrow td.nm{ border-left-color:var(--accent) }
 .sheetgrid td.nm input{ width:100%; border:0; background:transparent; font:inherit; font-weight:700; padding:.15rem; color:var(--ink) }
 .sheetgrid td{ vertical-align:middle } .gcell{ text-align:center; vertical-align:middle; line-height:1; font-size:1.15rem; cursor:pointer; min-width:3.2rem; height:2.4rem; user-select:none; font-weight:800; color:var(--ok) }
 .gcell:hover{ background:color-mix(in srgb,var(--mc,var(--accent)) 18%,transparent) } .gcell:focus-visible{ outline:2px solid var(--accent); outline-offset:-2px }
 .gcell.on{ background:color-mix(in srgb,var(--mc,var(--accent)) 30%,var(--surface)) }
 .gcell.na{ cursor:default; color:var(--muted); background:color-mix(in srgb,var(--line) 25%,var(--surface)) } .gcell.na:hover{ background:color-mix(in srgb,var(--line) 25%,var(--surface)) }
 .sheetgrid td.rm{ width:2.6rem; text-align:center }
+.sheetgrid th.chead{ min-width:7rem; vertical-align:top; position:relative; padding:.25rem }
+.sheetgrid th.chead input{ display:block; box-sizing:border-box; width:100%; border:0; background:transparent; text-align:center; font:inherit; color:var(--ink) }
+.sheetgrid th.chead .ce{ font-size:1.05rem } .sheetgrid th.chead .cnm{ font-size:.72rem; font-weight:700 }
+.sheetgrid th.chead .x{ position:absolute; top:1px; right:1px; border:0; background:transparent; color:var(--muted); cursor:pointer; font-size:.7rem; line-height:1; padding:2px 3px }
+.sheetgrid th.addc{ background:transparent; border-style:dashed; width:6rem; vertical-align:middle } .sheetgrid td.nm .nmw{ display:flex; align-items:center; gap:.3rem } .sheetgrid th.chead .cnm{ text-overflow:ellipsis }
 nav.tabs a{ white-space:nowrap; text-decoration:none; color:var(--muted); padding:.3rem .65rem; border-radius:999px; font-size:.92rem; border:1px solid transparent }
 nav.tabs a:hover{ color:var(--ink); border-color:var(--line) }
 nav.tabs a[aria-current="page"]{ color:var(--accent-ink); background:var(--gc,var(--accent)); }
@@ -393,8 +398,9 @@ footer{ max-width:1240px; margin:0 auto; padding:0 1rem 2rem; color:var(--muted)
 "use strict";
 const DATA = JSON.parse(document.getElementById('data').textContent);
 const KEY = 'esoFieldManual:v1';
-const VERSION = '2.0.34';
+const VERSION = '2.0.35';
 const CHANGELOG = [
+ ['2.0.35','10 Dec 2026',['Mules & inventory: columns are editable – rename a category, change its icon, ✕ remove it or ＋ Column to add your own','Rows are now locations: a Bank row (🏦) is added for you, plus ＋ Add character and ＋ Add other location (house chest, guild bank and so on); the first column is called Location','Removed the Character slots box and the slot cap']],
  ['2.0.34','9 Dec 2026',['Mules & inventory: removed the unused Main character placeholder row, centred the checkmarks in the grid cells; the grid now lists only your mules, and the slot counter says your main counts as 1']],
  ['2.0.33','9 Dec 2026',['Mules & inventory is now one spreadsheet-style grid: click any cell to say which character holds that category, type to rename, + Add character, ✕ to remove','Removed the separate Mules & where things live section (the grid replaces it) and the Junk category','Character slots setting (default 9, editable up to 40) so the grid grows if ESO raises the limit; row 1 is your main']],
  ['2.0.32','9 Dec 2026',['New Storage header with two tabs: Mules & inventory and Storage planner','Mules & inventory is now its own page (it was at the bottom of the Storage planner) and starts with a Who holds what chart: one row per mule, one column per storage category, with a warning for any category nobody holds','Track now holds Progress, Loot log and Backup only']],
@@ -589,6 +595,7 @@ function storageNow(){ const s=S.store;
   const guild=500*(+s.guilds||0);
   return {main,mules,bank:+s.bank||60,housing,guild,total:main+mules+(+s.bank||60)+housing+guild}; }
 const CATS=['Weapons','Armor','Jewelry','Consumables','Materials','Furnishings','Companion Items','Miscellaneous'];
+const CATS_DEF=CATS.slice();
 function muleCats(m){ if(!Array.isArray(m.cats)){ m.cats=CATS.filter(c=>(m.holds||'').toLowerCase().includes(c.toLowerCase())); } return m.cats; }
 const FREE_MAX=200+7*200+240+360+2500;
 R.progressx=()=>{
@@ -1089,6 +1096,8 @@ const TRIAL=[
 const MCOL=['#3A92FF','#2DC50E','#E0A043','#A02EF7','#2FB5A5','#E0645A','#D95F7A'];
 const SIC=[['🎒','#3A92FF'],['🐎','#2DC50E'],['🏦','#CCAA1A'],['🏠','#D2693C'],['🏰','#A02EF7'],['👥','#E0645A'],['🧵','#2FB5A5'],['✉️','#8C8273'],['🐗','#D95F7A']];
 const CATE={Weapons:'⚔️',Armor:'🛡️',Jewelry:'💍',Consumables:'🧪',Materials:'🪵',Furnishings:'🪑','Companion Items':'🐾',Miscellaneous:'📦'};
+const CATE_DEF=Object.assign({},CATE);
+function syncCats(){ if(!Array.isArray(S.catList)) S.catList=CATS_DEF.map(n=>({n,e:CATE_DEF[n]||'📁'})); CATS.length=0; S.catList.forEach(c=>CATS.push(c.n)); Object.keys(CATE).forEach(k=>delete CATE[k]); S.catList.forEach(c=>{ CATE[c.n]=c.e; }); }
 const STIPI=['🆓','📖','🗑️','🔧','💰','💎','🏷️','🏦'];
 const STIPS=['Equipped gear, quest items, antiquity leads and currencies don’t use bag slots.','Read motifs, recipes and furnishing plans you want to learn straight away – once learned they take no space.','Mark junk while you play and use “Sell All Junk” at merchants.','Deconstruct gear you don’t need – it levels crafting and returns materials; collected sets can be rebuilt later from the Collections stickerbook.','Keep 1–2 stacks of common materials and sell the rest on a guild trader – gold is easier to store.','Prioritise valuable materials (e.g. Kuta, Rosin, Perfect Roe).','Name every container and mule by what it holds, and keep the same system everywhere.','Put materials in the bank, not housing storage – stations can only reach the bank.'];
 R.storage=()=>{ const st=storageNow(); const s=S.store; const owned=CONT.filter(c=>chk('cont-'+c[0])).reduce((a,c)=>a+c[2],0);
@@ -1134,17 +1143,23 @@ A.storage=app=>{
       m.cats=t.checked?CATS.filter(x=>x===c||cs.includes(x)):cs.filter(x=>x!==c); save(); render(); }
     if(t.dataset&&t.dataset.trial!==undefined){ if(t.checked) S.trial[t.dataset.trial]=true; else delete S.trial[t.dataset.trial]; save(); render(); } });
   app.addEventListener('input',e=>{ const t=e.target; if(t.dataset&&t.dataset.note){ if(t.value) S.notes[t.dataset.note]=t.value; else delete S.notes[t.dataset.note]; save(); } });
-  app.addEventListener('click',e=>{ const tg=e.target.closest('[data-togmule]'); if(tg){ const m=S.mules[+tg.dataset.togmule]; const cs=muleCats(m); const c=tg.dataset.cat; m.cats=cs.includes(c)?cs.filter(x=>x!==c):CATS.filter(x=>x===c||cs.includes(x)); save(); render(); return; } const b=e.target.closest('[data-delmule]'); if(b){ S.mules.splice(+b.dataset.delmule,1); save(); render(); } if(e.target.id==='addmule'&&S.mules.length+1<(+S.settings.slots||9)){ S.mules.push({name:'',holds:'',cats:[],used:'',max:''}); save(); render(); } if(e.target.id==='resettrial'){ S.trial={}; save(); render(); toast('Trial checklist reset.'); } });
+  app.addEventListener('click',e=>{ const tg=e.target.closest('[data-togmule]'); if(tg){ const m=S.mules[+tg.dataset.togmule]; const cs=muleCats(m); const c=tg.dataset.cat; m.cats=cs.includes(c)?cs.filter(x=>x!==c):CATS.filter(x=>x===c||cs.includes(x)); save(); render(); return; } const b=e.target.closest('[data-delmule]'); if(b){ S.mules.splice(+b.dataset.delmule,1); save(); render(); } if(e.target.id==='addmule'||e.target.id==='addloc'){ const lc=e.target.id==='addloc'; S.mules.push({name:lc?'New location':'',kind:lc?'loc':'char',holds:'',cats:[],used:'',max:''}); save(); render(); } if(e.target.id==='resettrial'){ S.trial={}; save(); render(); toast('Trial checklist reset.'); } });
 };
-R.mules=()=>{ const slots=+S.settings.slots||9; const used=S.mules.length+1; const full=used>=slots;
-  const head=CATS.map(c=>`<th class="c" title="${esc(c)}">${CATE[c]}<br><span class="cl">${esc(c)}</span></th>`).join('');
-  const rows=S.mules.map((m,i)=>{ const mc=muleCats(m); const col=MCOL[i%MCOL.length]; return `<tr style="--mc:${col}"><td class="rn">${i+1}</td><td class="nm"><input type="text" data-mule="${i}" data-f="name" value="${esc(m.name)}" placeholder="Character name" aria-label="Character name"></td>${CATS.map(c=>`<td class="gcell${mc.includes(c)?' on':''}" data-togmule="${i}" data-cat="${esc(c)}" role="button" tabindex="0" aria-pressed="${mc.includes(c)}" title="${esc(m.name||'Mule')} – ${esc(c)}">${mc.includes(c)?'<svg viewBox="0 0 16 16" width="20" height="20" style="display:block;margin:auto" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>':''}</td>`).join('')}<td class="rm"><button class="btn ghost sm" data-delmule="${i}" type="button" title="Remove character">✕</button></td></tr>`; }).join('');
+R.mules=()=>{ syncCats(); if(!S.bankSeeded){ S.mules.unshift({name:'Bank',kind:'bank',holds:'',cats:[],used:'',max:''}); S.bankSeeded=true; save(); }
+  const head=S.catList.map((c,i)=>`<th class="c chead"><input class="ce" data-catf="e" data-ci="${i}" value="${esc(c.e)}" maxlength="4" aria-label="Icon"><input class="cnm" data-catf="n" data-ci="${i}" value="${esc(c.n)}" aria-label="Category name"><button class="x" type="button" data-delcat="${i}" title="Remove column">✕</button></th>`).join('');
+  const rows=S.mules.map((m,i)=>{ const mc=muleCats(m); const col=m.kind==='bank'?'#CCAA1A':MCOL[i%MCOL.length]; return `<tr style="--mc:${col}"><td class="rn">${i+1}</td><td class="nm"><div class="nmw">${m.kind==='bank'?'<span title="Account bank">🏦</span>':''}<input type="text" data-mule="${i}" data-f="name" value="${esc(m.name)}" placeholder="${m.kind==='loc'?'Location name':'Character name'}" aria-label="Name"></div></td>${CATS.map(c=>`<td class="gcell${mc.includes(c)?' on':''}" data-togmule="${i}" data-cat="${esc(c)}" role="button" tabindex="0" aria-pressed="${mc.includes(c)}" title="${esc(m.name||'Row')} – ${esc(c)}">${mc.includes(c)?'<svg viewBox="0 0 16 16" width="20" height="20" style="display:block;margin:auto" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>':''}</td>`).join('')}<td class="rm"><button class="btn ghost sm" data-delmule="${i}" type="button" title="Remove row">✕</button></td></tr>`; }).join('');
   const none=CATS.filter(c=>!S.mules.some(m=>muleCats(m).includes(c)));
-  return `<h2>🐴 Mules &amp; inventory</h2><p class="lede">Click a cell to say which character holds that kind of item. Type a name to rename a character.</p>
-  <div class="panel" style="border-left:6px solid #E0645A"><div class="row" style="justify-content:space-between;align-items:end"><label class="small">Character slots<input type="number" min="1" max="40" data-slots="1" value="${slots}" style="width:5rem;margin-left:.4rem"></label><span class="small muted">${used} of ${slots} character slots used (your main counts as 1)</span></div>
-   <div class="tablewrap" style="margin-top:.6rem"><table class="sheetgrid"><thead><tr><th class="rn">#</th><th>Character</th>${head}<th></th></tr></thead><tbody>${rows}</tbody></table></div>
-   <div class="row" style="margin-top:.6rem;justify-content:space-between"><button class="btn" id="addmule" type="button" ${full?'disabled':''}>＋ Add character</button>${none.length?`<span class="small">⚠️ Nobody holds: ${none.map(c=>CATE[c]+' '+esc(c)).join(', ')}</span>`:'<span class="small" style="color:var(--ok)">Every category has a home.</span>'}</div></div>`; };
-A.mules=app=>{ A.storage(app); app.addEventListener('keydown',e=>{ if((e.key===' '||e.key==='Enter')&&e.target.classList&&e.target.classList.contains('gcell')){ e.preventDefault(); e.target.click(); } }); };
+  return `<h2>🐴 Mules &amp; inventory</h2><p class="lede">Click a cell to say where each kind of item is kept. Rows are your characters, your bank and any other place you add. Rename rows and columns by typing; ✕ removes one.</p>
+  <div class="panel" style="border-left:6px solid #E0645A">
+   <div class="tablewrap"><table class="sheetgrid"><thead><tr><th class="rn">#</th><th>Location</th>${head}<th class="addc"><button class="btn ghost sm" type="button" data-addcat="1" title="Add a column">＋ Column</button></th></tr></thead><tbody>${rows}</tbody></table></div>
+   <div class="row" style="margin-top:.6rem;justify-content:space-between"><span class="row" style="gap:.5rem"><button class="btn" id="addmule" type="button">＋ Add character</button><button class="btn ghost" id="addloc" type="button">＋ Add other location</button></span>${none.length?`<span class="small">⚠️ Nowhere holds: ${none.map(c=>CATE[c]+' '+esc(c)).join(', ')}</span>`:'<span class="small" style="color:var(--ok)">Every category has a home.</span>'}</div></div>`; };
+A.mules=app=>{ A.storage(app);
+  app.addEventListener('change',e=>{ const t=e.target; if(!t.dataset||!t.dataset.catf) return; syncCats(); const c=S.catList[+t.dataset.ci]; if(!c) return;
+    if(t.dataset.catf==='e') c.e=t.value.trim()||'📁'; else { let n=t.value.trim()||c.n; if(S.catList.some((x,j)=>j!==+t.dataset.ci&&x.n===n)) n=c.n; if(n!==c.n){ S.mules.forEach(m=>{ const cs=muleCats(m); const k=cs.indexOf(c.n); if(k>=0) cs[k]=n; }); c.n=n; } }
+    save(); render(); });
+  app.addEventListener('click',e=>{ syncCats(); if(e.target.closest('[data-addcat]')){ let n='New category',k=2; while(S.catList.some(x=>x.n===n)) n='New category '+(k++); S.catList.push({n,e:'📁'}); save(); render(); return; }
+    const d=e.target.closest('[data-delcat]'); if(d){ const c=S.catList[+d.dataset.delcat]; if(c&&confirm('Remove the column "'+c.n+'"? Marks in it are cleared.')){ S.mules.forEach(m=>{ m.cats=muleCats(m).filter(x=>x!==c.n); }); S.catList.splice(+d.dataset.delcat,1); save(); render(); } } });
+  app.addEventListener('keydown',e=>{ if((e.key===' '||e.key==='Enter')&&e.target.classList&&e.target.classList.contains('gcell')){ e.preventDefault(); e.target.click(); } }); };
 
 /* ---- Glyphs ---- */
 const GQ=['White','Green','Blue','Purple'];
