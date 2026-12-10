@@ -136,6 +136,18 @@ nav.tabs .grp.show{ display:flex }
 .gb.plan{ --gc:var(--g-plan) } .gb.thief{ --gc:var(--g-thief) } .gb.ref{ --gc:var(--g-ref) }
 .grp.res,.gb.res{ --gc:#5B7FA6 } .grp.stor,.gb.stor{ --gc:#D2693C } .grp.daily,.gb.daily{ --gc:#D9A400 } .grp.world,.gb.world{ --gc:#18A9A0 } .grp.home,.gb.home{ --gc:var(--accent) } .grp.craft,.gb.craft{ --gc:#2E8B57 } .grp.trade,.gb.trade{ --gc:#C9741F } .grp.backup,.gb.backup{ --gc:#8A5CC2 }
 [data-sub],details.cx,details.panel{ scroll-margin-top:8rem }
+.sheetgrid{ border-collapse:collapse; width:100%; background:var(--surface) }
+.sheetgrid th,.sheetgrid td{ border:1px solid var(--line); padding:.3rem .4rem }
+.sheetgrid thead th{ background:color-mix(in srgb,var(--accent) 12%,var(--surface)); font-size:.95rem; text-align:center }
+.sheetgrid thead th .cl{ font-size:.62rem; font-weight:600; display:block }
+.sheetgrid .rn{ width:2rem; text-align:center; color:var(--muted); background:color-mix(in srgb,var(--line) 40%,var(--surface)) }
+.sheetgrid td.nm{ min-width:9rem; border-left:5px solid var(--mc,var(--line)) } .sheetgrid .mainrow td.nm{ border-left-color:var(--accent) }
+.sheetgrid td.nm input{ width:100%; border:0; background:transparent; font:inherit; font-weight:700; padding:.15rem; color:var(--ink) }
+.gcell{ text-align:center; cursor:pointer; min-width:3.2rem; height:2.4rem; user-select:none; font-weight:800; color:var(--ok) }
+.gcell:hover{ background:color-mix(in srgb,var(--mc,var(--accent)) 18%,transparent) } .gcell:focus-visible{ outline:2px solid var(--accent); outline-offset:-2px }
+.gcell.on{ background:color-mix(in srgb,var(--mc,var(--accent)) 30%,var(--surface)) }
+.gcell.na{ cursor:default; color:var(--muted); background:color-mix(in srgb,var(--line) 25%,var(--surface)) } .gcell.na:hover{ background:color-mix(in srgb,var(--line) 25%,var(--surface)) }
+.sheetgrid td.rm{ width:2.6rem; text-align:center }
 nav.tabs a{ white-space:nowrap; text-decoration:none; color:var(--muted); padding:.3rem .65rem; border-radius:999px; font-size:.92rem; border:1px solid transparent }
 nav.tabs a:hover{ color:var(--ink); border-color:var(--line) }
 nav.tabs a[aria-current="page"]{ color:var(--accent-ink); background:var(--gc,var(--accent)); }
@@ -381,8 +393,9 @@ footer{ max-width:1240px; margin:0 auto; padding:0 1rem 2rem; color:var(--muted)
 "use strict";
 const DATA = JSON.parse(document.getElementById('data').textContent);
 const KEY = 'esoFieldManual:v1';
-const VERSION = '2.0.32';
+const VERSION = '2.0.33';
 const CHANGELOG = [
+ ['2.0.33','9 Dec 2026',['Mules & inventory is now one spreadsheet-style grid: click any cell to say which character holds that category, type to rename, + Add character, ✕ to remove','Removed the separate Mules & where things live section (the grid replaces it) and the Junk category','Character slots setting (default 9, editable up to 40) so the grid grows if ESO raises the limit; row 1 is your main']],
  ['2.0.32','9 Dec 2026',['New Storage header with two tabs: Mules & inventory and Storage planner','Mules & inventory is now its own page (it was at the bottom of the Storage planner) and starts with a Who holds what chart: one row per mule, one column per storage category, with a warning for any category nobody holds','Track now holds Progress, Loot log and Backup only']],
  ['2.0.31','9 Dec 2026',['New Daily header: the daily checklist (resets at midnight, hide or add your own tasks) moved out of Track > Progress to its own always-visible top-level button, and Home shows a Daily checklist X of Y done card']],
  ['2.0.30','8 Dec 2026',['Home town recommendation is now on the Home page: a Mournhold (Deshaan) card at the top that opens World → Home base (it was only on the Home base tab and a Start here checklist line)']],
@@ -574,7 +587,7 @@ function storageNow(){ const s=S.store;
   const housing=CONT.filter(c=>chk('cont-'+c[0])).reduce((a,c)=>a+c[2],0);
   const guild=500*(+s.guilds||0);
   return {main,mules,bank:+s.bank||60,housing,guild,total:main+mules+(+s.bank||60)+housing+guild}; }
-const CATS=['Weapons','Armor','Jewelry','Consumables','Materials','Furnishings','Companion Items','Miscellaneous','Junk'];
+const CATS=['Weapons','Armor','Jewelry','Consumables','Materials','Furnishings','Companion Items','Miscellaneous'];
 function muleCats(m){ if(!Array.isArray(m.cats)){ m.cats=CATS.filter(c=>(m.holds||'').toLowerCase().includes(c.toLowerCase())); } return m.cats; }
 const FREE_MAX=200+7*200+240+360+2500;
 R.progressx=()=>{
@@ -1074,7 +1087,7 @@ const TRIAL=[
  ['Before it ends',[['end-bank','Get your bank back under 240 items – the doubled space goes away'],['end-check','Check nothing important is left in the extra bank space']]]];
 const MCOL=['#3A92FF','#2DC50E','#E0A043','#A02EF7','#2FB5A5','#E0645A','#D95F7A'];
 const SIC=[['🎒','#3A92FF'],['🐎','#2DC50E'],['🏦','#CCAA1A'],['🏠','#D2693C'],['🏰','#A02EF7'],['👥','#E0645A'],['🧵','#2FB5A5'],['✉️','#8C8273'],['🐗','#D95F7A']];
-const CATE={Weapons:'⚔️',Armor:'🛡️',Jewelry:'💍',Consumables:'🧪',Materials:'🪵',Furnishings:'🪑','Companion Items':'🐾',Miscellaneous:'📦',Junk:'🗑️'};
+const CATE={Weapons:'⚔️',Armor:'🛡️',Jewelry:'💍',Consumables:'🧪',Materials:'🪵',Furnishings:'🪑','Companion Items':'🐾',Miscellaneous:'📦'};
 const STIPI=['🆓','📖','🗑️','🔧','💰','💎','🏷️','🏦'];
 const STIPS=['Equipped gear, quest items, antiquity leads and currencies don’t use bag slots.','Read motifs, recipes and furnishing plans you want to learn straight away – once learned they take no space.','Mark junk while you play and use “Sell All Junk” at merchants.','Deconstruct gear you don’t need – it levels crafting and returns materials; collected sets can be rebuilt later from the Collections stickerbook.','Keep 1–2 stacks of common materials and sell the rest on a guild trader – gold is easier to store.','Prioritise valuable materials (e.g. Kuta, Rosin, Perfect Roe).','Name every container and mule by what it holds, and keep the same system everywhere.','Put materials in the bank, not housing storage – stations can only reach the bank.'];
 R.storage=()=>{ const st=storageNow(); const s=S.store; const owned=CONT.filter(c=>chk('cont-'+c[0])).reduce((a,c)=>a+c[2],0);
@@ -1103,13 +1116,6 @@ R.storage=()=>{ const st=storageNow(); const s=S.store; const owned=CONT.filter(
     <p class="small muted">Owned: <b style="color:var(--ink)">${owned}</b> of 360 slots.</p>
     <div class="grid" style="gap:.45rem">${CONT.map(c=>`<div class="row" style="flex-wrap:nowrap">${cb('cont-'+c[0],c[1],'data-rerender="1"')}<span style="min-width:8.5rem"><b>${esc(c[1])}</b> <span class="small muted">${c[2]}</span></span><input type="text" data-note="cont-${c[0]}" value="${esc(S.notes['cont-'+c[0]]||'')}" placeholder="Nickname / contents" style="flex:1"></div><div class="small muted" style="margin:-.3rem 0 .2rem 1.8rem">${esc(c[3])}</div>`).join('')}</div></div>
   </div>
-  <div class="section panel"><h3>🐴 Mules &amp; where things live</h3><p class="small muted">Your main plus up to 7 mules (8 free character slots). Click a mule’s name under a category to say it holds that category – it lights up.</p>
-   <div class="mcards">${S.mules.map((m,i)=>{ const mc=muleCats(m);
-    return `<div class="mcard" style="--mc:${MCOL[i%7]}"><div class="mrow"><input type="text" data-mule="${i}" data-f="name" value="${esc(m.name)}" placeholder="Character name" aria-label="Mule name"><button class="btn ghost sm" data-delmule="${i}" type="button" title="Remove mule">✕</button></div>
-     <span class="small muted">${mc.length?mc.map(c=>CATE[c]).join(' '):'Holds nothing yet'}</span></div>`; }).join('')}</div>
-   ${S.mules.length<7?`<button class="btn ghost sm" id="addmule" type="button" style="margin-top:.6rem">Add a mule</button>`:`<p class="small muted">That’s 7 mules – every free character slot is in use.</p>`}
-   <div style="margin-top:.8rem">${CATS.map(c=>{ const any=S.mules.some(m=>muleCats(m).includes(c));
-     return `<div class="cathead ${any?'':'cnone'}"><b>${CATE[c]} ${esc(c)}</b><div>${S.mules.length?S.mules.map((m,i)=>`<button type="button" class="mchip ${muleCats(m).includes(c)?'on':''}" style="--mc:${MCOL[i%7]}" data-togmule="${i}" data-cat="${esc(c)}" aria-pressed="${muleCats(m).includes(c)}">${muleCats(m).includes(c)?'✓ ':''}${esc(m.name||'(unnamed)')}</button>`).join(''):'<span class="small muted">Add a mule first</span>'}</div></div>`; }).join('')}</div></div>
   <div class="section panel" id="trialplan" style="border-left:4px solid var(--t-survey)"><div class="row" style="justify-content:space-between"><h3>🎟️ Next free ESO Plus trial – game plan</h3><button class="btn ghost sm" id="resettrial" type="button">Reset for next trial</button></div>
    <p class="small muted" style="margin:.3rem 0 .6rem">Trials happen a few times a year, last a few days to a week and are announced only shortly before. The last one ran 9–10 November 2026. Anything you put in the Craft Bag during a trial stays there for good – you just can’t add more once it ends.</p>
    <div class="grid g2">${TRIAL.map(([ph,items],pi)=>`<div class="tile" style="--tc:${['#3A92FF','#2DC50E','#CCAA1A','#E0645A'][pi]};display:block"><b>${['⏳','🚀','🌾','🔚'][pi]} ${esc(ph)}</b><ul class="plain">${items.map(([id,txt])=>`<li class="tsk"><input type="checkbox" data-trial="${id}" ${S.trial[id]?'checked':''} aria-label="${esc(txt)}"><span style="${S.trial[id]?'text-decoration:line-through;color:var(--muted)':''}">${esc(txt)}</span></li>`).join('')}</ul></div>`).join('')}</div></div>
@@ -1120,21 +1126,24 @@ R.storage=()=>{ const st=storageNow(); const s=S.store; const owned=CONT.filter(
 A.storage=app=>{
   app.addEventListener('change',e=>{ const t=e.target;
     if(t.dataset&&t.dataset.mule!==undefined){ S.mules[+t.dataset.mule][t.dataset.f]=t.value; save(); render(); }
+    if(t.dataset&&t.dataset.slots){ S.settings.slots=Math.max(1,Math.min(40,+t.value||9)); save(); render(); }
     if(t.dataset&&t.dataset.store){ S.store[t.dataset.store]=+t.value; save(); render(); }
     if(t.dataset&&t.dataset.home!==undefined){ S.homes[+t.dataset.home][t.dataset.f]=t.value; save(); render(); }
     if(t.dataset&&t.dataset.mulecat!==undefined){ const m=S.mules[+t.dataset.mulecat]; const cs=muleCats(m); const c=t.value;
       m.cats=t.checked?CATS.filter(x=>x===c||cs.includes(x)):cs.filter(x=>x!==c); save(); render(); }
     if(t.dataset&&t.dataset.trial!==undefined){ if(t.checked) S.trial[t.dataset.trial]=true; else delete S.trial[t.dataset.trial]; save(); render(); } });
   app.addEventListener('input',e=>{ const t=e.target; if(t.dataset&&t.dataset.note){ if(t.value) S.notes[t.dataset.note]=t.value; else delete S.notes[t.dataset.note]; save(); } });
-  app.addEventListener('click',e=>{ const tg=e.target.closest('[data-togmule]'); if(tg){ const m=S.mules[+tg.dataset.togmule]; const cs=muleCats(m); const c=tg.dataset.cat; m.cats=cs.includes(c)?cs.filter(x=>x!==c):CATS.filter(x=>x===c||cs.includes(x)); save(); render(); return; } const b=e.target.closest('[data-delmule]'); if(b){ S.mules.splice(+b.dataset.delmule,1); save(); render(); } if(e.target.id==='addmule'){ S.mules.push({name:'',holds:'',cats:[],used:'',max:''}); save(); render(); } if(e.target.id==='resettrial'){ S.trial={}; save(); render(); toast('Trial checklist reset.'); } });
+  app.addEventListener('click',e=>{ const tg=e.target.closest('[data-togmule]'); if(tg){ const m=S.mules[+tg.dataset.togmule]; const cs=muleCats(m); const c=tg.dataset.cat; m.cats=cs.includes(c)?cs.filter(x=>x!==c):CATS.filter(x=>x===c||cs.includes(x)); save(); render(); return; } const b=e.target.closest('[data-delmule]'); if(b){ S.mules.splice(+b.dataset.delmule,1); save(); render(); } if(e.target.id==='addmule'&&S.mules.length+1<(+S.settings.slots||9)){ S.mules.push({name:'',holds:'',cats:[],used:'',max:''}); save(); render(); } if(e.target.id==='resettrial'){ S.trial={}; save(); render(); toast('Trial checklist reset.'); } });
 };
-{ const full=R.storage; const A0='<div class="section panel"><h3>🐴 Mules'; const B0='<div class="section panel" id="trialplan"';
-  const parts=()=>{ const o=full(); const i=o.indexOf(A0), j=o.indexOf(B0); return [o.slice(0,i)+o.slice(j), o.slice(i,j)]; };
-  R.storage=()=>parts()[0];
-  R.mules=()=>{ const pn=parts()[1]; const cols=CATS.map(c=>`<th class="c" title="${esc(c)}">${CATE[c]}<br><span style="font-size:.62rem;font-weight:600">${esc(c)}</span></th>`).join(''); const rows=S.mules.map((m,i)=>{ const mc=muleCats(m); return `<tr><td><b style="color:${MCOL[i%7]}">${esc(m.name||'Unnamed mule')}</b></td>${CATS.map(c=>`<td class="c">${mc.includes(c)?'<b style="color:var(--ok)">✔</b>':''}</td>`).join('')}</tr>`; }).join(''); const none=CATS.filter(c=>!S.mules.some(m=>muleCats(m).includes(c)));
-    return `<h2>🐴 Mules &amp; inventory</h2><p class="lede">Who holds what. Name your mules, then assign each storage category to one of them. The chart updates as you go.</p>
-    <div class="panel" style="border-left:6px solid #E0645A"><h3>📊 Who holds what</h3><div class="tablewrap"><table><thead><tr><th>Character</th>${cols}</tr></thead><tbody>${rows||'<tr><td colspan="9" class="small muted">No mules yet. Add one below.</td></tr>'}</tbody></table></div>${none.length?`<p class="small" style="margin:.5rem 0 0">⚠️ Nobody holds: ${none.map(c=>CATE[c]+' '+esc(c)).join(', ')}</p>`:'<p class="small" style="margin:.5rem 0 0;color:var(--ok)">Every category has a home.</p>'}</div>`+pn; };
-  A.mules=A.storage; }
+R.mules=()=>{ const slots=+S.settings.slots||9; const used=S.mules.length+1; const full=used>=slots;
+  const head=CATS.map(c=>`<th class="c" title="${esc(c)}">${CATE[c]}<br><span class="cl">${esc(c)}</span></th>`).join('');
+  const rows=S.mules.map((m,i)=>{ const mc=muleCats(m); const col=MCOL[i%MCOL.length]; return `<tr style="--mc:${col}"><td class="rn">${i+2}</td><td class="nm"><input type="text" data-mule="${i}" data-f="name" value="${esc(m.name)}" placeholder="Character name" aria-label="Character name"></td>${CATS.map(c=>`<td class="gcell${mc.includes(c)?' on':''}" data-togmule="${i}" data-cat="${esc(c)}" role="button" tabindex="0" aria-pressed="${mc.includes(c)}" title="${esc(m.name||'Mule')} – ${esc(c)}">${mc.includes(c)?'✔':''}</td>`).join('')}<td class="rm"><button class="btn ghost sm" data-delmule="${i}" type="button" title="Remove character">✕</button></td></tr>`; }).join('');
+  const none=CATS.filter(c=>!S.mules.some(m=>muleCats(m).includes(c)));
+  return `<h2>🐴 Mules &amp; inventory</h2><p class="lede">Click a cell to say which character holds that kind of item. Type a name to rename a character.</p>
+  <div class="panel" style="border-left:6px solid #E0645A"><div class="row" style="justify-content:space-between;align-items:end"><label class="small">Character slots<input type="number" min="1" max="40" data-slots="1" value="${slots}" style="width:5rem;margin-left:.4rem"></label><span class="small muted">${used} of ${slots} used (row 1 is your main)</span></div>
+   <div class="tablewrap" style="margin-top:.6rem"><table class="sheetgrid"><thead><tr><th class="rn">#</th><th>Character</th>${head}<th></th></tr></thead><tbody><tr class="mainrow"><td class="rn">1</td><td class="nm"><b>Main character</b></td>${CATS.map(()=>'<td class="gcell na">·</td>').join('')}<td></td></tr>${rows}</tbody></table></div>
+   <div class="row" style="margin-top:.6rem;justify-content:space-between"><button class="btn" id="addmule" type="button" ${full?'disabled':''}>＋ Add character</button>${none.length?`<span class="small">⚠️ Nobody holds: ${none.map(c=>CATE[c]+' '+esc(c)).join(', ')}</span>`:'<span class="small" style="color:var(--ok)">Every category has a home.</span>'}</div></div>`; };
+A.mules=app=>{ A.storage(app); app.addEventListener('keydown',e=>{ if((e.key===' '||e.key==='Enter')&&e.target.classList&&e.target.classList.contains('gcell')){ e.preventDefault(); e.target.click(); } }); };
 
 /* ---- Glyphs ---- */
 const GQ=['White','Green','Blue','Purple'];
