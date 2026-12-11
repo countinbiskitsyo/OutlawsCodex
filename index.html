@@ -405,8 +405,9 @@ footer{ max-width:1240px; margin:0 auto; padding:0 1rem 2rem; color:var(--muted)
 "use strict";
 const DATA = JSON.parse(document.getElementById('data').textContent);
 const KEY = 'esoFieldManual:v1';
-const VERSION = '2.0.37';
+const VERSION = '2.0.38';
 const CHANGELOG = [
+ ['2.0.38','11 Dec 2026',['Home base re-researched from community threads and UESP: Riften (The Rift) is now the pick – crafting hall, bank, refuge trapdoor, stable, guild kiosks and both guilds in one compact city','Compare table now covers 7 towns (added Riften and Stormhold); Mournhold kept as the early-game alternative','Fixed Abah’s Landing: the Thieves Den works as an outlaws refuge','Home page town card updated']],
  ['2.0.37','10 Dec 2026',['Mules grid: column names wrap instead of widening the table (no horizontal scrollbar); 🏦 badge moved to the corner of a bank column','One ＋ Character / Location button','Name colours follow the name: Bank is gold, any other name containing “bank” (e.g. Guild Bank) gets its own orange; names are tinted to match their column','“Nowhere holds” renamed “Nowhere assigned”']],
  ['2.0.36','10 Dec 2026',['Mules & inventory grid flipped: characters and places are columns, item categories are rows, saving horizontal space','Remove buttons are now a faint × shown only on hover (faintly visible on touch screens); ＋ buttons moved below the grid','Every character and place gets its own colour from a wider palette (Bank is gold); category icons are no longer editable']],
  ['2.0.35','10 Dec 2026',['Mules & inventory: columns are editable – rename a category, change its icon, ✕ remove it or ＋ Column to add your own','Rows are now locations: a Bank row (🏦) is added for you, plus ＋ Add character and ＋ Add other location (house chest, guild bank and so on); the first column is called Location','Removed the Character slots box and the slot cap']],
@@ -698,7 +699,7 @@ R.today=()=>{
   const card=(href,title,body,color)=>`<a class="panel refcard" href="${href}" style="border-top:4px solid ${color};--pc:${color}"><h3><span class="ci">${CI[href]||''}</span>${title}</h3><div class="small">${body}</div></a>`;
   return `
   <a class="panel refcard" href="#daily-todo" style="border-left:6px solid #D9A400;display:block;margin-bottom:.8rem"><h3>🌅 Daily checklist: ${(()=>{ ensureDaily(); const t=dailyTasks(false).filter(x=>!S.hiddenDaily[x.id]); return t.filter(x=>S.daily.done[x.id]).length+' of '+t.length+' done today'; })()}</h3><div class="small">Resets at midnight. Open it to tick off your daily writs, fence run and more.</div></a>
-  <a class="panel refcard" href="#home-base" style="border-left:6px solid #18A9A0;display:block;margin-bottom:.8rem"><h3>🏡 Your home town: Mournhold (Deshaan)</h3><div class="small">Best all-rounder for a crafter, thief and assassin: wayshrine, bank, all crafting stations, guild traders, Outlaws Refuge, stable master and Fighters + Mages Guild close together. Runner-up: Rimmen. <b>Open Home base →</b></div></a>
+  <a class="panel refcard" href="#home-base" style="border-left:6px solid #18A9A0;display:block;margin-bottom:.8rem"><h3>🏡 Your home town: Riften (The Rift)</h3><div class="small">Most compact hub for a crafter, thief and assassin: Artisan’s Hall crafting, bank, guild kiosks, Outlaws Refuge trapdoor, stable and both guilds. Alternatives: Mournhold (closest early), Stormhold. <b>Open Home base →</b></div></a>
   <section class="hero zone-${alClass(reg)}">
     <p class="ask">Where are you stealing tonight?</p>
     <div class="zonesel"><select id="zonepick" aria-label="Zone">${zoneOptions(z)}</select><span class="chip al ${alClass(reg)}">${esc(reg)}</span><span class="chip src">${esc(content)}</span></div>
@@ -1544,29 +1545,31 @@ R.bargain=()=>{ const blk=b=>{ const t=b[0], d=b[1];
 
 /* ---- Home base ---- */
 const HB=[
-['🏛️','Mournhold – Deshaan (Ebonheart Pact)','Wayshrine at the southeast gate. Everything below is inside the walls.',[
- ['⛩️','Wayshrine','Mournhold Wayshrine, by the southeast gate – you arrive right beside the Plaza of the Gods.'],
- ['🔨','Crafting stations','Artisans Craftworks, Plaza of the Gods: smithy with the crafting stations. The alchemy shop (with a dye station) and the enchanting shop (The Kind Enchanter) are in the same plaza.'],
- ['🏦','Bank','City Center Bank of Mournhold, Banking District (centre of town).'],
- ['🛒','Guild traders','Mourner’s Market, Plaza of the Gods – guild kiosks, seven trader stalls, in the same plaza as the crafting.'],
- ['🗝️','Outlaws Refuge','Mournhold Outlaws Refuge, beneath the city: fence, launder, your thief hub.'],
- ['🐴','Stable master','Girvu Stables – buy mount training here.'],
- ['⚔️','Fighters + Mages Guild','Guild Plaza, southwest of the city.'],
- ['🧺','Merchants','Royal Bazaar (west) for general goods; Hlaalu Alchemical Goods and Mournhold Home Adornments for supplies and furnishings.']]]];
-const HBROW=[['Wayshrine',1,1,1,1,1],['Bank',1,1,1,1,1],['Crafting stations',1,2,0,2,0],['Guild traders',1,1,1,1,1],['Outlaws Refuge',1,1,1,0,1],['Stable master',1,1,1,1,0],['Fighters + Mages Guild',1,1,1,1,0],['Thieves Guild hub (Thieves Den)',0,0,0,1,0]];
-const HBCOL=['Mournhold','Rimmen','Alinor','Abah’s Landing','Vivec City'];
+['🏰','Riften – The Rift (Ebonheart Pact)','Compact Pact city: the bank, crafting hall and refuge entrance sit next to each other.',[
+ ['⛩️','Wayshrine','Riften Wayshrine – listed on UESP; check in game exactly where it drops you.'],
+ ['🔨','Crafting stations','Artisan’s Hall, western Riften: a smithy with several crafting stations and four vendors. The Marketplace adds a blacksmithing station. Which station types are inside is not fully documented – check for jewelry, enchanting and alchemy when you visit.'],
+ ['🏦','Bank','Rethan Holdings, central Riften near Artisan’s Hall (it even has a cooking fire).'],
+ ['🛒','Guild traders','Lake Honrich Holdings: guild kiosks just outside the southwest city gate.'],
+ ['🗝️','Outlaws Refuge','Riften Outlaws Refuge beneath the city. Trapdoor behind the Artisan’s Hall smithy; second entrance northwest of town behind Lake-Heart House.'],
+ ['🐴','Stable master','Meadblood Stables.'],
+ ['⚔️','Fighters + Mages Guild','Both guild branches are in Riften.'],
+ ['🧺','Merchants','Marketplace plaza with tailor and satchel stalls; Shadehome Inn.']]]];
+const HBROW=[['Wayshrine',1,1,1,1,1,1,1],['Bank',1,1,1,1,1,1,1],['Crafting stations',2,1,2,2,2,0,0],['Guild traders',1,1,1,1,1,1,1],['Outlaws Refuge',1,1,1,1,1,1,1],['Stable master',1,1,1,1,1,1,0],['Fighters + Mages Guild',1,1,1,1,1,1,0],['Thieves Guild hub (Thieves Den)',0,0,0,1,0,0,0]];
+const HBCOL=['Riften','Mournhold','Stormhold','Abah’s Landing','Rimmen','Alinor','Vivec City'];
 R.homebase=()=>{ const [ic,t,sub,items]=HB[0]; const sym=v=>v===1?'<span style="color:var(--ok);font-weight:800">✔</span>':v===2?'<span title="Some stations present – not every type is confirmed" style="color:var(--brass);font-weight:800">◐</span>':'<span class="muted">✘</span>';
- return `<h2>🏡 Home base</h2><p class="lede">One town to teleport back to: crafting, bank, traders, refuge and stable all close together.</p>
- <div class="panel section keepticks" style="border-left:6px solid var(--g-thief)"><div class="row" style="justify-content:space-between"><h3>${ic} My pick: ${esc(t)}</h3><span class="chip worth">Best all-rounder</span></div><p class="small muted">${esc(sub)}</p>
+ return `<h2>🏡 Home base</h2><p class="lede">One town to teleport back to: crafting, bank, traders, refuge and stable all close together. Updated 11 Dec 2026 after checking community threads and UESP.</p>
+ <div class="panel section keepticks" style="border-left:6px solid var(--g-thief)"><div class="row" style="justify-content:space-between"><h3>${ic} My pick: ${esc(t)}</h3><span class="chip worth">Best compact hub</span></div><p class="small muted">${esc(sub)}</p>
  <div class="tiles">${items.map(([i,h,s])=>`<div class="tile"><span class="ti">${i}</span><div><b>${h}</b><span class="s">${s}</span></div><label class="small" style="margin-left:auto">${cb('hb-'+h.replace(/\W+/g,''),h)} found</label></div>`).join('')}</div></div>
- <div class="callout small section">🗝️ <b>Thieves Guild stuff:</b> fencing and laundering happen at the Outlaws Refuge, so Mournhold covers it. The Thieves Guild headquarters (Thieves Den, heists, Kari’s Hit List) is Abah’s Landing in Hew’s Bane – a place to visit, not live. 🔨 <b>Set stations</b> are not in town: Deshaan has three set-station sites – Avayan’s Farm, Berezan’s Mine and Lake Hlaalu Retreat – check in game which set each one makes. Rimmen’s Masterworks (Vastarie’s Tutelage) is only for Rimmen.</div>
+ <div class="callout small section">🗝️ <b>Thieves Guild stuff:</b> fencing and laundering happen at the Riften Outlaws Refuge. The Thieves Guild headquarters (Thieves Den, heists, Kari’s Hit List) is Abah’s Landing in Hew’s Bane – it doubles as an outlaws refuge, but it is a place to visit, not live. No city has the Thieves Den plus full crafting. 🔨 <b>Set stations</b> are not in town – look for set-station icons on The Rift map.</div>
  <h3 class="section">How the other towns compare</h3><div class="tablewrap"><table><thead><tr><th>Service</th>${HBCOL.map(c=>`<th class="c">${c}</th>`).join('')}</tr></thead><tbody>${HBROW.map(r=>`<tr><td><b>${r[0]}</b></td>${r.slice(1).map(v=>`<td class="c">${sym(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
- <div class="tiles section"><div class="tile"><span class="ti">🥈</span><div><b>Rimmen (Northern Elsweyr)</b><span class="s">Runner-up: bank, guild hall, traders, stable and refuge are all compact. Crafting is five stalls in the Artisans District (smith, wood, cloth, alchemy, food) – jewelry and enchanting were not confirmed. Elsweyr is a free zone for you.</span></div></div>
- <div class="tile"><span class="ti">🏛️</span><div><b>Alinor (Summerset)</b><span class="s">Bank, traders, stable, guilds and refuge present, but the crafting stations are not documented – I could not confirm them.</span></div></div>
- <div class="tile"><span class="ti">🗝️</span><div><b>Abah’s Landing (Hew’s Bane)</b><span class="s">Has the Thieves Den, bank, traders, stable and guilds. No outlaws refuge, and only a smithy/outfit station and glyph shop listed.</span></div></div>
- <div class="tile"><span class="ti">🌊</span><div><b>Vivec City (Vvardenfell)</b><span class="s">Bank, guild kiosks and refuge, but no crafting stations or guild halls listed and the stable sits outside the city.</span></div></div></div>
- <div class="callout small section">⚠️ <b>How sure am I?</b> Based on the UESP city pages. Station <i>types</i> are not always listed there, and I could not check walking distances in game. A ✘ may mean “not listed”. Tell me if something is missing when you visit and I will correct it.</div>
- <div class="callout small section">🧭 <b>First visit:</b> unlock the Mournhold wayshrine by walking in once (it is Deshaan’s main city – you reach it in Step 5 of My route), find the refuge entrance beneath the city, then tick the boxes above.</div>`; };
+ <div class="tiles section"><div class="tile"><span class="ti">🏛️</span><div><b>Mournhold (Deshaan)</b><span class="s">Has every service, but a 2016 forum post says the bank and stables are not convenient. Wayshrine at the southeast gate; crafting at Artisans Craftworks and guild kiosks at Mourner’s Market (Plaza of the Gods); City Center Bank; Girvu Stables; refuge beneath the city; guilds in Guild Plaza. Deshaan set stations: Avayan’s Farm, Berezan’s Mine, Lake Hlaalu Retreat. Closest to your early route.</span></div></div>
+ <div class="tile"><span class="ti">🥈</span><div><b>Stormhold (Shadowfen)</b><span class="s">Runner-up. Riverside Markets have vendors and crafting stations, Under-Root Bank is north of town, the refuge has a trapdoor hidden behind the bank, plus a stable, guild traders and both guild halls. A forum player says crafting and bank are close here.</span></div></div>
+ <div class="tile"><span class="ti">🗝️</span><div><b>Abah’s Landing (Hew’s Bane)</b><span class="s">Thieves Den (works as the outlaws refuge), bank, guild traders, Hood In Hand Stables and both guilds. Crafting is only a smithy/dye station (Sharper’s Alley) plus cooking fires in the Den.</span></div></div>
+ <div class="tile"><span class="ti">🐾</span><div><b>Rimmen (Northern Elsweyr)</b><span class="s">Bank, guild hall, traders, stable and refuge compact. Crafting is five stalls in the Artisans District (smith, wood, cloth, alchemy, food); jewelry and enchanting unconfirmed.</span></div></div>
+ <div class="tile"><span class="ti">🏛️</span><div><b>Alinor (Summerset)</b><span class="s">Bank, traders, stable, guilds and refuge, but crafting stations are not documented. Players say the bank is far from the crafting area.</span></div></div>
+ <div class="tile"><span class="ti">🌊</span><div><b>Vivec City (Vvardenfell)</b><span class="s">Bank, guild kiosks and refuge clustered by the wayshrine, but the stable sits outside and there are no guild halls listed.</span></div></div></div>
+ <div class="callout small section">⚠️ <b>How sure am I?</b> Based on UESP city pages and Steam forum threads. Station <i>types</i> are not always listed there, and I could not check walking distances in game. A ✘ may mean “not listed”. Tell me if something is missing when you visit and I will correct it.</div>
+ <div class="callout small section">🧭 <b>First visit:</b> unlock the Riften wayshrine by reaching The Rift once (a Pact zone, east of Eastmarch), find the refuge trapdoor behind the Artisan’s Hall smithy, then tick the boxes above. Until then Mournhold works fine as your early base.</div>`; };
 /* ---- Map icons ---- */
 R.icons=()=>`<h2>🗺️ Map icon legend</h2><p class="lede">The ${DATA.icons.length} icons from your saved TESO Wiki page (2014). Newer icons like Outlaws Refuges and houses aren’t on it.</p>
   <div class="icons">${DATA.icons.map(i=>`<div class="icon" style="grid-template-columns:48px 1fr"><span class="tile"><img src="${i.img}" alt=""></span><span><b>${esc(i.name)}</b><br><span class="small muted">${esc(i.meaning)}</span></span></div>`).join('')}</div>`;
